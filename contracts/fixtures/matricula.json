@@ -1,0 +1,13 @@
+{
+  "_doc": "RN09. Matricula = exatamente 4 digitos ASCII, texto; zeros preservados; espacos externos removidos na entrada.",
+  "cases": [
+    {"input": "0047", "valid": true, "normalized": "0047"},
+    {"input": " 0047 ", "valid": true, "normalized": "0047"},
+    {"input": "47", "valid": false, "normalized": null},
+    {"input": "00471", "valid": false, "normalized": null},
+    {"input": "A047", "valid": false, "normalized": null},
+    {"input": "００４７", "valid": false, "normalized": null},
+    {"input": "00 47", "valid": false, "normalized": null},
+    {"input": "", "valid": false, "normalized": null}
+  ]
+}

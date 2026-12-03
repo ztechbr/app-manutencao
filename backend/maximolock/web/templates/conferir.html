@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, hidden, primary, text %}
+{% block title %}Conferência{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-sm">{% if values.modo == "abertura" %}Conferir abertura{% else %}Conferir DESBLOQUEIO{% endif %}</h1>
+<p class="mb-md text-body-md text-text-secondary">Nenhum valor é confirmado automaticamente: escolha cada campo.</p>
+{% for e in errors or [] %}<div role="alert" class="mb-sm rounded-md border-l-4 border-lock-active bg-lock-active-bg text-lock-active p-sm font-semibold">{{ e }}</div>{% endfor %}
+<form method="post" action="/web/registro/salvar" enctype="multipart/form-data" class="space-y-md">
+  {{ csrf(actor) }}<input type="hidden" name="event_id" value="{{ event_id }}">
+  {{ hidden(values, ["tipo", "site", "modo", "card", "base", "job", "tag", "departamento", "solicitante", "operador", "executor"]) }}
+  <div class="bg-surface rounded-lg border border-border p-md grid gap-md md:grid-cols-2">
+    <p><span class="text-label-md">Tipo</span><br>{{ TYPE_LABEL.get(values.tipo, values.tipo) }}</p>
+    {% if values.modo == "abertura" %}{{ text("serial", "Número do cartão", values.serial, true) }}{{ text("lacre", "Lacre", values.lacre) }}{{ text("os", "Nº OS — referência não verificada", values.os) }}
+    {% else %}<p><span class="text-label-md">Cartão</span><br><strong class="tabular-nums">{{ values.serial }}</strong></p><input type="hidden" name="serial" value="{{ values.serial }}">{% endif %}
+  </div>
+  {% for f in fields %}
+  <fieldset class="bg-surface rounded-lg border border-border p-md">
+    <legend class="text-headline-md px-xs">{{ FIELD_LABEL[f] }}{% if f in required %} *{% endif %}</legend>
+    <p class="text-body-md text-text-secondary">Digitado/lido: <strong>{{ values[f] or "—" }}</strong></p>
+    <div class="mt-sm grid gap-sm md:grid-cols-3">
+    {% for o in options[f] %}
+      <label class="flex gap-sm items-start min-h-touch-min rounded border border-border p-sm cursor-pointer has-checked:border-primary has-checked:bg-primary-soft">
+        <input type="radio" name="escolha_{{ f }}" value="{{ o.kind }}:{{ o.id }}" class="mt-xs size-5">
+        <span><strong class="tabular-nums">{{ o.value }}</strong><br><span class="text-body-md">{{ o.detail }}</span></span></label>
+    {% endfor %}
+    {% if values[f] %}
+      <label class="flex gap-sm items-start min-h-touch-min rounded border border-force-active bg-force-active-bg p-sm cursor-pointer">
+        <input type="radio" name="escolha_{{ f }}" value="novo" class="mt-xs size-5">
+        <span>Propor “{{ values[f] }}” como provisório<br><span class="text-body-md">Validação posterior pelo administrador</span>
+        {% if f not in ("tag", "departamento") %}<br><input name="matricula_{{ f }}" inputmode="numeric" maxlength="4" placeholder="Matrícula (4 dígitos)" class="mt-xs w-40 min-h-touch-min rounded border border-border px-sm">{% endif %}</span></label>
+    {% endif %}
+    <label class="flex gap-sm items-center min-h-touch-min p-sm"><input type="radio" name="escolha_{{ f }}" value="" {% if f not in required %}checked{% endif %} class="size-5"> Não informar</label>
+    </div>
+    {% if not options[f] and values[f] %}<p class="text-body-md">Nenhuma sugestão no cadastro.</p>{% endif %}
+  </fieldset>
+  {% endfor %}
+  <div class="bg-surface rounded-lg border border-border p-md space-y-sm">
+    <label class="block"><span class="text-label-md">Data e hora *</span>
+      <input type="datetime-local" name="quando" value="{{ values.quando }}" required class="mt-xs block min-h-touch-min rounded border border-border px-sm"></label>
+    <label class="flex gap-sm items-center min-h-touch-min"><input type="checkbox" name="data_confirmada" class="size-5"> Confirmo data e hora</label>
+    {% if not values.job %}<label class="block"><span class="text-label-md">Foto {% if values.modo == "abertura" %}inicial{% else %}final{% endif %} (JPEG/PNG, opcional)</span>
+      <input type="file" name="arquivo" accept="image/jpeg,image/png" class="mt-xs block min-h-touch-min"></label>{% endif %}
+    {% if values.modo != "abertura" %}<p class="text-body-md">A baixa só é confirmada com foto final validada pelo servidor.</p>{% endif %}
+  </div>
+  {{ primary("Salvar abertura" if values.modo == "abertura" else "Salvar DESBLOQUEIO") }}
+</form>
+{% endblock %}

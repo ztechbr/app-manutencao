@@ -1,0 +1,35 @@
+# Divergências e decisões pendentes da implementação
+
+Conforme [create.md](../../create.md): em conflito material, registrar, seguir com o trabalho independente e pedir
+decisão somente do ponto bloqueado. Itens **D** foram resolvidos pela regra de precedência (constituição,
+requisitos vigentes e ADR mais recente prevalecem sobre changelog e textos anteriores). Itens **P** aguardam decisão.
+
+## Divergências resolvidas na implementação
+
+| ID | Divergência | Decisão aplicada |
+|---|---|---|
+| D-01 | ADR-005 diz "nenhuma etapa de compilação de frontend"; ADR-007 (rc13) exige Tailwind compilado | ADR-007 prevalece: CLI standalone v4.3.5 com hash fixado, sem Node/npm/CDN (`tools/build_css.py`) |
+| D-02 | Design system Stitch referencia Inter via Google Fonts e Material Symbols por CDN | Sem recursos externos (CSP `self`). Pilha `Inter, system-ui…`: Inter só se instalada localmente; ícones substituídos por texto de estado. Empacotar Inter/ícones depende de P-05 |
+| D-03 | `spec.md` repete o identificador US07 | Rastreabilidade usa os RF/AT; IDs não renumerados |
+| D-04 | `plan.md` cita PoC "nos dois SOs"; ADR-001 define Android apenas | ADR-001 prevalece; nada de iOS |
+| D-05 | CHANGELOG rc8 cita `check-source-lines.mjs`; o pacote traz `tools/check_source_lines.py` | Usado o guard Python (rc11), sem Node |
+| D-06 | `docs/web-app.md`/README rc6 colocam ranking e revisão no navegador | Ranking web roda no servidor com o mesmo contrato (`contracts/ranking.md`) para não enviar o catálogo de pessoas ao navegador (docs/security.md: sem cache persistente de dados pessoais). Revisão continua no navegador. Reverter se a TI preferir ranking em JS |
+| D-07 | Contrato de evento não tinha instante de registro no aparelho; a quarentena por concessão offline precisava dele | Adicionado `recordedAt` ao envelope (fora do hash de conteúdo); `occurredAt` continua sendo o instante de negócio. Registrar em `docs/api-contracts.md` na próxima revisão |
+| D-08 | UUID como tipo nativo | Armazenado como `String(36)` (portável SQLite/SQL Server) |
+| D-09 | Web sem JavaScript próprio | Polling do OCR por formulário (sem script), compatível com CSP `script-src 'self'` |
+| D-10 | Android 16/AndroidX atuais exigem compileSdk 37 e AGP 9.4 exige Gradle ≥ 9.6 | compileSdk 37, targetSdk 36, minSdk 28; wrapper Gradle 9.6.0 |
+| D-11 | Login mobile informa o identificador do dispositivo digitado | Simulação do provisionamento MDM. No piloto, o ID vem do MDM/provisionamento, não do usuário (P-03) |
+
+## Decisões pendentes (bloqueiam piloto, não o protótipo)
+
+| ID | Ponto bloqueado | Quem decide | Efeito atual |
+|---|---|---|---|
+| P-01 | Modelo PP-OCRv5/HTR convertido para ONNX, licença, hash e métricas D10/D12 (T005/T006/T028) | Manutenção + TI | Mobile e worker retornam "modelo não provisionado"; entrada manual é o caminho validado |
+| P-02 | Homologação dos modelos de ficha MECÂNICO e FORCE | Segurança do Trabalho | Aceitos como `-prototipo`, identificados na interface |
+| P-03 | MDM, provisionamento de dispositivo, assinatura de release e canal de distribuição | TI | APK apenas debug; ID do dispositivo informado manualmente no emulador |
+| P-04 | Homologar Python 3.14 (ambiente usado) ou fixar outra versão suportada pela TI | TI | `requires-python >= 3.14`; lock em `requirements.lock.txt` |
+| P-05 | Licença e empacotamento local da fonte Inter e de ícones aprovados | TI/Jurídico | Fonte do sistema como alternativa |
+| P-06 | Aprovar exclusões por caminho exato no guard de linhas: `docs/stitch/dashboard_bloqueios_e_force/code.html` (protótipo fornecido, 342 linhas) e `mobile/app/schemas/br.maximolock.app.data.db.AppDatabase/1.json` (gerado pelo Room) | Responsável técnico | Guard falha somente nesses dois; nenhum arquivo próprio passa de 300 linhas |
+| P-07 | `TrustServerCertificate=yes` usado apenas no contêiner local | TI (PKI) | Produção deve validar a cadeia da PKI corporativa |
+| P-08 | RPO/RTO, retenção de fotos e temporários de upload, local dos backups | TI + DPO | Backup/restauração funcionam; metas não medidas contra valores aprovados |
+| P-09 | Política de sessão/MFA de administradores e integração AD | TI | Senha local Argon2id com bloqueio por tentativas; AD é futuro (T025) |

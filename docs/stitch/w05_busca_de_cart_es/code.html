@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W05 — Busca de Cartões — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Cabeçalho verde escuro -->
+    <header class="min-h-16 bg-primary-dark text-on-primary-dark px-lg py-sm flex flex-wrap items-center justify-between gap-md border-b border-primary">
+      <div class="flex flex-wrap items-center gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+          <span class="font-headline text-headline-md" data-design-text-token="headline-md">Maximo Lock</span>
+        </div>
+        <span class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">
+          Demonstração — dados fictícios
+        </span>
+      </div>
+      <div class="flex items-center gap-md">
+        <div class="text-right">
+          <p class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Ana Exemplo · 0047</p>
+          <p class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">Manutenção exemplo · CC-DEMO</p>
+        </div>
+        <span class="material-symbols-outlined text-headline-lg text-primary-soft" aria-hidden="true">account_circle</span>
+      </div>
+    </header>
+
+    <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Barra lateral fixa -->
+      <aside class="hidden lg:flex w-64 bg-surface border-r border-border p-md flex-col justify-between shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav aria-label="Navegação principal" class="flex flex-col gap-xs">
+          <a href="#inicio" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Início</span>
+          </a>
+          <a href="#novo-registro" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Novo registro</span>
+          </a>
+          <a href="#cartoes" aria-current="page" class="min-h-touch-min px-md rounded flex items-center gap-sm bg-primary-soft text-on-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Cartões</span>
+          </a>
+          <a href="#registrar-desbloqueio" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Registrar Desbloqueio</span>
+          </a>
+          <a href="#dashboard" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dashboard</span>
+          </a>
+        </nav>
+
+        <div class="p-sm bg-surface-subtle border border-border rounded-md">
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+            Sistema exclusivamente documental. Não controla máquinas nem autoriza intervenção física.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Conteúdo principal -->
+      <main class="flex-1 p-md lg:p-xl max-w-6xl flex flex-col gap-lg min-w-0">
+        <div class="flex flex-wrap items-end justify-between gap-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Busca de cartões</h1>
+            <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Consulta completa por serial, TAG, tipo, nível e estado.</p>
+          </div>
+          <span class="font-label text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Atualizado às 10:20</span>
+        </div>
+
+        <!-- Barra de busca e filtros -->
+        <section aria-label="Filtros de busca" class="bg-surface border border-border rounded-lg p-md grid grid-cols-1 md:grid-cols-4 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Serial ou TAG</span>
+            <input type="search" placeholder="Ex.: 91002 ou X8K12" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-md tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Tipo</span>
+            <select class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-md focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+              <option>Todos</option>
+              <option>Elétrico</option>
+              <option>Mecânico</option>
+              <option>FORCE</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Nível</span>
+            <select class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-md focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+              <option>Todos</option>
+              <option>Equipamento</option>
+              <option>Dispositivo</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Estado</span>
+            <select class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-md focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+              <option>Todos</option>
+              <option>Ativos</option>
+              <option>Desbloqueio confirmado</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Tabela paginada 91001 a 91007 -->
+        <section aria-label="Resultados" class="bg-surface border border-border rounded-lg overflow-hidden">
+          <div class="w-full overflow-x-auto">
+            <table class="w-full min-w-[900px] text-left border-collapse">
+              <thead class="bg-surface-subtle border-b border-border">
+                <tr>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary">Cartão</th>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary">TAG</th>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary">Tipo</th>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary">Abertura</th>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary">Desbloqueio</th>
+                  <th scope="col" class="py-sm px-md font-label text-label-md text-text-secondary min-w-[210px]">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr class="border-l-4 border-l-lock-active hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91001</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8</td>
+                  <td class="py-md px-md font-body text-body-md">Elétrico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">10/11 08:00</td>
+                  <td class="py-md px-md font-body text-body-md text-text-secondary">—</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-lock-active-bg text-on-lock-active-bg font-label text-label-sm">Bloqueio ativo</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-lock-active hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91002</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8K12</td>
+                  <td class="py-md px-md font-body text-body-md">Mecânico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">27/11 09:10</td>
+                  <td class="py-md px-md font-body text-body-md text-text-secondary">—</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-lock-active-bg text-on-lock-active-bg font-label text-label-sm">Bloqueio ativo</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-force-active hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91003</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8K12SN01</td>
+                  <td class="py-md px-md font-body text-body-md">FORCE</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">29/11 11:00</td>
+                  <td class="py-md px-md font-body text-body-md text-text-secondary">—</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-force-active-bg text-on-force-active-bg font-label text-label-sm">FORCE ativo</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-unlock-confirmed hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91004</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8K12</td>
+                  <td class="py-md px-md font-body text-body-md">Elétrico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">25/11 07:30</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">28/11 16:30</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-unlock-confirmed-bg text-on-unlock-confirmed-bg font-label text-label-sm">Desbloqueio confirmado</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-lock-active hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91005</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8K12MT01</td>
+                  <td class="py-md px-md font-body text-body-md">Elétrico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">30/11 06:30</td>
+                  <td class="py-md px-md font-body text-body-md text-text-secondary">—</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-lock-active-bg text-on-lock-active-bg font-label text-label-sm">Bloqueio ativo · Baixa pendente</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-unlock-confirmed hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91006</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X9</td>
+                  <td class="py-md px-md font-body text-body-md">Mecânico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">29/11 08:00</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">30/11 09:00</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-unlock-confirmed-bg text-on-unlock-confirmed-bg font-label text-label-sm">Desbloqueio confirmado</span></td>
+                </tr>
+                <tr class="border-l-4 border-l-unlock-confirmed hover:bg-surface-subtle">
+                  <td class="py-md px-md font-label text-label-md tabular-nums">91007</td>
+                  <td class="py-md px-md font-label text-label-md tabular-nums">X8K13</td>
+                  <td class="py-md px-md font-body text-body-md">Elétrico</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">24/11 08:00</td>
+                  <td class="py-md px-md font-body text-body-md tabular-nums">27/11 17:00</td>
+                  <td class="py-md px-md"><span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-unlock-confirmed-bg text-on-unlock-confirmed-bg font-label text-label-sm">Somente histórico</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Paginação -->
+          <div class="px-lg py-sm border-t border-border bg-surface-subtle flex flex-wrap items-center justify-between gap-sm">
+            <span class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">Exibindo 1–7 de 7 registros</span>
+            <div class="flex items-center gap-sm">
+              <button type="button" disabled class="min-h-touch-min px-md bg-surface text-text-secondary border border-border rounded font-label text-label-sm">Anterior</button>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">Página 1 de 1</span>
+              <button type="button" disabled class="min-h-touch-min px-md bg-surface text-text-secondary border border-border rounded font-label text-label-sm">Próxima</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

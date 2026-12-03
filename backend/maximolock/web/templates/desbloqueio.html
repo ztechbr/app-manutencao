@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, hidden, text, primary %}
+{% block title %}Registrar DESBLOQUEIO{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-md">Registrar DESBLOQUEIO</h1>
+<section class="bg-lock-active-bg rounded-lg border-l-4 border-lock-active p-md mb-md">
+  <p class="text-headline-md tabular-nums">{{ card.serial }} · {{ card.tag }}</p><p>{{ TYPE_LABEL.get(card.type, card.type) }} · aberto em {{ card.openedAt }}</p></section>
+<form method="post" action="/web/registro/conferir" class="bg-surface rounded-lg border border-border p-md space-y-md max-w-xl">
+  {{ csrf(actor) }}{{ hidden(values, ["modo", "card", "site", "tipo", "serial"]) }}
+  {{ text("solicitante", "Solicitante do DESBLOQUEIO (nome ou matrícula)", "") }}
+  {{ text("executor", "Executor (nome ou matrícula)", "") }}
+  <label class="block"><span class="text-label-md">Data e hora do DESBLOQUEIO *</span>
+    <input type="datetime-local" name="quando" value="{{ values.quando }}" required class="mt-xs block min-h-touch-min rounded border border-border px-sm"></label>
+  {{ primary("Conferir sugestões") }}
+</form>
+{% endblock %}

@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M07 — Lendo a Ficha — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabeçalho -->
+    <header class="bg-primary-dark text-on-primary-dark px-md py-md flex items-center justify-between gap-sm">
+      <div class="flex flex-col">
+        <h1 class="font-title text-title-md" data-design-text-token="title-md">Leitura local da ficha</h1>
+        <p class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">Demonstração — dados fictícios</p>
+      </div>
+      <span class="material-symbols-outlined text-primary-soft" aria-hidden="true">document_scanner</span>
+    </header>
+
+    <!-- Conteúdo central com foto preservada e indicador sem percentual -->
+    <main class="p-md flex-1 flex flex-col items-center justify-center gap-lg">
+      <div class="bg-surface border border-border rounded-lg p-md flex flex-col items-center gap-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3Jpu7SF42GWdPhUD_ZPXa-xFpZl1z4YZuMbgCTfNb2yav9Nsc6oAm86A9RuOzY_5uo_7qHhxNLZXGF3kGClPHTa1z2wgl1u8a3JX8h1E3vEv-2Fg8Lb6YveZxB7wEhbm0uO6R3Az3htN470n20RJkL2TU6_ZWs7RTG14TXr4fBwCgmLi_JEodUiAgHR3JR9jKoF_50iHGGlkvi9PcrC4lwbiep5IKNrp0yA8vnphWNLnMg7Zl5TUppm6l0ZTfruk" alt="Miniatura preservada da ficha com marca d&#39;água EXEMPLO FICTÍCIO" class="w-36 h-48 object-cover rounded border border-border">
+        <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Foto preservada · EXEMPLO FICTÍCIO</span>
+      </div>
+
+      <div class="w-full bg-surface border border-border rounded-lg p-lg flex flex-col items-center gap-md text-center">
+        <div class="w-12 h-12 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">hourglass_top</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Lendo a ficha…</h2>
+          <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+            Identificando número do cartão, TAG e matrícula neste aparelho.
+          </p>
+        </div>
+
+        <!-- Indicador indeterminado sem barra parcialmente preenchida -->
+        <div role="status" aria-label="Leitura em andamento" class="flex items-center justify-center gap-sm py-xs">
+          <span class="material-symbols-outlined text-headline-lg text-primary animate-spin" aria-hidden="true">progress_activity</span>
+          <span class="font-label text-label-md text-text-secondary" data-design-text-token="label-md">Processamento local em curso</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Ações de saída rápida -->
+    <footer class="p-md bg-surface border-t border-border flex flex-col gap-sm">
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-btn-primary px-lg bg-primary text-on-primary rounded inline-flex items-center justify-center gap-sm hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Preencher agora</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full min-h-touch-min px-md bg-surface text-on-surface border border-border rounded inline-flex items-center justify-center gap-sm hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="font-label text-label-md" data-design-text-token="label-md">Cancelar</span>
+      </button>
+    </footer>
+  </div>
+
+
+</body></html>

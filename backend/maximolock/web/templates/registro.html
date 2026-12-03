@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, text, primary, secondary, hidden %}
+{% block title %}Novo registro{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-md">Registrar abertura</h1>
+<div class="grid gap-lg md:grid-cols-2">
+  <form method="post" action="/web/registro/ocr" enctype="multipart/form-data" class="bg-surface rounded-lg border border-border p-md space-y-md">
+    {{ csrf(actor) }}<input type="hidden" name="key" value="{{ key }}">
+    {{ hidden(values, ["tipo", "site", "quando", "modo", "serial", "tag", "departamento", "solicitante", "operador", "lacre", "os"]) }}
+    <h2 class="text-headline-md">Ler ficha (opcional)</h2>
+    <p class="text-body-md text-text-secondary">A imagem vai apenas ao serviço interno; a leitura só sugere valores.</p>
+    <label class="block"><span class="text-label-md">Imagem da ficha (JPEG ou PNG)</span>
+      <input type="file" name="arquivo" accept="image/jpeg,image/png" class="mt-xs block w-full min-h-touch-min"></label>
+    {{ secondary("Ler ficha") }}
+    {% if values.job %}<p class="text-body-md">Imagem do reconhecimento será anexada como evidência inicial.</p>{% endif %}
+  </form>
+  <form method="post" action="/web/registro/conferir" class="bg-surface rounded-lg border border-border p-md space-y-md">
+    {{ csrf(actor) }}{{ hidden(values, ["site", "job", "modo"]) }}
+    <h2 class="text-headline-md">Dados da ficha</h2>
+    <label class="block"><span class="text-label-md">Tipo de cartão *</span>
+      <select name="tipo" class="mt-xs block w-full min-h-touch-min rounded border border-border bg-surface px-sm">
+        {% for k, v in TYPE_LABEL.items() %}<option value="{{ k }}" {% if values.tipo == k %}selected{% endif %}>{{ v }}{% if k != "ELETRICO" %} (modelo em protótipo){% endif %}</option>{% endfor %}
+      </select></label>
+    {{ text("serial", "Número do cartão", values.serial, true) }}
+    {{ text("tag", "TAG", values.tag, true, "Ex.: área X8, equipamento X8K12, dispositivo X8K12SN01") }}
+    {{ text("departamento", "Departamento", values.departamento) }}
+    {{ text("solicitante", "Solicitante (nome ou matrícula)", values.solicitante, true) }}
+    {{ text("operador", "Operador (nome ou matrícula)", values.operador) }}
+    {{ text("lacre", "Lacre", values.lacre) }}
+    {{ text("os", "Nº OS — referência não verificada", values.os, false, "Integração futura com Maximo: a OS não é consultada.") }}
+    <label class="block"><span class="text-label-md">Data e hora da abertura *</span>
+      <input type="datetime-local" name="quando" value="{{ values.quando }}" required
+        class="mt-xs block w-full min-h-touch-min rounded border border-border bg-surface px-sm"></label>
+    {{ primary("Conferir sugestões") }}
+  </form>
+</div>
+{% endblock %}

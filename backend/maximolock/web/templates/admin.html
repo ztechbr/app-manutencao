@@ -1,0 +1,51 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, primary, secondary %}
+{% block title %}Administração{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-md">Administração</h1>
+{% set field = "mt-xs block min-h-touch-min rounded border border-border bg-surface px-sm" %}
+<section class="bg-surface rounded-lg border border-border p-md mb-md" aria-labelledby="h-prop">
+  <h2 id="h-prop" class="text-headline-md mb-sm">Cadastros provisórios ({{ proposals|length }})</h2>
+  {% for p in proposals %}
+  <form method="post" action="/web/admin/propostas" class="border-t border-border py-sm flex flex-wrap gap-sm items-end">
+    {{ csrf(actor) }}<input type="hidden" name="id" value="{{ p.id }}">
+    <p class="min-w-60"><strong>{{ p.kind }}</strong>: {{ p.value }}{% if p.details.matricula %} · matrícula {{ p.details.matricula }}{% endif %}{% if p.details.levelSintatico %} · {{ p.details.levelSintatico }}{% endif %}</p>
+    <label><span class="text-label-sm">Decisão</span><select name="decision" class="{{ field }}">
+      <option value="CRIAR_OFICIAL">Criar oficial</option><option value="MAPEAR">Mapear para existente</option><option value="REJEITAR">Rejeitar</option></select></label>
+    <label><span class="text-label-sm">ID oficial (mapear)</span><input name="officialId" class="{{ field }}"></label>
+    <label><span class="text-label-sm">Motivo</span><input name="reason" class="{{ field }}"></label>
+    {{ secondary("Decidir") }}
+  </form>{% else %}<p>Nenhum cadastro pendente.</p>{% endfor %}
+</section>
+<section class="bg-surface rounded-lg border border-border p-md mb-md" aria-labelledby="h-conf">
+  <h2 id="h-conf" class="text-headline-md mb-sm">Conflitos ({{ conflicts|length }})</h2>
+  {% for c in conflicts %}
+  <form method="post" action="/web/admin/conflitos" class="border-t border-border py-sm flex flex-wrap gap-sm items-end">
+    {{ csrf(actor) }}<input type="hidden" name="id" value="{{ c.id }}">
+    <p class="min-w-60">Cartão <strong class="tabular-nums">{{ c.serial or c.cardId }}</strong> · {{ c.reason }} · servidor v{{ c.serverVersion }} / base v{{ c.clientBaseVersion }}</p>
+    <label><span class="text-label-sm">Decisão</span><select name="decision" class="{{ field }}">
+      <option value="MANTER_SERVIDOR">Manter versão do servidor</option><option value="APLICAR_COMO_CORRECAO">Aplicar como correção</option></select></label>
+    <label><span class="text-label-sm">Motivo *</span><input name="reason" required minlength="5" class="{{ field }}"></label>
+    {{ secondary("Decidir") }}
+  </form>{% else %}<p>Nenhum conflito aberto.</p>{% endfor %}
+</section>
+<section class="bg-surface rounded-lg border border-border p-md mb-md"><h2 class="text-headline-md mb-sm">Quarentena ({{ quarantine|length }})</h2>
+  <ul class="text-body-md">{% for q in quarantine %}<li>{{ q.receivedAt[:16] }} · {{ q.reason }} · dispositivo {{ q.deviceId or "—" }}</li>{% else %}<li>Nenhum evento em quarentena.</li>{% endfor %}</ul></section>
+<section class="bg-surface rounded-lg border border-border p-md mb-md"><h2 class="text-headline-md mb-sm">Importar cadastros (CSV/XLSX)</h2>
+  <form method="post" action="/web/admin/importacao" enctype="multipart/form-data" class="flex flex-wrap gap-sm items-end">
+    {{ csrf(actor) }}
+    <label><span class="text-label-sm">Tipo</span><select name="kind" class="{{ field }}"><option value="pessoas">Pessoas</option><option value="tags">TAGs</option><option value="departamentos">Departamentos</option></select></label>
+    <label><span class="text-label-sm">Arquivo</span><input type="file" name="arquivo" accept=".csv,.xlsx" class="mt-xs block min-h-touch-min"></label>
+    <label class="flex gap-xs items-center min-h-touch-min"><input type="checkbox" name="apply" class="size-5"> Aplicar (sem marcar = prévia)</label>
+    {{ secondary("Enviar") }}
+  </form>
+  {% if import_report %}<div class="mt-sm text-body-md" role="status"><p>Linhas lidas: {{ import_report.rows }} · com erro: {{ (import_report.get("errors") or [])|length }} · aplicado: {{ "sim" if import_report.get("applied") else "não" }}</p>
+    <ul>{% for e in (import_report.get("errors") or [])[:50] %}<li>Linha {{ e.line }}: {{ e.field }} — {{ e.message }}</li>{% endfor %}</ul></div>{% endif %}
+</section>
+<section class="bg-surface rounded-lg border border-border p-md"><h2 class="text-headline-md mb-sm">Dispositivos</h2>
+  <form method="post" action="/web/admin/dispositivos" class="flex flex-wrap gap-sm items-end mb-sm">{{ csrf(actor) }}
+    <label><span class="text-label-sm">Usuário</span><select name="userId" class="{{ field }}">{% for u in users %}<option value="{{ u.id }}">{{ u.login }}</option>{% endfor %}</select></label>
+    {{ secondary("Provisionar dispositivo") }}</form>
+  <ul class="text-body-md space-y-xs">{% for d in devices %}<li class="flex flex-wrap gap-sm items-center"><span class="tabular-nums">{{ d.id }}</span> · {{ d.user }} · {{ "REVOGADO" if d.revoked else "ativo" }} · último contato {{ (d.lastContactAt or "—")[:16] }}
+    {% if not d.revoked %}<form method="post" action="/web/admin/dispositivos/revogar" class="flex gap-xs">{{ csrf(actor) }}<input type="hidden" name="id" value="{{ d.id }}"><input name="reason" required placeholder="Motivo" class="min-h-touch-min rounded border border-border px-sm">{{ secondary("Revogar") }}</form>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

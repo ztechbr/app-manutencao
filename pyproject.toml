@@ -1,0 +1,52 @@
+[project]
+name = "maximolock"
+version = "0.1.0"
+description = "Maximo Lock MVP: API FastAPI, web Jinja2, worker OCR do PC e painel Streamlit (dados sinteticos)."
+requires-python = ">=3.14"
+# Versões exatas (lock completo em requirements.lock.txt). Python 3.14 ainda não homologado pela TI.
+dependencies = [
+  "fastapi==0.165.0", "starlette==1.10.0", "uvicorn==0.55.0", "Jinja2==3.1.6", "python-multipart==0.0.34",
+  "SQLAlchemy==2.1.9", "alembic==1.20.1", "pyodbc==5.5.0", "pydantic==2.14.4", "argon2-cffi==25.1.0",
+  "cryptography==51.0.0", "openpyxl==3.1.5", "pillow==13.0.0", "httpx==0.29.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit==1.68.0"]
+# Motor OCR do worker: somente após aprovação do PoC T006/T028 (modelo, licença e hash registrados).
+ocr = ["onnxruntime==1.32.0", "numpy==2.5.5", "opencv-python-headless==5.1.0.95"]
+dev = ["pytest==9.2.0", "ruff==0.17.6", "mypy==2.4.1"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+src = ["backend", "ocr_worker", "dashboard"]
+extend-exclude = ["mobile", "docs/stitch", ".venv", "tools/check_source_lines.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF"]
+# N818: exceções de domínio nomeadas em português; B008: Depends() padrão FastAPI.
+ignore = ["S101", "RUF001", "RUF002", "RUF003", "B008", "N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S108", "S311"]
+"backend/migrations/**" = ["N999"]
+# camelCase é o contrato JSON versionado (docs/api-contracts.md).
+"backend/maximolock/api/schemas.py" = ["N815"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = ["backend", "ocr_worker", "dashboard"]
+packages = ["maximolock", "maximolock_ocr", "maximolock_dash"]
+ignore_missing_imports = true
+disallow_untyped_decorators = false
+warn_return_any = false
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "ocr_worker", "dashboard"]
+testpaths = ["backend/tests", "ocr_worker/tests", "dashboard/tests"]
+markers = [
+  "sqlserver: requer SQL Server (MAXIMOLOCK_TEST_MSSQL_URL)",
+  "browser: requer navegador e driver locais",
+]
+addopts = "-q"

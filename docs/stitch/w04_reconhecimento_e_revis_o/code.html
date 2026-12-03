@@ -1,0 +1,242 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>W04 — Reconhecimento e Revisão — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Cabeçalho verde escuro -->
+    <header class="min-h-16 bg-primary-dark text-on-primary-dark px-lg py-sm flex flex-wrap items-center justify-between gap-md border-b border-primary">
+      <div class="flex flex-wrap items-center gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+          <span class="font-headline text-headline-md" data-design-text-token="headline-md">Maximo Lock</span>
+        </div>
+        <span class="px-sm py-xs rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">
+          Demonstração — dados fictícios
+        </span>
+      </div>
+      <div class="flex items-center gap-md">
+        <div class="text-right">
+          <p class="font-label text-label-md tabular-nums" data-design-text-token="label-md">Ana Exemplo · 0047</p>
+          <p class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">Manutenção exemplo · CC-DEMO</p>
+        </div>
+        <span class="material-symbols-outlined text-headline-lg text-primary-soft" aria-hidden="true">account_circle</span>
+      </div>
+    </header>
+
+    <div class="flex flex-1 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <!-- Barra lateral fixa -->
+      <aside class="hidden lg:flex w-64 bg-surface border-r border-border p-md flex-col justify-between shrink-0 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <nav aria-label="Navegação principal" class="flex flex-col gap-xs">
+          <a href="#inicio" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">home</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Início</span>
+          </a>
+          <a href="#novo-registro" aria-current="page" class="min-h-touch-min px-md rounded flex items-center gap-sm bg-primary-soft text-on-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Novo registro</span>
+          </a>
+          <a href="#cartoes" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Cartões</span>
+          </a>
+          <a href="#registrar-desbloqueio" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">lock_open</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Registrar Desbloqueio</span>
+          </a>
+          <a href="#dashboard" class="min-h-touch-min px-md rounded flex items-center gap-sm text-on-surface hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Dashboard</span>
+          </a>
+        </nav>
+
+        <div class="p-sm bg-surface-subtle border border-border rounded-md">
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+            Sistema exclusivamente documental. Não controla máquinas nem autoriza intervenção física.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Conteúdo principal -->
+      <main class="flex-1 p-md lg:p-xl max-w-6xl flex flex-col gap-md">
+        <!-- Barra de leitura cancelável no servidor interno -->
+        <div role="status" class="bg-surface border border-border rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary animate-spin" aria-hidden="true">progress_activity</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Lendo imagem no servidor interno…</span>
+            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Você pode continuar digitando os campos ao lado.</span>
+          </div>
+          <button type="button" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-label text-label-md hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            Cancelar leitura
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+          <!-- Esquerda: imagem da ficha + erro de arquivo inválido -->
+          <section aria-label="Arquivo da ficha" class="lg:col-span-5 bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <h1 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Imagem da ficha</h1>
+              <span class="px-sm py-xs rounded bg-surface-subtle text-text-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">EXEMPLO FICTÍCIO</span>
+            </div>
+
+            <div class="bg-surface-subtle border border-border rounded-md p-md flex justify-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3Jpu7SF42GWdPhUD_ZPXa-xFpZl1z4YZuMbgCTfNb2yav9Nsc6oAm86A9RuOzY_5uo_7qHhxNLZXGF3kGClPHTa1z2wgl1u8a3JX8h1E3vEv-2Fg8Lb6YveZxB7wEhbm0uO6R3Az3htN470n20RJkL2TU6_ZWs7RTG14TXr4fBwCgmLi_JEodUiAgHR3JR9jKoF_50iHGGlkvi9PcrC4lwbiep5IKNrp0yA8vnphWNLnMg7Zl5TUppm6l0ZTfruk" alt="Ilustração sintética de ficha de bloqueio com marca d&#39;água EXEMPLO FICTÍCIO" class="w-full max-w-[260px] h-auto rounded border border-border object-contain">
+            </div>
+
+            <!-- Variante erro de arquivo inválido -->
+            <div role="alert" class="bg-lock-active-bg border border-lock-active/30 rounded-md p-md flex flex-col gap-sm text-on-lock-active-bg">
+              <div class="flex items-start gap-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+                <div class="flex flex-col gap-xs">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">Arquivo inválido</span>
+                  <p class="font-body text-body-md" data-design-text-token="body-md">O anexo anterior não pôde ser lido. Envie JPG ou PNG legível.</p>
+                </div>
+              </div>
+              <button type="button" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-label text-label-md self-start hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                Tentar outro
+              </button>
+            </div>
+          </section>
+
+          <!-- Direita: revisão com OCR ambíguo X8KI2 -->
+          <section aria-label="Revisão dos campos" class="lg:col-span-7 bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Revisão e digitação livre</h2>
+
+            <!-- Bloco de OCR ambíguo sem seleção automática -->
+            <div class="bg-force-active-bg border border-force-active/30 rounded-md p-md flex flex-col gap-sm">
+              <div class="flex items-center gap-sm text-on-force-active-bg">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Leitura ambígua detectada: X8KI2</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-sm">
+                <label class="min-h-touch-min px-md bg-surface border border-border rounded inline-flex items-center gap-sm cursor-pointer focus-within:ring-2 focus-within:ring-focus">
+                  <input type="radio" name="w04_tag" value="X8K12" class="text-primary focus:ring-focus">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">X8K12</span>
+                </label>
+                <label class="min-h-touch-min px-md bg-surface border border-border rounded inline-flex items-center gap-sm cursor-pointer focus-within:ring-2 focus-within:ring-focus">
+                  <input type="radio" name="w04_tag" value="X8K13" class="text-primary focus:ring-focus">
+                  <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">X8K13</span>
+                </label>
+                <button type="button" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-label text-label-md hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                  Digitar outro TAG
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Número do cartão</span>
+                <input type="text" value="91005" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+              </label>
+              <label class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Solicitante (matrícula)</span>
+                <input type="text" value="0047 — Ana Exemplo" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+              </label>
+            </div>
+
+            <div class="pt-md border-t border-border flex justify-end">
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-btn-primary px-xl bg-primary text-on-primary rounded inline-flex items-center justify-center gap-sm hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Confirmar e salvar</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+/* Painel Streamlit: só tema + utilitários com prefixo ml (sem reset global). Saída: dashboard/static/dashboard.css */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(ml);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./theme.css" prefix(ml);
+@source "../dashboard/maximolock_dash/render.py";

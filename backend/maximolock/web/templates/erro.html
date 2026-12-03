@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Erro{% endblock %}
+{% block content %}
+<div role="alert" class="rounded-md border-l-4 border-lock-active bg-lock-active-bg text-lock-active p-md">
+  <p class="font-semibold">{{ message }}</p>
+  <p class="text-body-md">Nada foi salvo nesta ação. <a class="underline" href="/web">Voltar ao início</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-md">Olá, {{ actor.display_name }}</h1>
+<div class="grid gap-md md:grid-cols-3">
+  <div class="rounded-md bg-surface border border-border border-l-4 border-l-lock-active p-md">
+    <p class="text-label-md">Cartões sem baixa confirmada</p><p class="text-display-lg tabular-nums">{{ ativos }}</p></div>
+  <div class="rounded-md bg-surface border border-border border-l-4 border-l-force-active p-md">
+    <p class="text-label-md">Conflitos aguardando decisão</p><p class="text-display-lg tabular-nums">{{ conflitos }}</p></div>
+  <div class="rounded-md bg-surface border border-border p-md space-y-sm">
+    {% if can_write %}
+    <a class="flex items-center justify-center min-h-btn-primary rounded bg-primary text-white text-label-lg hover:bg-primary-dark" href="/web/registro">Registrar abertura</a>
+    <a class="flex items-center justify-center min-h-touch-min rounded border border-primary text-primary-dark text-label-md hover:bg-primary-soft" href="/web/cartoes?estado=ativos">Registrar DESBLOQUEIO</a>
+    {% else %}<p class="text-body-md">Perfil de consulta: registro desabilitado.</p>{% endif %}
+    <a class="flex items-center justify-center min-h-touch-min rounded border border-primary text-primary-dark text-label-md hover:bg-primary-soft" href="/web/cartoes">Buscar cartões</a>
+  </div>
+</div>
+{% endblock %}

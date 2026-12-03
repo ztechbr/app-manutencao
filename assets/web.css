@@ -1,0 +1,10 @@
+/* Web operacional (FastAPI/Jinja2). Saída: backend/maximolock/web/static/web.css */
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@source "../backend/maximolock/web/templates";
+@source "../backend/maximolock/web/common.py";
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+}

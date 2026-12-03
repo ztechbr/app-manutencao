@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M19 — Novo Item Provisório — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabeçalho contextual -->
+    <header class="bg-primary-dark text-on-primary-dark px-md py-sm flex items-center gap-sm">
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Voltar" class="min-h-touch-min min-w-touch-min bg-primary text-on-primary rounded inline-flex items-center justify-center hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+      </button>
+      <div class="flex flex-col">
+        <h1 class="font-title text-title-md" data-design-text-token="title-md">Novo item provisório</h1>
+        <p class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">Demonstração — dados fictícios</p>
+      </div>
+    </header>
+
+    <main class="p-md flex flex-col gap-md flex-1">
+      <!-- Seletor de categoria -->
+      <fieldset class="bg-surface border border-border rounded-lg p-md flex flex-col gap-sm">
+        <legend class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tipo de cadastro</legend>
+        <div class="grid grid-cols-3 gap-xs">
+          <label class="min-h-touch-min px-sm bg-primary-soft text-on-primary-soft border border-primary rounded flex items-center justify-center gap-xs cursor-pointer">
+            <input type="radio" name="tipo_item" value="TAG" checked class="sr-only">
+            <span class="font-label text-label-md" data-design-text-token="label-md">TAG</span>
+          </label>
+          <label class="min-h-touch-min px-sm bg-surface text-on-surface border border-border rounded flex items-center justify-center gap-xs cursor-pointer">
+            <input type="radio" name="tipo_item" value="Pessoa" class="sr-only">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Pessoa</span>
+          </label>
+          <label class="min-h-touch-min px-sm bg-surface text-on-surface border border-border rounded flex items-center justify-center gap-xs cursor-pointer">
+            <input type="radio" name="tipo_item" value="Departamento" class="sr-only">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Depto.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Campo de entrada + verificação de duplicidade -->
+      <section aria-label="Dados do item provisório" class="bg-surface border border-border rounded-lg p-md flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Código do TAG</span>
+          <input type="text" value="X8K14" placeholder="Ex.: X8K14" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+        </label>
+
+        <!-- Verificação de duplicidade -->
+        <div class="bg-surface-subtle border border-border rounded-md p-sm flex flex-col gap-xs">
+          <div class="flex items-center gap-xs text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">fact_check</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Verificação de duplicidade</span>
+          </div>
+          <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">
+            Sem correspondência exata. Similares no catálogo: X8K12, X8K13.
+          </p>
+        </div>
+      </section>
+
+      <!-- Aviso obrigatório -->
+      <div role="note" class="bg-force-active-bg border border-force-active/30 rounded-md p-md flex items-start gap-sm text-on-force-active-bg">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">pending</span>
+        <p class="font-label text-label-md" data-design-text-token="label-md">
+          Cadastro provisório, aguarda validação.
+        </p>
+      </div>
+
+      <!-- Botão primário 56px -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-btn-primary px-lg bg-primary text-on-primary rounded inline-flex items-center justify-center gap-sm hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Propor cadastro</span>
+      </button>
+    </main>
+  </div>
+
+
+</body></html>

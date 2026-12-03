@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% from "_macros.html" import card_status, band %}
+{% block title %}Cartão {{ card.serial }}{% endblock %}
+{% block content %}
+{% set st = status_text(card.docState, card.type, card.baixaConfirmada) %}
+<section class="bg-surface rounded-lg border border-border {{ band(st[1]) }} p-md mb-md">
+  <h1 class="text-headline-lg tabular-nums">{{ card.serial }} · {{ card.tag }}</h1>
+  <p class="mt-xs">{{ card_status(card) }} {% if card.prototype %}<span class="text-label-sm">Modelo em protótipo</span>{% endif %}</p>
+  <dl class="mt-md grid gap-sm md:grid-cols-3 text-body-md">
+    <div><dt class="text-label-md">Tipo</dt><dd>{{ TYPE_LABEL.get(card.type, card.type) }}</dd></div>
+    <div><dt class="text-label-md">Nível da TAG</dt><dd>{{ LEVEL_LABEL.get(card.tagLevel, "Fora do padrão") }}</dd></div>
+    <div><dt class="text-label-md">Departamento</dt><dd>{{ card.department or "—" }}</dd></div>
+    <div><dt class="text-label-md">Abertura</dt><dd class="tabular-nums">{{ card.openedAt }}</dd></div>
+    <div><dt class="text-label-md">DESBLOQUEIO</dt><dd class="tabular-nums">{{ card.unlockAt or "—" }}</dd></div>
+    <div><dt class="text-label-md">OS</dt><dd>{% set os = (card.snapshot or {}).get("os") or {} %}{% if os.get("numero") %}Referência não verificada: {{ os.numero }}{% else %}Integração futura{% endif %}</dd></div>
+  </dl>
+  {% if card.pendingFields %}<p class="mt-sm text-force-active">Pendências: {{ card.pendingFields | join(", ") }}</p>{% endif %}
+  {% if can_write and card.docState == "ABERTURA_REGISTRADA" %}
+  <a class="mt-md inline-flex items-center min-h-btn-primary rounded bg-primary px-lg text-white text-label-lg hover:bg-primary-dark" href="/web/cartoes/{{ card.id }}/desbloqueio">Registrar DESBLOQUEIO</a>{% endif %}
+</section>
+{% if card.conflicts %}<section class="bg-lock-active-bg rounded-lg border-l-4 border-lock-active p-md mb-md"><h2 class="text-headline-md">Conflitos</h2>
+  <ul>{% for c in card.conflicts %}<li>{{ c.reason }} — {{ c.status }}</li>{% endfor %}</ul></section>{% endif %}
+<section class="bg-surface rounded-lg border border-border p-md mb-md"><h2 class="text-headline-md">Evidências</h2>
+  <ul class="space-y-xs">{% for e in card.evidences %}<li>{{ e.phase }} · {{ e.state }} · recebida {{ e.receivedAt[:16] }}
+    {% if can_photos and e.viewable %} · <a class="underline" href="/web/evidencias/{{ e.id }}">abrir foto</a>{% endif %}</li>
+  {% else %}<li>Nenhuma evidência recebida.</li>{% endfor %}</ul></section>
+<section class="bg-surface rounded-lg border border-border p-md"><h2 class="text-headline-md">Histórico</h2>
+  <ol class="space-y-xs text-body-md">{% for e in card.events %}<li>v{{ e.version }} · {{ e.type }} · {{ e.channel }} · {{ e.actor }} · recebido {{ e.receivedAt[:16].replace("T", " ") }}</li>{% endfor %}</ol>
+  {% if card.audit %}<h3 class="mt-md text-title-md">Auditoria</h3><ol class="text-body-md">{% for a in card.audit %}<li>{{ a.receivedAt[:16] }} · {{ a.action }} · {{ a.actor }}{% if a.reason %} · {{ a.reason }}{% endif %}</li>{% endfor %}</ol>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,61 @@
+/* Tokens do sistema visual Stitch (docs/stitch/maximo_lock_design_system.md), compartilhados pelo web e pelo painel. */
+@theme {
+  --color-primary: #237A50;
+  --color-primary-dark: #164C37;
+  --color-primary-soft: #DCEEE3;
+  --color-background: #F4F7F5;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EDF3EF;
+  --color-on-surface: #172D24;
+  --color-text-secondary: #52665B;
+  --color-border: #CBD8D0;
+  --color-lock-active: #B42318;
+  --color-lock-active-bg: #FDE9E7;
+  --color-force-active: #995600;
+  --color-force-active-bg: #FFF1D6;
+  --color-unlock-confirmed: #52616B;
+  --color-unlock-confirmed-bg: #EDF0F2;
+  --color-focus: #1D4ED8;
+
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-touch-min: 48px;
+  --spacing-btn-primary: 56px;
+
+  /* Inter apenas se instalada localmente (sem Google Fonts/CDN); senão, fonte do sistema. */
+  --font-body: "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --text-display-lg: 36px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--font-weight: 700;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 32px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--font-weight: 600;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 600;
+}

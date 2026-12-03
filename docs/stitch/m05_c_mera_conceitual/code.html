@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M05 — Câmera Conceitual — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-on-surface text-on-primary font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-on-surface flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Barra superior da câmera -->
+    <header class="bg-primary-dark text-on-primary-dark px-md py-sm flex items-center justify-between gap-sm">
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="min-h-touch-min px-md bg-surface text-on-surface border border-border rounded inline-flex items-center justify-center gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Cancelar</span>
+      </button>
+
+      <span class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">
+        Demonstração — dados fictícios
+      </span>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar lanterna" aria-pressed="false" class="min-h-touch-min min-w-touch-min bg-primary text-on-primary rounded inline-flex items-center justify-center hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">flash_off</span>
+      </button>
+    </header>
+
+    <!-- Visor conceitual com guia de enquadramento -->
+    <main class="p-md flex-1 flex flex-col items-center justify-center gap-md">
+      <p class="font-label text-label-md text-on-primary text-center" data-design-text-token="label-md">
+        Alinhe a ficha física dentro da moldura
+      </p>
+
+      <div class="w-full max-w-[300px] p-sm border-2 border-dashed border-primary-soft rounded-lg bg-surface-subtle flex flex-col items-center gap-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3Jpu7SF42GWdPhUD_ZPXa-xFpZl1z4YZuMbgCTfNb2yav9Nsc6oAm86A9RuOzY_5uo_7qHhxNLZXGF3kGClPHTa1z2wgl1u8a3JX8h1E3vEv-2Fg8Lb6YveZxB7wEhbm0uO6R3Az3htN470n20RJkL2TU6_ZWs7RTG14TXr4fBwCgmLi_JEodUiAgHR3JR9jKoF_50iHGGlkvi9PcrC4lwbiep5IKNrp0yA8vnphWNLnMg7Zl5TUppm6l0ZTfruk" alt="Prévia conceitual da ficha de bloqueio enquadrada com marca d&#39;água EXEMPLO FICTÍCIO" class="w-full h-auto rounded object-contain">
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">EXEMPLO FICTÍCIO</span>
+      </div>
+    </main>
+
+    <!-- Controles inferiores: disparador e preenchimento manual -->
+    <footer class="bg-primary-dark px-md py-lg flex flex-col items-center gap-md">
+      <div class="w-full flex items-center justify-between gap-md">
+        <button type="button" class="min-h-touch-min px-md bg-primary text-on-primary rounded inline-flex items-center gap-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Preencher manualmente</span>
+        </button>
+
+        <!-- Disparador -->
+        <button type="button" aria-label="Capturar foto da ficha" class="w-16 h-16 rounded-full bg-surface text-primary-dark border-4 border-primary-soft inline-flex items-center justify-center hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">photo_camera</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, hidden, primary, secondary %}
+{% block title %}Lendo ficha{% endblock %}
+{% block content %}
+<section class="max-w-xl bg-surface rounded-lg border border-border p-md space-y-md" aria-live="polite">
+  <h1 class="text-headline-lg">Lendo ficha…</h1>
+  <p>Situação do reconhecimento: <strong>{{ {"QUEUED": "na fila", "RUNNING": "em leitura"}.get(job.status, job.status) }}</strong></p>
+  <p class="text-body-md text-text-secondary">Você pode cancelar e preencher manualmente a qualquer momento.</p>
+  <form method="post" action="/web/registro/ocr/status" class="flex flex-wrap gap-sm">
+    {{ csrf(actor) }}{{ hidden(values, ["tipo", "site", "quando", "modo", "job", "serial", "tag", "departamento", "solicitante", "operador", "lacre", "os"]) }}
+    {{ primary("Verificar resultado") }}{{ secondary("Cancelar e preencher manualmente", "cancelar", "1") }}
+  </form>
+</section>
+{% endblock %}

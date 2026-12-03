@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M10 — Lista de Cartões — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div>
+      <!-- Cabeçalho institucional -->
+      <header class="bg-primary-dark text-on-primary-dark px-md py-md flex items-center justify-between gap-sm">
+        <div class="flex flex-col">
+          <h1 class="font-title text-title-md" data-design-text-token="title-md">Cartões registrados</h1>
+          <p class="font-label text-label-sm text-primary-soft" data-design-text-token="label-sm">Demonstração — dados fictícios</p>
+        </div>
+        <span class="font-label text-label-sm text-primary-soft tabular-nums" data-design-text-token="label-sm">10:20</span>
+      </header>
+
+      <!-- Aviso de dados locais desatualizados -->
+      <div role="note" class="bg-force-active-bg border-b border-border px-md py-sm flex items-center gap-sm text-on-force-active-bg">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">sync_problem</span>
+        <p class="font-body text-body-md" data-design-text-token="body-md">
+          Dados locais podem estar desatualizados. Última sincronização: 10:20.
+        </p>
+      </div>
+
+      <main class="p-md flex flex-col gap-md">
+        <!-- Busca por serial ou TAG -->
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Buscar por serial ou TAG</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-md text-text-secondary pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Ex.: 91001 ou X8K12" class="w-full min-h-touch-min pl-2xl pr-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+          </div>
+        </label>
+
+        <!-- Filtros: tipo / estado / nível -->
+        <div class="flex flex-wrap gap-xs" aria-label="Filtros">
+          <span class="px-sm py-xs rounded bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Tipo: Todos</span>
+          <span class="px-sm py-xs rounded bg-surface border border-border text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Estado: Ativos primeiro</span>
+          <span class="px-sm py-xs rounded bg-surface border border-border text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Nível: Todos</span>
+        </div>
+
+        <!-- Lista ordenada: ativos antigos primeiro -->
+        <section aria-label="Lista de cartões" class="flex flex-col gap-sm">
+          <!-- 91001: ativo mais antigo (10/11) destacado em vermelho -->
+          <a href="#cartao-91001" class="bg-surface border border-border border-l-4 border-l-lock-active rounded-md p-md flex flex-col gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">91001 · X8</span>
+              <span data-component-id="badge-lock-active" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-lock-active-bg text-on-lock-active-bg border border-lock-active/20 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Bloqueio ativo</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">Elétrico · Aberto em 10/11 08:00</p>
+          </a>
+
+          <!-- 91002: ativo (27/11) -->
+          <a href="#cartao-91002" class="bg-surface border border-border border-l-4 border-l-lock-active rounded-md p-md flex flex-col gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">91002 · X8K12</span>
+              <span data-component-id="badge-lock-active" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-lock-active-bg text-on-lock-active-bg border border-lock-active/20 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Bloqueio ativo</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">Mecânico · Aberto em 27/11 09:10</p>
+          </a>
+
+          <!-- 91003: FORCE ativo em âmbar -->
+          <a href="#cartao-91003" class="bg-surface border border-border border-l-4 border-l-force-active rounded-md p-md flex flex-col gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">91003 · X8K12SN01</span>
+              <span data-component-id="badge-force-active" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-force-active-bg text-on-force-active-bg border border-force-active/20 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">FORCE ativo</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">FORCE · Aberto em 29/11 11:00</p>
+          </a>
+
+          <!-- 91004: Desbloqueio confirmado em cinza neutro -->
+          <a href="#cartao-91004" class="bg-surface border border-border border-l-4 border-l-unlock-confirmed rounded-md p-md flex flex-col gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">91004 · X8K12</span>
+              <span data-component-id="badge-unlock-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-unlock-confirmed-bg text-on-unlock-confirmed-bg border border-unlock-confirmed/20 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock_open</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Desbloqueio confirmado</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">Elétrico · Desbloqueio 28/11 16:30</p>
+          </a>
+
+          <!-- 91006: Desbloqueio confirmado em cinza neutro -->
+          <a href="#cartao-91006" class="bg-surface border border-border border-l-4 border-l-unlock-confirmed rounded-md p-md flex flex-col gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">91006 · X9</span>
+              <span data-component-id="badge-unlock-confirmed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-unlock-confirmed-bg text-on-unlock-confirmed-bg border border-unlock-confirmed/20 shrink-0">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock_open</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Desbloqueio confirmado</span>
+              </span>
+            </div>
+            <p class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">Mecânico · Desbloqueio 30/11 09:00</p>
+          </a>
+        </section>
+      </main>
+    </div>
+
+    <!-- Navegação inferior compartilhada -->
+    <nav aria-label="Navegação inferior" class="bg-surface border-t border-border grid grid-cols-3">
+      <a href="#inicio" class="min-h-btn-primary py-xs flex flex-col items-center justify-center gap-xs text-text-secondary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Início</span>
+      </a>
+      <a href="#cartoes" aria-current="page" class="min-h-btn-primary py-xs flex flex-col items-center justify-center gap-xs text-primary bg-primary-soft/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined" aria-hidden="true">fact_check</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Cartões</span>
+      </a>
+      <a href="#pendencias" class="min-h-btn-primary py-xs flex flex-col items-center justify-center gap-xs text-text-secondary hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+        <span class="material-symbols-outlined" aria-hidden="true">sync_problem</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Pendências</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

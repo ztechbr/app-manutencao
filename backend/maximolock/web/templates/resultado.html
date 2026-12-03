@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% from "_macros.html" import band %}
+{% block title %}Resultado{% endblock %}
+{% block content %}
+{% set ok = result.result in ("accepted", "duplicate") %}
+<section class="max-w-xl bg-surface rounded-lg border border-border {{ band('neutral' if ok else 'lock') }} p-md space-y-sm" role="status">
+  {% if ok %}
+  <h1 class="text-headline-lg">Registro confirmado pelo servidor</h1>
+  <p>Versão {{ result.serverVersion }}{% if result.result == "duplicate" %} — envio repetido reconhecido, nada duplicado{% endif %}.</p>
+  {% if photo %}<p>Foto {{ "registrada" if photo.result == "accepted" else "já registrada" }}; {% if photo.baixaConfirmada %}baixa confirmada.{% else %}baixa ainda não confirmada.{% endif %}</p>{% endif %}
+  {% else %}
+  <h1 class="text-headline-lg text-lock-active">Registro não aplicado</h1>
+  <p>{{ result.message or result.errorCode }}</p>
+  {% if result.result == "conflict" %}<p>Sua versão foi preservada para decisão do administrador. Não registre novamente.</p>{% endif %}
+  {% endif %}
+  <p><a class="underline" href="/web/cartoes/{{ result.cardId }}">Ver cartão</a> · <a class="underline" href="/web">Início</a></p>
+</section>
+{% endblock %}

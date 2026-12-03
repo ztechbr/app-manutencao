@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head %}{% endblock %}
+  <title>{% block title %}Maximo Lock{% endblock %} — Maximo Lock</title>
+  <link rel="stylesheet" href="/static/web.css">
+</head>
+<body class="bg-background text-on-surface font-body min-h-screen">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:p-sm focus:bg-surface">Ir para o conteúdo</a>
+  <header class="bg-primary-dark text-white">
+    <div class="max-w-6xl mx-auto px-md py-sm flex flex-wrap items-center gap-md">
+      <a href="/web" class="text-headline-md font-semibold">Maximo Lock</a>
+      <span class="text-label-sm bg-force-active-bg text-force-active rounded px-sm py-xs">Demonstração — dados fictícios</span>
+      {% if actor %}
+      <nav aria-label="Principal" class="flex flex-wrap gap-sm ml-auto text-label-md">
+        <a class="px-sm py-xs rounded hover:bg-primary focus-visible:outline-2 focus-visible:outline-focus" href="/web">Início</a>
+        {% if actor.role.value in ("OPERADOR", "ADMIN") %}
+        <a class="px-sm py-xs rounded hover:bg-primary" href="/web/registro">Novo registro</a>
+        {% endif %}
+        <a class="px-sm py-xs rounded hover:bg-primary" href="/web/cartoes">Cartões</a>
+        {% if actor.role.value == "ADMIN" %}<a class="px-sm py-xs rounded hover:bg-primary" href="/web/admin">Administração</a>{% endif %}
+        <span class="px-sm py-xs">{{ actor.display_name }} · {{ actor.role.value }}</span>
+        <form method="post" action="/web/logout"><input type="hidden" name="csrf" value="{{ actor.csrf_token }}">
+          <button class="px-sm py-xs rounded border border-white/60 hover:bg-primary">Sair</button></form>
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+  <p class="max-w-6xl mx-auto px-md pt-sm text-body-md text-text-secondary">Sistema exclusivamente documental. Não controla máquinas nem autoriza intervenção física.</p>
+  <main id="conteudo" class="max-w-6xl mx-auto p-md">
+    {% if error %}<div role="alert" class="mb-md rounded-md border-l-4 border-lock-active bg-lock-active-bg text-lock-active p-md font-semibold">{{ error }}</div>{% endif %}
+    {% if note %}<div role="status" class="mb-md rounded-md border-l-4 border-primary bg-primary-soft text-primary-dark p-md">{{ note }}</div>{% endif %}
+    {% if notice %}<div role="status" class="mb-md rounded-md border-l-4 border-primary bg-primary-soft text-primary-dark p-md">{{ notice }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

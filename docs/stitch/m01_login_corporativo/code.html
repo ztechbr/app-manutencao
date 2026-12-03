@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M01 — Login Corporativo — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-background flex flex-col justify-between p-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Cabeçalho de ambiente -->
+    <header class="pt-md flex flex-col items-center gap-md text-center">
+      <div class="w-16 h-16 rounded-lg bg-primary-dark text-on-primary-dark flex items-center justify-center">
+        <span class="material-symbols-outlined text-display-lg-mobile" aria-hidden="true">shield_lock</span>
+      </div>
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Maximo Lock</h1>
+        <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">
+          Registro documental de bloqueios e cartões FORCE
+        </p>
+      </div>
+      <div role="note" class="w-full bg-surface-subtle border border-border rounded-md px-md py-sm flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-primary text-title-md shrink-0" aria-hidden="true">info</span>
+        <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">
+          Demonstração — dados fictícios
+        </span>
+      </div>
+    </header>
+
+    <!-- Formulário de login corporativo genérico -->
+    <main class="my-lg bg-surface border border-border rounded-lg p-lg flex flex-col gap-md">
+      <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Acesso corporativo</h2>
+
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Usuário ou matrícula</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-md text-text-secondary pointer-events-none" aria-hidden="true">badge</span>
+          <input type="text" value="0047" placeholder="Ex.: 0047" class="w-full min-h-touch-min pl-2xl pr-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+        </div>
+      </label>
+
+      <!-- COMPONENT: input-field-icon -->
+      <div data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs w-full">
+        <label for="login-senha" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Senha</label>
+        <div class="relative flex items-center bg-surface rounded">
+          <span class="material-symbols-outlined absolute left-md text-text-secondary pointer-events-none" aria-hidden="true">lock</span>
+          <input id="login-senha" type="password" value="••••••••" placeholder="Digite sua senha" class="w-full min-h-touch-min pl-2xl pr-md bg-surface text-on-surface border border-border rounded font-body text-body-lg focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-btn-primary px-lg mt-xs bg-primary text-on-primary rounded inline-flex items-center justify-center gap-sm hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 transition-colors duration-state-change">
+        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Entrar</span>
+      </button>
+    </main>
+
+    <!-- Aviso de ambiente demonstrativo e escopo -->
+    <footer class="pb-sm flex flex-col gap-xs text-center">
+      <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">
+        Ambiente demonstrativo sem integração corporativa real.
+      </p>
+      <p class="font-label text-label-sm text-text-secondary text-pretty" data-design-text-token="label-sm">
+        Nenhum registro autoriza intervenção física ou controla máquinas.
+      </p>
+    </footer>
+  </div>
+
+
+</body></html>

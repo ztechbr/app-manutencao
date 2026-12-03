@@ -1,0 +1,55 @@
+{
+  "_doc": "ADR-003. sha256 do JSON canonico de {baseVersion,cardId,occurredAt,payload,type}: chaves ordenadas, separadores sem espaco, UTF-8 literal, sem float.",
+  "cases": [
+    {
+      "id": "abertura-basica",
+      "event": {
+        "cardId": "00000000-0000-4000-8000-000000000002",
+        "baseVersion": 0,
+        "type": "OPENING_RECORDED",
+        "occurredAt": "2026-11-29T09:00:00-03:00",
+        "payload": {
+          "serial": "91002",
+          "cardType": "ELETRICO",
+          "siteId": "SITE-DEMO",
+          "dateConfirmed": true,
+          "lacre": null,
+          "tag": {
+            "value": "N3M03",
+            "entityId": "t-n3m03",
+            "raw": "N3MO3",
+            "origin": "SUGESTAO",
+            "catalogVersion": 7,
+            "level": "EQUIPAMENTO"
+          },
+          "solicitante": {
+            "value": "João Silva",
+            "entityId": "p-1",
+            "origin": "MANUAL"
+          },
+          "evidenceIds": [
+            "e-1"
+          ]
+        }
+      },
+      "canonicalPayload": "{\"cardType\":\"ELETRICO\",\"dateConfirmed\":true,\"evidenceIds\":[\"e-1\"],\"lacre\":null,\"serial\":\"91002\",\"siteId\":\"SITE-DEMO\",\"solicitante\":{\"entityId\":\"p-1\",\"origin\":\"MANUAL\",\"value\":\"João Silva\"},\"tag\":{\"catalogVersion\":7,\"entityId\":\"t-n3m03\",\"level\":\"EQUIPAMENTO\",\"origin\":\"SUGESTAO\",\"raw\":\"N3MO3\",\"value\":\"N3M03\"}}",
+      "sha256": "be1793bfb1df8d9a1c9b5ea31cc6b8f9dc5882be5cad5909bc72d441757c2891"
+    },
+    {
+      "id": "desbloqueio-acentos-escapes",
+      "event": {
+        "cardId": "00000000-0000-4000-8000-000000000002",
+        "baseVersion": 1,
+        "type": "UNLOCK_RECORDED",
+        "occurredAt": "2026-11-29T17:30:00-03:00",
+        "payload": {
+          "dateConfirmed": true,
+          "observacao": "Manutenção \"concluída\"\nlinha\t2 \\ fim",
+          "evidenceIds": []
+        }
+      },
+      "canonicalPayload": "{\"dateConfirmed\":true,\"evidenceIds\":[],\"observacao\":\"Manutenção \\\"concluída\\\"\\nlinha\\t2 \\\\ fim\"}",
+      "sha256": "b32488e411f00c1d20b3b4b26747c80b2e9415d6379326185477574027a58fbf"
+    }
+  ]
+}

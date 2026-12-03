@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% from "_macros.html" import card_status, primary %}
+{% block title %}Cartões{% endblock %}
+{% block content %}
+<h1 class="text-headline-lg mb-md">Cartões</h1>
+<form method="get" action="/web/cartoes" class="flex flex-wrap gap-sm items-end mb-md" role="search">
+  <label class="block"><span class="text-label-md">Número ou TAG</span>
+    <input name="q" value="{{ q }}" maxlength="60" class="mt-xs block min-h-touch-min rounded border border-border bg-surface px-sm"></label>
+  <label class="block"><span class="text-label-md">Situação</span>
+    <select name="estado" class="mt-xs block min-h-touch-min rounded border border-border bg-surface px-sm">
+      <option value="" {% if not estado %}selected{% endif %}>Todos</option>
+      <option value="ativos" {% if estado == "ativos" %}selected{% endif %}>Sem baixa confirmada</option>
+      <option value="baixados" {% if estado == "baixados" %}selected{% endif %}>Baixa confirmada</option></select></label>
+  {{ primary("Buscar") }}
+</form>
+<div class="overflow-x-auto bg-surface rounded-lg border border-border">
+<table class="w-full border-collapse text-body-md">
+  <caption class="sr-only">Cartões encontrados</caption>
+  <thead class="bg-surface-subtle"><tr>{% for h in ["Cartão", "TAG", "Tipo", "Abertura", "DESBLOQUEIO", "Situação", ""] %}<th scope="col" class="p-sm text-left text-label-md">{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for c in items %}
+  <tr class="border-t border-border">
+    <td class="p-sm font-semibold tabular-nums">{{ c.serial }}</td><td class="p-sm tabular-nums">{{ c.tag }}</td>
+    <td class="p-sm">{{ TYPE_LABEL.get(c.type, c.type) }}</td><td class="p-sm tabular-nums">{{ c.openedAt[:16].replace("T", " ") }}</td>
+    <td class="p-sm tabular-nums">{{ (c.unlockAt or "—")[:16].replace("T", " ") }}</td><td class="p-sm">{{ card_status(c) }}</td>
+    <td class="p-sm"><a class="underline" href="/web/cartoes/{{ c.id }}">Detalhe</a></td></tr>
+  {% else %}<tr><td colspan="7" class="p-sm">Nenhum cartão encontrado.</td></tr>{% endfor %}
+  </tbody></table></div>
+{% endblock %}

@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M09 — Seletor TAG e Pessoa — Maximo Lock</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#237A50',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#164C37',
+        'on-primary-dark': '#FFFFFF',
+        'primary-soft': '#DCEEE3',
+        'on-primary-soft': '#164C37',
+        'background': '#F4F7F5',
+        'on-background': '#172D24',
+        'surface': '#FFFFFF',
+        'on-surface': '#172D24',
+        'surface-subtle': '#EDF3EF',
+        'on-surface-subtle': '#172D24',
+        'text-secondary': '#52665B',
+        'border': '#CBD8D0',
+        'lock-active': '#B42318',
+        'on-lock-active': '#FFFFFF',
+        'lock-active-bg': '#FDE9E7',
+        'on-lock-active-bg': '#B42318',
+        'force-active': '#995600',
+        'on-force-active': '#FFFFFF',
+        'force-active-bg': '#FFF1D6',
+        'on-force-active-bg': '#995600',
+        'unlock-confirmed': '#52616B',
+        'on-unlock-confirmed': '#FFFFFF',
+        'unlock-confirmed-bg': '#EDF0F2',
+        'on-unlock-confirmed-bg': '#52616B',
+        'focus': '#1D4ED8',
+      },
+      borderRadius: {
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        'touch-min': '48px',
+        'btn-primary': '56px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-on-surface/70 text-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-end bg-text-secondary" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Fundo escurecido simulando tela de conferência atrás do bottom sheet -->
+    <div class="px-md py-sm flex items-center justify-between text-on-primary">
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Conferência do registro</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Demonstração — dados fictícios</span>
+    </div>
+
+    <!-- Bottom Sheet Pesquisável -->
+    <section aria-label="Seletor pesquisável" class="bg-surface border-t border-border rounded-t-lg p-md flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm pb-sm border-b border-border">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Selecionar TAG e pessoa</h1>
+          <p class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Nenhum item pré-selecionado</p>
+        </div>
+        <button type="button" aria-label="Fechar seletor" class="min-h-touch-min min-w-touch-min bg-surface-subtle text-on-surface border border-border rounded inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Busca de TAG -->
+      <div class="flex flex-col gap-sm">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Buscar TAG</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-md text-text-secondary pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Digite TAG, área ou equipamento" value="X8K" class="w-full min-h-touch-min pl-2xl pr-md bg-surface text-on-surface border border-border rounded font-body text-body-lg tabular-nums focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+          </div>
+        </label>
+
+        <!-- Filtros opcionais: Área / Equipamento / Dispositivo -->
+        <div class="flex flex-wrap gap-xs">
+          <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Área (opcional)</span>
+          <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Equipamento (opcional)</span>
+          <span class="px-sm py-xs rounded bg-surface-subtle border border-border font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Dispositivo (opcional)</span>
+        </div>
+
+        <!-- Resultados do catálogo TAG (nenhum pré-selecionado) -->
+        <div class="flex flex-col gap-xs" role="radiogroup" aria-label="Resultados de TAG">
+          <label class="min-h-touch-min px-md py-sm bg-surface border border-border rounded flex items-center justify-between gap-sm cursor-pointer hover:bg-surface-subtle">
+            <div class="flex items-center gap-sm">
+              <input type="radio" name="tag_sel" value="X8K12" class="text-primary focus:ring-focus">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">X8K12</span>
+            </div>
+            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Catálogo</span>
+          </label>
+          <label class="min-h-touch-min px-md py-sm bg-surface border border-border rounded flex items-center justify-between gap-sm cursor-pointer hover:bg-surface-subtle">
+            <div class="flex items-center gap-sm">
+              <input type="radio" name="tag_sel" value="X8K13" class="text-primary focus:ring-focus">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">X8K13</span>
+            </div>
+            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Catálogo</span>
+          </label>
+          <label class="min-h-touch-min px-md py-sm bg-surface border border-border rounded flex items-center justify-between gap-sm cursor-pointer hover:bg-surface-subtle">
+            <div class="flex items-center gap-sm">
+              <input type="radio" name="tag_sel" value="X8K12MT01" class="text-primary focus:ring-focus">
+              <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">X8K12MT01</span>
+            </div>
+            <span class="font-body text-body-md text-text-secondary" data-design-text-token="body-md">Dispositivo</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Busca de Pessoa (homônimos) -->
+      <div class="flex flex-col gap-sm pt-sm border-t border-border">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Buscar pessoa (nome ou matrícula)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-md text-text-secondary pointer-events-none" aria-hidden="true">person_search</span>
+            <input type="search" placeholder="Nome ou matrícula" value="Ana" class="w-full min-h-touch-min pl-2xl pr-md bg-surface text-on-surface border border-border rounded font-body text-body-lg focus:outline-none focus:border-focus focus:ring-2 focus:ring-focus">
+          </div>
+        </label>
+
+        <!-- Homônimos sem seleção prévia -->
+        <div class="flex flex-col gap-xs" role="radiogroup" aria-label="Pessoas encontradas">
+          <label class="min-h-touch-min px-md py-sm bg-surface border border-border rounded flex items-center justify-between gap-sm cursor-pointer hover:bg-surface-subtle">
+            <div class="flex items-center gap-sm">
+              <input type="radio" name="pessoa_sel" value="0047" class="text-primary focus:ring-focus">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ana Exemplo</span>
+                <span class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">0047 · Manutenção</span>
+              </div>
+            </div>
+          </label>
+          <label class="min-h-touch-min px-md py-sm bg-surface border border-border rounded flex items-center justify-between gap-sm cursor-pointer hover:bg-surface-subtle">
+            <div class="flex items-center gap-sm">
+              <input type="radio" name="pessoa_sel" value="0081" class="text-primary focus:ring-focus">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ana Modelo</span>
+                <span class="font-body text-body-md text-text-secondary tabular-nums" data-design-text-token="body-md">0081 · Manutenção</span>
+              </div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Ações do sheet -->
+      <div class="flex flex-col gap-sm pt-xs">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-btn-primary px-lg bg-primary text-on-primary rounded inline-flex items-center justify-center gap-sm hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Aplicar seleção</span>
+        </button>
+        <button type="button" class="w-full min-h-touch-min px-md bg-surface text-on-surface border border-border rounded inline-flex items-center justify-center gap-xs hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Preencher manualmente</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+
+</body></html>

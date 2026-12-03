@@ -1,0 +1,16 @@
+{
+  "_doc": "RF21/RN10. Classificacao sintatica da chave de busca (maiusculas, sem remover separadores). Dados sinteticos.",
+  "cases": [
+    {"input": "W2", "level": "AREA", "parent": null, "area": "W2"},
+    {"input": "N3M03", "level": "EQUIPAMENTO", "parent": "N3", "area": "N3"},
+    {"input": "N3M03LS01", "level": "DISPOSITIVO", "parent": "N3M03", "area": "N3"},
+    {"input": "n3m03ls01", "level": "DISPOSITIVO", "parent": "N3M03", "area": "N3"},
+    {"input": "N3M03L", "level": "DISPOSITIVO", "parent": "N3M03", "area": "N3"},
+    {"input": "N3MO3", "level": null, "parent": null, "area": null},
+    {"input": "N3 M03", "level": null, "parent": null, "area": null},
+    {"input": "W", "level": null, "parent": null, "area": null},
+    {"input": "W23", "level": null, "parent": null, "area": null},
+    {"input": "N3M03-LS01", "level": null, "parent": null, "area": null},
+    {"input": "", "level": null, "parent": null, "area": null}
+  ]
+}

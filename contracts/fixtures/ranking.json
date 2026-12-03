@@ -1,0 +1,35 @@
+{
+  "_doc": "RF20/RF21/D11. Ranking deterministico identico em Python, Kotlin e JavaScript. Pontuacao inteira; ver contracts/ranking.md. Catalogo sintetico.",
+  "limit": 3,
+  "tags": [
+    {"id": "t-w2", "code": "W2", "description": "Forno 2", "level": "AREA"},
+    {"id": "t-w2f01", "code": "W2F01", "description": "Queimador 1", "level": "EQUIPAMENTO"},
+    {"id": "t-n3", "code": "N3", "description": "Moagem", "level": "AREA"},
+    {"id": "t-n3m03", "code": "N3M03", "description": "Moinho 3", "level": "EQUIPAMENTO"},
+    {"id": "t-n3m08", "code": "N3M08", "description": "Moinho 8", "level": "EQUIPAMENTO"},
+    {"id": "t-n3m09", "code": "N3M09", "description": "Moinho 9", "level": "EQUIPAMENTO"},
+    {"id": "t-n3m03ls01", "code": "N3M03LS01", "description": "Chave de nivel 1", "level": "DISPOSITIVO"}
+  ],
+  "people": [
+    {"id": "p-1", "name": "João Silva", "matricula": "0047", "department": "Manutenção Elétrica"},
+    {"id": "p-2", "name": "João Silva", "matricula": "1203", "department": "Produção"},
+    {"id": "p-3", "name": "Joana Silveira", "matricula": "0048", "department": "Manutenção Mecânica"},
+    {"id": "p-4", "name": "Carlos Souza", "matricula": null, "department": "Utilidades"}
+  ],
+  "tagQueries": [
+    {"query": "N3MO3", "expected": ["t-n3m03", "t-n3m08", "t-n3m09"]},
+    {"query": "N3M03", "expected": ["t-n3m03", "t-n3m03ls01", "t-n3m08"]},
+    {"query": "w2", "expected": ["t-w2", "t-w2f01"]},
+    {"query": "N3M03LS0I", "expected": ["t-n3m03ls01"]},
+    {"query": "XYZ999", "expected": []},
+    {"query": "", "expected": []}
+  ],
+  "peopleQueries": [
+    {"query": "0047", "expected": ["p-1"]},
+    {"query": "004", "expected": ["p-3", "p-1"]},
+    {"query": "J. Silva", "expected": ["p-1", "p-2"]},
+    {"query": "joao silva", "expected": ["p-1", "p-2", "p-3"]},
+    {"query": "Carlos", "expected": ["p-4"]},
+    {"query": "47", "expected": []}
+  ]
+}
