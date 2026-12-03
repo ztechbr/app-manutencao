@@ -46,6 +46,8 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T022 Backup/restore conjunto | Implementado (SQLite) / Parcial (SQL Server) | `backend/maximolock/backup.py`, [operacao.md](operacao.md) | `test_backup.py`: manifesto SHA-256, destino vazio, adulteração detectada, referências × arquivos. RESTORE SQL Server segue runbook (não automatizado) |
 | T039 Lockfiles e versões | Parcial | `pyproject.toml`, `requirements.lock.txt`, `mobile/gradle/libs.versions.toml`, `tools/build_css.py` | Versões exatas; Tailwind v4.3.5 com SHA-256 oficial. SBOM/SCA e verificação de dependências Gradle pendentes |
 | T040 Contratos e migrations | Implementado | `contracts/`, `backend/migrations/`, `mobile/app/schemas/` | Alembic roll-forward; Room schema v1 exportado. Migração Room v1→v2 ainda inexistente |
+| ADR-008 Contêiner/Easypanel | Implementado (simulado) | `Dockerfile`, `docker/`, `.dockerignore`, `executar.bat` | Build local; `api` + `dashboard` healthy; migrations, seed, worker; volume preservado no reinício; UID 10001. `executar.bat` subiu API, worker e painel. Easypanel real, `WITH_MSSQL=1` e exposição externa (P-10) pendentes |
+| ADR-008 Servidor no Android | Implementado (simulado) | `ServerUrl.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | 3 testes `ServerUrlTest`; emulador trocou para um 2º servidor, fez login nele e voltou ao padrão ([evidência](evidencia-emulador-2026-12-03.md)). Bloqueio com pendências não exercitado |
 | T023, T031–T037, T041, T042 | Pendente | — | Dependem de threat model, MDM, pentest, aprovações P14–P21 e piloto |
 | T024, T025, T037 | Futuro (não executar) | — | Maximo real, AD e TV fora do MVP |
 
@@ -55,9 +57,10 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 |---|---|---|
 | Lint Python | `.venv/Scripts/python -m ruff check .` | OK |
 | Tipos | `.venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash` | OK, 56 arquivos |
-| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 77 passed |
+| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 78 passed |
 | Testes backend (SQL Server 2022) | `MAXIMOLOCK_TEST_MSSQL_URL=... pytest backend/tests` | 67 passed, 1 skipped (restore automatizado só SQLite) |
-| Domínio Kotlin | `mobile/gradlew :domain:test` | 5 testes, 0 falhas |
+| Domínio Kotlin | `mobile/gradlew :domain:test` | 8 testes (5 contrato + 3 `ServerUrlTest`), 0 falhas |
 | Build Android | `mobile/gradlew :app:assembleDebug` | APK debug gerado |
+| Imagem Docker | `docker build -t maximolock:dev .` | OK; contêineres `api` e `dashboard` healthy |
 | CSS | `python tools/build_css.py --offline` | `web.css` 13,7 kB; `dashboard.css` 4,4 kB |
 | Linhas | `python tools/check_source_lines.py` | OK, nenhum arquivo acima de 3000 linhas nem alerta (limite ajustado — D-12) |

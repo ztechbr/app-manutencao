@@ -16,3 +16,19 @@ acesso pelo emulador via 10.0.2.2 (cleartext apenas no build debug). Interação
 | Modo avião; abertura manual 91002, TAG "w2" → W2, solicitante provisório "Pedro Exemplo" (0099) | Ranking offline correto; marcação "Provisório — pendente de validação"; Início "1 registro(s) aguardando envio" |
 | `am force-stop` + reabrir offline | Pendência preservada (1 registro) |
 | Desligar modo avião | WorkManager drenou sozinho: `catalog-proposals` + `sync/events` 200; servidor tem 91002 v1 e proposta PESSOA PENDENTE |
+
+## Configuração de servidor remoto (ADR-008)
+
+Ambiente: APK debug com a tela "Servidor"; dois contêineres da imagem `maximolock:dev`, API 1 em `10.0.2.2:8000` e API 2 em `10.0.2.2:8001`, cada um com volume próprio.
+
+| Passo | Resultado observado |
+|---|---|
+| Login → "Configurar servidor" | "Atual: http://10.0.2.2:8000 (padrão do aplicativo)" |
+| Informar `https://servidor.exemplo.invalid/api` | Recusado: "Informe só o endereço do servidor, sem caminho" |
+| Informar `https://servidor.exemplo.invalid` | Recusado após teste: "Não foi possível conectar a …" |
+| Informar `http://10.0.2.2:8001` | Salvo; login mostra "Servidor: http://10.0.2.2:8001" |
+| Login `op.demo` | Início exibido. A API 2 registrou `auth/login`, `catalogs` e `sync/changes`; a API 1 não recebeu nenhuma chamada do emulador |
+| Sair → "Voltar ao padrão" | Login volta a mostrar "Servidor: http://10.0.2.2:8000" |
+
+O bloqueio de troca com pendências de envio não foi exercitado no emulador; a regra está em `AppViewModel.applyServer`.
+

@@ -16,6 +16,14 @@ MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' .venv/Scripts/python -m maximolock.cli
 .venv/Scripts/python -m uvicorn maximolock.asgi:app --host 127.0.0.1 --port 8000
 ```
 
+**Atalho no Windows:** dê duplo clique em `executar.bat`, na raiz. Na primeira vez ele:
+- cria o `.venv` e instala o lock;
+- gera `var/secrets.env`;
+- aplica as migrations;
+- pede a senha dos usuários fictícios.
+
+Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `executar.bat api` sobe só a API/web e o worker. Para encerrar, feche as janelas "Maximo Lock".
+
 - Web operacional: `http://127.0.0.1:8000/web` (usuários sintéticos `op.demo`, `consulta.demo`, `admin.demo`).
 - Worker OCR (processo separado, sem rede externa): `.venv/Scripts/python -m maximolock_ocr --model-dir <dir aprovado>`.
   Sem manifesto `APROVADO`, cada job termina com `MODELO_NAO_PROVISIONADO` e o formulário manual segue.
@@ -28,7 +36,7 @@ MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' .venv/Scripts/python -m maximolock.cli
 ```bash
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash
-.venv/Scripts/python -m pytest                                  # 77 testes, SQLite
+.venv/Scripts/python -m pytest                                  # 78 testes, SQLite
 MAXIMOLOCK_TEST_MSSQL_URL='mssql+pyodbc://sa:<senha>@127.0.0.1:14333/master?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes' \
   .venv/Scripts/python -m pytest backend/tests                  # cria um banco descartável por teste
 .venv/Scripts/python tools/check_source_lines.py                # requer repositório Git
@@ -56,6 +64,12 @@ O build debug aponta para `http://10.0.2.2:8000` (API local vista pelo emulador;
 usa HTTPS com PKI corporativa e só é assinado com `MAXIMOLOCK_KEYSTORE*` definidos fora do repositório.
 Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulador-2026-12-03.md).
 
+**Servidor remoto no app.** Na tela de login, toque em "Configurar servidor" e informe só a origem (`https://seu-dominio`).
+- O app testa `/api/v1/health` antes de salvar.
+- A troca exige estar sem sessão e sem pendências de envio, e apaga do aparelho os dados do servidor anterior.
+- "Voltar ao padrão" restaura o endereço do build.
+- HTTP só é aceito no build de depuração, e só para `10.0.2.2`, pela política de rede.
+
 ## 4. Backup e restauração (T022)
 
 ```bash
@@ -73,3 +87,43 @@ Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulado
   `orphans`. Esse caminho não foi exercitado automaticamente (P-08).
 - A restauração recusa destino não vazio, confere todos os SHA-256 do manifesto e falha se alguma evidência
   referenciada no banco não tiver arquivo.
+
+## 5. Docker e Easypanel (ADR-008)
+
+Imagem única: o papel vem de `MAXIMOLOCK_SERVICE` (`api`, `dashboard` ou `ocr`). Testado localmente em 03/12/2026:
+
+```bash
+docker build -t maximolock:dev .                                  # --build-arg WITH_MSSQL=1 para SQL Server (não testado)
+docker run --rm maximolock:dev gen-keys --print > ml.env          # 3 chaves novas; guarde no cofre, fora do Git
+docker network create ml-net
+docker run -d --name ml-api --network ml-net -p 127.0.0.1:8000:8000 --env-file ml.env \
+  -e MAXIMOLOCK_COOKIE_SECURE=false -e MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' -v ml-data:/data maximolock:dev
+docker run -d --name ml-dash --network ml-net -p 127.0.0.1:8501:8501 \
+  -e MAXIMOLOCK_SERVICE=dashboard -e MAXIMOLOCK_API_URL=http://ml-api:8000 maximolock:dev
+```
+
+`MAXIMOLOCK_COOKIE_SECURE=false` só serve para teste local em HTTP. No Easypanel o TLS é do proxy e o padrão (`true`) deve ser mantido.
+
+**Easypanel** (passo a passo; a implantação real ainda não foi exercitada):
+
+1. Crie um projeto e um serviço do tipo *App* chamado `api`.
+   - Fonte: repositório GitHub, branch `main`.
+   - Build: *Dockerfile*, caminho `Dockerfile`.
+2. Configure o *Environment* do `api`:
+   - as 3 linhas geradas por `gen-keys --print`;
+   - `MAXIMOLOCK_SERVICE=api`;
+   - `MAXIMOLOCK_SEED_PASSWORD=<senha>`, só para criar os usuários fictícios; remova depois do primeiro início.
+   - Opcional: `MAXIMOLOCK_DATABASE_URL` para SQL Server, com imagem construída com `WITH_MSSQL=1`.
+3. Em *Mounts*, crie um volume montado em `/data`. Use *volume* (nomeado), não *bind mount*, para herdar a permissão do usuário 10001.
+4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica** enquanto o banco for SQLite.
+5. Crie o serviço `painel` com o mesmo repositório e Dockerfile.
+   - `MAXIMOLOCK_SERVICE=dashboard`.
+   - `MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_api`.
+   - Domínio HTTPS na porta `8501`.
+   - Sem volume e sem chaves.
+6. No celular: login → "Configurar servidor" → `https://<domínio do api>`.
+7. Backup: `docker exec <contêiner api> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD`, depois copie para fora do host.
+   - As chaves ficam só nas variáveis do Easypanel ou no cofre; sem elas as fotos do backup não abrem.
+
+Restrição: publicar fora da rede corporativa contraria a baseline de cibersegurança. Até a decisão P-10 ([decisoes](decisoes.md)), use o Easypanel externo apenas com dados fictícios.
+

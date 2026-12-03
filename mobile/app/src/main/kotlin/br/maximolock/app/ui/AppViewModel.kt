@@ -10,11 +10,13 @@ import br.maximolock.app.data.db.CardEntity
 import br.maximolock.app.data.db.OutboxEntity
 import br.maximolock.app.data.repo.OfflineSession
 import br.maximolock.app.sync.SyncWorker
+import br.maximolock.domain.ServerUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,9 +40,13 @@ sealed interface Route {
     data class UnlockDone(val cardId: String) : Route
     data object Pending : Route
     data class Conflict(val cardId: String) : Route
+    data object Server : Route
 }
 
 data class LoginState(val busy: Boolean = false, val error: String? = null, val deviceId: String = "")
+
+data class ServerState(val current: String = "", val custom: Boolean = false, val busy: Boolean = false,
+                       val error: String? = null)
 
 /** Sessão, navegação e projeções persistidas (Room é a fonte de leitura da UI). */
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -52,6 +58,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val session: StateFlow<OfflineSession?> = _session.asStateFlow()
     private val _login = MutableStateFlow(LoginState())
     val login: StateFlow<LoginState> = _login.asStateFlow()
+    private val _server = MutableStateFlow(ServerState())
+    val server: StateFlow<ServerState> = _server.asStateFlow()
 
     val cards: StateFlow<List<CardEntity>> = container.cards.observeCards()
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -131,4 +139,41 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun syncNow() = SyncWorker.request(getApplication())
+
+    fun serverAddress(): String = container.server.baseUrl()
+
+    fun openServer() {
+        _server.value = ServerState(container.server.baseUrl(), container.server.isCustom())
+        go(Route.Server)
+    }
+
+    /** Troca de servidor (ADR-008): só sem sessão e sem pendências; testa a conexão antes de salvar. */
+    fun saveServer(input: String, restoreDefault: Boolean = false) {
+        val url = if (restoreDefault) container.server.buildDefault else when (val r = container.server.normalize(input)) {
+            is ServerUrl.Result.Invalid -> { _server.value = _server.value.copy(error = r.reason); return }
+            is ServerUrl.Result.Ok -> r.url
+        }
+        _server.value = _server.value.copy(busy = true, error = null)
+        viewModelScope.launch {
+            val error = withContext(Dispatchers.IO) { applyServer(url, check = !restoreDefault) }
+            _server.value = ServerState(container.server.baseUrl(), container.server.isCustom(), error = error)
+            if (error == null) {
+                _login.value = LoginState(deviceId = container.session.lastDeviceId() ?: "")
+                back()
+            }
+        }
+    }
+
+    private suspend fun applyServer(url: String, check: Boolean): String? {
+        if (url == container.server.baseUrl()) return null
+        if (_session.value != null) return "Saia da sessão antes de trocar o servidor."
+        val open = container.cards.observeOutbox().first().count { it.state != "ACK" } +
+            container.cards.observePendingPhotos().first() + container.db.catalog().unsyncedProposals().size
+        if (open > 0) return "Há $open pendência(s) para o servidor atual. Sincronize antes de trocar."
+        if (check && !container.api.health(url)) return "Não foi possível conectar a $url. Confira o endereço e a rede."
+        container.server.save(url)
+        container.db.clearAllTables() // projeções do servidor anterior não valem no novo
+        container.vault.clearAll()
+        return null
+    }
 }

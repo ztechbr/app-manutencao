@@ -34,8 +34,10 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `mobile/` | App Android Kotlin/Compose (`domain` puro + `app`) |
 | `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) |
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada e guard de linhas |
+| `Dockerfile`, `docker/` | Imagem única dos serviços Python para Docker/Easypanel ([ADR-008](docs/adr/ADR-008.md)) |
+| `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
-Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md).
+Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção 5 do mesmo documento. O app Android permite configurar o servidor na tela de login ("Configurar servidor").
 
 ## Comece aqui
 

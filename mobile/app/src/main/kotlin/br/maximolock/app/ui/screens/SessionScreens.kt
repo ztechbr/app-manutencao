@@ -18,6 +18,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.foundation.text.KeyboardOptions
 import br.maximolock.app.data.repo.OfflineSession
 import br.maximolock.app.ui.LoginState
+import br.maximolock.app.ui.ServerState
 import br.maximolock.app.ui.components.Notice
 import br.maximolock.app.ui.components.Page
 import br.maximolock.app.ui.components.PrimaryButton
@@ -30,7 +31,7 @@ private val hhmm: DateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM HH:mm")
 
 /** M01 — Login online com dispositivo provisionado. A senha nunca é persistida. */
 @Composable
-fun LoginScreen(state: LoginState, onSubmit: (String, String, String) -> Unit) {
+fun LoginScreen(state: LoginState, server: String, onServer: () -> Unit, onSubmit: (String, String, String) -> Unit) {
     var user by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
     var device by rememberSaveable(state.deviceId) { mutableStateOf(state.deviceId) }
@@ -47,6 +48,27 @@ fun LoginScreen(state: LoginState, onSubmit: (String, String, String) -> Unit) {
             && device.isNotBlank()) { onSubmit(user, password, device) }
         Text("O primeiro acesso exige a rede interna. Depois, o registro funciona offline por até 12 horas.",
             style = MaterialTheme.typography.bodyMedium)
+        Text("Servidor: $server", style = MaterialTheme.typography.bodyMedium)
+        SecondaryButton("Configurar servidor", onClick = onServer)
+    }
+}
+
+/** Servidor remoto (ADR-008): só HTTPS; testa a conexão; trocar apaga dados locais já confirmados. */
+@Composable
+fun ServerScreen(state: ServerState, buildDefault: String, onSave: (String) -> Unit, onDefault: () -> Unit, onBack: () -> Unit) {
+    var url by rememberSaveable(state.current) { mutableStateOf(state.current) }
+    Page("Servidor", onBack = onBack) {
+        Text("Atual: ${state.current}" + if (state.custom) "" else " (padrão do aplicativo)",
+            style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(url, { url = it }, label = { Text("Endereço do servidor (https://…)") }, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), modifier = Modifier.fillMaxWidth())
+        state.error?.let { Notice(it, Tone.LOCK) }
+        PrimaryButton(if (state.busy) "Testando conexão…" else "Testar e salvar", enabled = !state.busy && url.isNotBlank()) {
+            onSave(url)
+        }
+        if (state.custom) SecondaryButton("Voltar ao padrão ($buildDefault)", onClick = onDefault)
+        Notice("Trocar de servidor só é permitido sem pendências de envio e apaga deste aparelho os dados do " +
+            "servidor anterior. Em aparelhos gerenciados, o endereço é definido pela TI.", Tone.NEUTRAL)
     }
 }
 

@@ -23,6 +23,12 @@ def gen_keys(path: Path) -> None:
     print(f"segredos de desenvolvimento gravados em {path}")
 
 
+def print_keys() -> None:
+    """Imprime chaves novas para o cofre/variáveis do orquestrador (ADR-008); nada é gravado em disco."""
+    for name in ("EVIDENCE_KEY", "UPLOAD_KEY", "GRANT_KEY"):
+        print(f"MAXIMOLOCK_{name}={base64.b64encode(secrets.token_bytes(32)).decode()}")
+
+
 def load_env(path: Path) -> None:
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -35,7 +41,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="maximolock")
     parser.add_argument("--env-file", default="var/secrets.env")
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("gen-keys")
+    g = sub.add_parser("gen-keys")
+    g.add_argument("--print", dest="print_only", action="store_true", help="só imprimir (produção/contêiner)")
     sub.add_parser("migrate")
     sub.add_parser("seed")
     sub.add_parser("orphans")
@@ -49,7 +56,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     env_file = Path(args.env_file)
     if args.cmd == "gen-keys":
-        gen_keys(env_file)
+        print_keys() if args.print_only else gen_keys(env_file)
         return 0
     load_env(env_file)
     from maximolock.config import load_settings

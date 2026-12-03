@@ -1,0 +1,13 @@
+# Contexto mínimo da imagem (ADR-008): só código Python, lock e scripts do contêiner.
+**
+!pyproject.toml
+!requirements.lock.txt
+!backend/**
+!ocr_worker/**
+!dashboard/**
+!docker/**
+**/__pycache__
+**/*.pyc
+**/tests
+**/.pytest_cache
+**/.mypy_cache

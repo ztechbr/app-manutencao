@@ -34,6 +34,7 @@ import br.maximolock.app.ui.screens.ProvisionalScreen
 import br.maximolock.app.ui.screens.ReadingScreen
 import br.maximolock.app.ui.screens.ReviewScreen
 import br.maximolock.app.ui.screens.SavedScreen
+import br.maximolock.app.ui.screens.ServerScreen
 import br.maximolock.app.ui.screens.SessionExpiredScreen
 import br.maximolock.app.ui.theme.MaximoLockTheme
 import kotlinx.coroutines.launch
@@ -67,7 +68,11 @@ private fun AppNav(app: AppViewModel, record: RecordViewModel) {
     BackHandler(enabled = route != Route.Home && route != Route.Login) { app.back() }
 
     when (val r = route) {
-        Route.Login -> LoginScreen(app.login.collectAsState().value) { u, p, d -> app.signIn(u, p, d) }
+        Route.Login -> LoginScreen(app.login.collectAsState().value, app.serverAddress(), app::openServer) { u, p, d ->
+            app.signIn(u, p, d)
+        }
+        Route.Server -> ServerScreen(app.server.collectAsState().value, app.container.server.buildDefault,
+            onSave = { app.saveServer(it) }, onDefault = { app.saveServer("", restoreDefault = true) }, onBack = app::back)
         Route.SessionExpired -> SessionExpiredScreen(pendingEvents) { app.signOut() }
         Route.Home -> session?.let { s ->
             HomeScreen(s, pendingEvents, pendingPhotos,

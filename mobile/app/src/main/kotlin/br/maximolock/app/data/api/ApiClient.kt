@@ -16,10 +16,10 @@ sealed class ApiException(message: String) : Exception(message) {
 }
 
 /** Cliente da API interna (HTTPS em produção; validação de certificado padrão do sistema, sem bypass). */
-class ApiClient(private val baseUrl: String, private val tokenProvider: suspend () -> String?) {
+class ApiClient(private val baseUrl: () -> String, private val tokenProvider: suspend () -> String?) {
 
     private fun open(path: String, method: String, token: String?): HttpURLConnection {
-        val conn = URL(baseUrl + path).openConnection() as HttpURLConnection
+        val conn = URL(baseUrl() + path).openConnection() as HttpURLConnection
         conn.requestMethod = method
         conn.connectTimeout = 8000
         conn.readTimeout = 20000
@@ -52,6 +52,20 @@ class ApiClient(private val baseUrl: String, private val tokenProvider: suspend 
             return read(conn)
         } catch (e: IOException) {
             throw ApiException.Transient(e.message ?: "rede indisponível")
+        } finally {
+            conn.disconnect()
+        }
+    }
+
+    /** Teste de conexão com um endereço candidato, antes de salvá-lo (ADR-008). */
+    fun health(candidate: String): Boolean {
+        val conn = URL("$candidate/api/v1/health").openConnection() as HttpURLConnection
+        conn.connectTimeout = 8000
+        conn.readTimeout = 8000
+        return try {
+            conn.responseCode == 200 && conn.inputStream.bufferedReader().use { it.readText() }.contains("\"ok\"")
+        } catch (e: IOException) {
+            false
         } finally {
             conn.disconnect()
         }

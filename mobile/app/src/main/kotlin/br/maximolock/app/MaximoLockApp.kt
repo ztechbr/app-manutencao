@@ -6,6 +6,7 @@ import br.maximolock.app.data.api.ApiClient
 import br.maximolock.app.data.db.AppDatabase
 import br.maximolock.app.data.repo.CardRepository
 import br.maximolock.app.data.repo.CatalogRepository
+import br.maximolock.app.data.repo.ServerConfig
 import br.maximolock.app.data.repo.SessionStore
 import br.maximolock.app.data.vault.EvidenceVault
 import br.maximolock.app.recognition.EmbeddedRecognizer
@@ -20,7 +21,8 @@ class AppContainer(context: Context) {
     val db: AppDatabase = AppDatabase.open(context, keys)
     val vault = EvidenceVault(context, keys)
     val session = SessionStore(db.kv())
-    val api = ApiClient(BuildConfig.API_BASE_URL) { session.token() }
+    val server = ServerConfig(context)
+    val api = ApiClient({ server.baseUrl() }) { session.token() }
     val catalog = CatalogRepository(db, session)
     val cards = CardRepository(db, vault)
     val recognizer: Recognizer = EmbeddedRecognizer(context)

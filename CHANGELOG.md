@@ -1,5 +1,11 @@
 # Alterações
 
+## 0.2.0-mvp · 03/12/2026
+- ADR-008: `Dockerfile` com imagem única (API/web, painel, worker OCR) para Docker/Easypanel, usuário sem privilégio, healthcheck, volume `/data` e `gen-keys --print`; validado em Docker Desktop.
+- `executar.bat` para demonstração local no Windows.
+- Android: tela "Servidor" para configurar o servidor remoto (HTTPS, teste de conexão, troca só sem pendências); validada no emulador.
+- Novas decisões D-13, D-14 e pendência P-10 (exposição fora da intranet).
+
 ## 0.1.1-mvp · 03/12/2026
 - Limite de linhas por arquivo elevado de 300 (alerta 250) para 3000 (alerta 2500) por decisão do responsável técnico: constituição, RNF15, AT89, normas, README e guard atualizados (D-12, antiga P-06).
 

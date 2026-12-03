@@ -49,6 +49,7 @@ Leia diretamente todos os documentos abaixo na ordem indicada. Os links constitu
 41. [docs/implementacao/operacao.md](docs/implementacao/operacao.md)
 42. [docs/implementacao/evidencia-emulador-2026-12-03.md](docs/implementacao/evidencia-emulador-2026-12-03.md)
 43. [contracts/ranking.md](contracts/ranking.md)
+44. [docs/adr/ADR-008.md](docs/adr/ADR-008.md)
 
 ## Execute a construção do MVP
 

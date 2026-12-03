@@ -46,4 +46,9 @@ class EvidenceVault(context: Context, private val keys: KeyManager) {
     fun orphans(known: Set<String>): List<String> =
         dir.listFiles().orEmpty().filter { it.extension == "mle" && it.nameWithoutExtension !in known }
             .map { it.nameWithoutExtension } + dir.listFiles().orEmpty().filter { it.extension == "tmp" }.map { it.name }
+
+    /** Troca de servidor sem pendências: remove cópias locais já confirmadas pelo servidor anterior. */
+    fun clearAll() {
+        dir.listFiles().orEmpty().forEach { it.delete() }
+    }
 }
