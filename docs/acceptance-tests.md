@@ -116,7 +116,7 @@ Nenhum teste executado nesta revisão.
 | AT76 | RNF12 | Certificado inválido/expirado e rotação | Negar conexão insegura; preservar fila |
 | AT77 | RNF12 | Upload malformado/excessivo e saturação worker | Limites aplicados, isolamento, manual e dashboard disponíveis |
 | AT78 | RNF12 | CSRF/XSS/IDOR/SQLi/replay em ambiente autorizado | Controles e autorização bloqueiam; auditoria |
-| AT79 | RNF12 | Inspeção SQL Express e proteção de volumes | Sem alegar TDE; controles compensatórios e chaves separadas verificados |
+| AT79 | RNF12 | Inspeção do arquivo SQLite do servidor e proteção de volumes | Sem alegar criptografia nativa; ACL, volume cifrado, backup cifrado e chaves separadas verificados |
 | AT80 | RNF09 RNF13 | Modelo modificado ou dependência vulnerável | Bloquear release, SBOM/licenças/hash e SCA/SAST evidenciados |
 | AT81 | RNF09 RNF13 | Distribuição/rollback via canal aprovado | Assinatura, versão, sem OTA público e sem vazamento |
 | AT82 | RNF13 | Restore de SQL, fotos e auditoria | RPO/RTO aprovados medidos; integridade e consistência |

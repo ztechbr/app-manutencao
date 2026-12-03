@@ -1,8 +1,7 @@
-"""Fixtures: banco migrado (SQLite ou SQL Server), seed sintético, cliente HTTP e construtores de evento."""
+"""Fixtures: banco SQLite migrado, seed sintético, cliente HTTP e construtores de evento."""
 
 import hashlib
 import io
-import os
 import secrets
 import uuid
 from collections.abc import Iterator
@@ -13,7 +12,6 @@ from zoneinfo import ZoneInfo
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
-from sqlalchemy import create_engine, text
 
 from maximolock.config import Settings
 from maximolock.infra.db import Database
@@ -24,30 +22,9 @@ from maximolock.seed import DEVICE_OP, SITE_A, demo_id, seed
 PASSWORD = "Senha-Demo-123"
 
 
-def _mssql_fresh(base_url: str) -> str:
-    name = f"ml_test_{secrets.token_hex(4)}"
-    engine = create_engine(base_url, isolation_level="AUTOCOMMIT")
-    with engine.connect() as conn:
-        conn.execute(text(f"CREATE DATABASE [{name}]"))
-    engine.dispose()
-    return base_url.replace("/master?", f"/{name}?")
-
-
-@pytest.fixture(scope="session")
-def db_url(tmp_path_factory: pytest.TempPathFactory) -> str:
-    mssql = os.environ.get("MAXIMOLOCK_TEST_MSSQL_URL")
-    if mssql:
-        return _mssql_fresh(mssql)
-    return f"sqlite:///{(tmp_path_factory.mktemp('db') / 'test.db').as_posix()}"
-
-
 @pytest.fixture
-def settings(tmp_path: Path, db_url: str) -> Settings:
-    url = db_url
-    if url.startswith("sqlite"):
-        url = f"sqlite:///{(tmp_path / 'test.db').as_posix()}"
-    elif "ml_test_" in url:
-        url = _mssql_fresh(os.environ["MAXIMOLOCK_TEST_MSSQL_URL"])
+def settings(tmp_path: Path) -> Settings:
+    url = f"sqlite:///{(tmp_path / 'test.db').as_posix()}"
     return Settings(database_url=url, evidence_dir=tmp_path / "evidence", upload_dir=tmp_path / "uploads",
                     evidence_key=secrets.token_bytes(32), upload_key=secrets.token_bytes(32),
                     grant_key_seed=secrets.token_bytes(32), timezone=ZoneInfo("America/Sao_Paulo"),

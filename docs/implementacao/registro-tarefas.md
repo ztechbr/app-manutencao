@@ -8,8 +8,8 @@ Divergências e decisões abertas: [decisoes.md](decisoes.md). Comandos: [operac
 
 ## Ambiente efetivamente usado
 
-Windows 11 (notebook de desenvolvimento, sem MDM), Python 3.14.3 (`.venv`), SQLite e SQL Server 2022 Express em
-Docker (`127.0.0.1:14333`), JBR 21 do Android Studio, Gradle 9.6.0 (wrapper), AGP 9.4.0, Kotlin 2.4.21,
+Windows 11 (notebook de desenvolvimento, sem MDM), Python 3.14.3 (`.venv`), SQLite (banco único desde o ADR-009; SQL Server 2022 em
+Docker usado até a 0.2.0), JBR 21 do Android Studio, Gradle 9.6.0 (wrapper), AGP 9.4.0, Kotlin 2.4.21,
 compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, MDM, PKI corporativa ou rede da fábrica.
 
 ## Tarefas
@@ -29,7 +29,7 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T010 Fluxo Foto → Conferir → Salvar | Implementado (simulado) | `ui/screens/*.kt`, `RecordViewModel.kt` | Fluxo completo no emulador ([evidência](evidencia-emulador-2026-12-03.md)); sem teste de usabilidade com luvas/campo |
 | T011 Abertura + outbox durável | Implementado (simulado) | `CardRepository.kt` (transação Room única), `SyncEngine.kt` | Registro offline sobreviveu a `am force-stop` e foi drenado ao voltar a rede |
 | T012 DESBLOQUEIO, foto final, OS não verificada | Implementado/validado | `card_apply.py`, `CardRepository.saveUnlock` | Emulador: "Desbloqueio confirmado" após foto final; `test_flow_integrated.py` |
-| T013 Ambiente Windows/SQL Express | Parcial (simulado) | Docker `mcr.microsoft.com/mssql/server:2022` | Suíte completa no SQL Server 2022 (Developer/Express em contêiner). Windows Server 2019 da fábrica pendente |
+| T013 Ambiente Windows + SQLite (ADR-009) | Parcial (simulado) | `backend/maximolock/infra/db.py`, `Dockerfile` | Banco SQLite com WAL, `synchronous=FULL` e `BEGIN IMMEDIATE`; suíte completa e contêiner validados. Windows Server 2019 da fábrica pendente |
 | T014 API, inbox, deduplicação | Implementado/validado | `services/sync.py`, `api/routes_core.py` | Reuso de eventId, hash divergente, versão base, conflito preservado (`test_flow_integrated.py`) |
 | T015 Upload de fotos com hash e ACK | Implementado/validado | `services/evidence.py` | Hash divergente/imagem falsa rejeitados; ACK independente do evento |
 | T016 Sincronização cliente | Implementado (simulado) | `SyncEngine.kt`, `SyncWorker.kt`, `CatalogRepository.kt` | Delta de catálogo e cursor de cartões aplicados no emulador; retry exponencial do WorkManager |
@@ -43,10 +43,11 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T029 Web operacional | Implementado/validado | `backend/maximolock/web/` | 9 testes: login, CSRF, abertura/DESBLOQUEIO, idempotência, provisório, perfis, OCR, XSS, CSS local |
 | T030 Worker OCR isolado | Parcial | `ocr_worker/maximolock_ocr/` | Reivindicação atômica, timeout por processo filho, descarte após cancelamento (5 testes). Carga/latência D12 pendentes |
 | T021 E2E | Parcial | `test_flow_integrated.py`, evidência do emulador | Automatizados: API/web/painel. Mobile e2e manual via adb (não automatizado em CI) |
-| T022 Backup/restore conjunto | Implementado (SQLite) / Parcial (SQL Server) | `backend/maximolock/backup.py`, [operacao.md](operacao.md) | `test_backup.py`: manifesto SHA-256, destino vazio, adulteração detectada, referências × arquivos. RESTORE SQL Server segue runbook (não automatizado) |
+| T022 Backup/restore conjunto | Implementado/validado | `backend/maximolock/backup.py`, [operacao.md](operacao.md) | `test_backup.py`: manifesto SHA-256, destino vazio, adulteração detectada, referências × arquivos, `integrity_check` na cópia e antes de restaurar |
 | T039 Lockfiles e versões | Parcial | `pyproject.toml`, `requirements.lock.txt`, `mobile/gradle/libs.versions.toml`, `tools/build_css.py` | Versões exatas; Tailwind v4.3.5 com SHA-256 oficial. SBOM/SCA e verificação de dependências Gradle pendentes |
 | T040 Contratos e migrations | Implementado | `contracts/`, `backend/migrations/`, `mobile/app/schemas/` | Alembic roll-forward; Room schema v1 exportado. Migração Room v1→v2 ainda inexistente |
-| ADR-008 Contêiner/Easypanel | Implementado (simulado) | `Dockerfile`, `docker/`, `.dockerignore`, `executar.bat` | Build local; `api` + `dashboard` healthy; migrations, seed, worker; volume preservado no reinício; UID 10001. `executar.bat` subiu API, worker e painel. Easypanel real, `WITH_MSSQL=1` e exposição externa (P-10) pendentes |
+| ADR-008 Contêiner/Easypanel | Implementado (simulado) | `Dockerfile`, `docker/`, `.dockerignore`, `executar.bat` | Build local; `api` + `dashboard` healthy; migrations, seed, worker; volume preservado no reinício; UID 10001. `executar.bat` subiu API, worker e painel. Easypanel real e exposição externa (P-10) pendentes |
+| ADR-009 SQLite no servidor | Implementado/validado | `infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | Só SQLite aceito; pragmas; 8 threads × 25 leitura→escrita = 200 exatos (a configuração anterior perdia 144). Carga real e queda de energia no host pendentes |
 | ADR-008 Servidor no Android | Implementado (simulado) | `ServerUrl.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | 3 testes `ServerUrlTest`; emulador trocou para um 2º servidor, fez login nele e voltou ao padrão ([evidência](evidencia-emulador-2026-12-03.md)). Bloqueio com pendências não exercitado |
 | T023, T031–T037, T041, T042 | Pendente | — | Dependem de threat model, MDM, pentest, aprovações P14–P21 e piloto |
 | T024, T025, T037 | Futuro (não executar) | — | Maximo real, AD e TV fora do MVP |
@@ -57,8 +58,7 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 |---|---|---|
 | Lint Python | `.venv/Scripts/python -m ruff check .` | OK |
 | Tipos | `.venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash` | OK, 56 arquivos |
-| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 78 passed |
-| Testes backend (SQL Server 2022) | `MAXIMOLOCK_TEST_MSSQL_URL=... pytest backend/tests` | 67 passed, 1 skipped (restore automatizado só SQLite) |
+| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 81 passed |
 | Domínio Kotlin | `mobile/gradlew :domain:test` | 8 testes (5 contrato + 3 `ServerUrlTest`), 0 falhas |
 | Build Android | `mobile/gradlew :app:assembleDebug` | APK debug gerado |
 | Imagem Docker | `docker build -t maximolock:dev .` | OK; contêineres `api` e `dashboard` healthy |

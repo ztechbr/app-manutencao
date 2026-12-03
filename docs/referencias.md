@@ -12,8 +12,10 @@ Consultadas em 29/11/2026, salvo material fornecido pelo usuário.
 - Quickstart: https://github.com/github/spec-kit/blob/main/docs/quickstart.md — fluxo completo e inicialização.
 - Agentic SDD: https://github.com/github/spec-kit/blob/main/docs/reference/agentic-sdd.md — comandos e variação por agente.
 - MTE NR-10 (redações, vigência e portarias): https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadoras/normas-regulamentadoras-vigentes/norma-regulamentadora-no-10-nr-10
-- Microsoft SQL Server 2022, requisitos: https://learn.microsoft.com/pt-br/sql/sql-server/install/hardware-and-software-requirements-for-installing-sql-server-2022?view=sql-server-ver16
-- Microsoft SQL Server 2022, edições e limites: https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2022
+- SQLite, usos apropriados: https://www.sqlite.org/whentouse.html
+- SQLite, WAL: https://www.sqlite.org/wal.html
+- SQLite, API de backup online: https://www.sqlite.org/backup.html
+- (Histórico até 03/12/2026, antes do ADR-009) Microsoft SQL Server 2022, edições e limites: https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-2022
 - IBM Maximo Manage API: https://developer.ibm.com/apis/catalog/maximo--maximo-manage-rest-api/api/API--maximo--maximo-manage-rest-api
 - IBM anexos REST: https://www.ibm.com/docs/en/masv-and-l/maximo-manage/cd?topic=apis-handling-attachments
 - IBM estruturas de objetos e grupos: https://www.ibm.com/docs/en/masv-and-l/cd?topic=groups-object-structures-security

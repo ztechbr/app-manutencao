@@ -50,12 +50,13 @@ Leia diretamente todos os documentos abaixo na ordem indicada. Os links constitu
 42. [docs/implementacao/evidencia-emulador-2026-12-03.md](docs/implementacao/evidencia-emulador-2026-12-03.md)
 43. [contracts/ranking.md](contracts/ranking.md)
 44. [docs/adr/ADR-008.md](docs/adr/ADR-008.md)
+45. [docs/adr/ADR-009.md](docs/adr/ADR-009.md)
 
 ## Execute a construção do MVP
 
 1. Inventarie a pasta e ferramentas. Preserve trabalho existente. Registre decisões pendentes, prepare dados sintéticos, ferramentas fixadas e gates de qualidade de T038. Mantenha um registro por tarefa com estado, arquivos e evidências.
 2. Siga as dependências de tasks.md. Construa as PoCs de captura, leitura local Android e worker interno de OCR no PC. Meça os critérios em hardware disponível. Separe evidência real de teste simulado.
-3. Implemente núcleo do domínio, contratos, migrations, FastAPI e SQL Server. Entregue um fluxo integrado de abertura, foto, outbox, sincronização idempotente e desbloqueio antes de ampliar as telas.
+3. Implemente núcleo do domínio, contratos, migrations, FastAPI e banco SQLite do servidor (ADR-009). Entregue um fluxo integrado de abertura, foto, outbox, sincronização idempotente e desbloqueio antes de ampliar as telas.
 4. Complete os fluxos móveis em Kotlin/Compose e os fluxos web em FastAPI/Jinja2. Implemente consulta e dashboard Streamlit e compile os estilos Tailwind dos dois canais pelo ADR-007. Teste revisão humana, cadastros provisórios, perfis e conflitos entre canais.
 5. Execute testes automatizáveis de domínio, contrato, integração, UI, migração e recuperação. Relacione cada resultado ao requisito e caso AT. Marque hardware, MDM, aprovações e ensaios industriais indisponíveis como pendentes. Escopo completo significa o MVP especificado. Maximo real, AD e demais itens futuros seguem o backlog próprio.
 6. Entregue código, dependências fixadas, comandos efetivamente testados de build, inicialização, migração e execução de testes. Atualize README, referências dos ADRs, rastreabilidade e changelog no mesmo conjunto de alterações. Revise os caminhos deste roteiro ao adicionar documentos. Informe o que foi executado, as limitações e os bloqueios de piloto. A criação do projeto não autoriza implantação industrial.

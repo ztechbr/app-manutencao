@@ -9,7 +9,7 @@ O mesmo Maximo Lock pode ser usado no PC pelo navegador da intranet, para abertu
 | Selecionar imagem e digitar | Sim | Sim |
 | OCR/HTR | No próprio dispositivo, offline | Worker no servidor corporativo |
 | Sugestões, matrícula, TAG hierárquica, edição | SQLite local | Navegador com catálogo autorizado |
-| Persistência | SQLite + fila + posterior sync | API central / SQL Server e arquivos |
+| Persistência | SQLite + fila + posterior sync | API central / SQLite do servidor e arquivos |
 | Sem servidor | Registro local provisionado | Não promete funcionamento offline |
 | Maximo real | Futuro via servidor | Futuro via servidor |
 
@@ -21,7 +21,7 @@ O mesmo Maximo Lock pode ser usado no PC pelo navegador da intranet, para abertu
 5. Dashboard e delta mobile refletem registro aceito. Ativos destacados até baixa confirmada; desbloqueios confirmados em cor neutra no dia e nos dois seguintes. Sem cascata por TAG.
 
 ## Arquitetura candidata, não homologada
-FastAPI com Jinja2 para formulários, ranking e revisão no PC. FastAPI recebe comandos e enfileira OCR em processo interno isolado com timeout, cancelamento e fila limitada. SQL Server Express e volume de evidências no perímetro interno. Streamlit consulta apenas a API de leitura. O mobile executa inferência local.
+FastAPI com Jinja2 para formulários, ranking e revisão no PC. FastAPI recebe comandos e enfileira OCR em processo interno isolado com timeout, cancelamento e fila limitada. Banco SQLite e volume de evidências no host interno da API (ADR-009). Streamlit consulta apenas a API de leitura. O mobile executa inferência local.
 
 ## Segurança e disponibilidade
 TLS, autorização por operação e objeto, sessões seguras, sem cache persistente de dados pessoais no browser por padrão. Uploads com tipo real, tamanho, dimensão, hash, armazenamento privado e expiração de temporários aprovada. Sem envio externo, telemetria ou CDN externa para dados corporativos. Isolar falhas do worker da API e dashboard. Se apenas OCR falhar, entrada manual e salvamento continuam disponíveis com API ativa. Se rede/API falhar, manter edição na sessão enquanto possível, avisar que não foi salvo; não prometer offline web nem contornar contingência formal.

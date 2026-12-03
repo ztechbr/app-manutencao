@@ -1,5 +1,12 @@
 # Alterações
 
+## 0.3.0-mvp · 03/12/2026
+- ADR-009: banco central do servidor passa de SQL Server Express para SQLite, por decisão do responsável técnico. Constituição, ADR-004 (parcialmente substituído), plano, tarefas, checklists e documentos de apoio emendados (D-15).
+- SQLite de servidor: WAL, `synchronous=FULL`, `busy_timeout`, `foreign_keys` e `BEGIN IMMEDIATE` em toda unidade de trabalho. Corrige perda de atualizações concorrentes que a configuração SQLite anterior permitia.
+- Backup com `PRAGMA integrity_check` na cópia e antes de restaurar.
+- Removidos `pyodbc`, `WITH_MSSQL` no Dockerfile, backup `BACKUP DATABASE` e a suíte de testes contra SQL Server; P-07 encerrada.
+- Validado: 81 testes Python (3 novos de SQLite de servidor), lint, tipos, guard de linhas e imagem Docker.
+
 ## 0.2.0-mvp · 03/12/2026
 - ADR-008: `Dockerfile` com imagem única (API/web, painel, worker OCR) para Docker/Easypanel, usuário sem privilégio, healthcheck, volume `/data` e `gen-keys --print`; validado em Docker Desktop.
 - `executar.bat` para demonstração local no Windows.

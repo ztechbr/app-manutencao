@@ -1,12 +1,12 @@
 # Plano técnico — 001-mvp
 
-**Status:** preliminar, sem execução. Constituição prevalece. Plataforma servidor Windows Server 2019, SQL Server Express; mobile SQLite. Kotlin/Jetpack Compose selecionado; bibliotecas, versões e modelo de leitura pendentes de homologação.
+**Status:** preliminar, sem execução. Constituição prevalece. Plataforma servidor Windows Server 2019 com banco SQLite (ADR-009, substituiu SQL Server Express em 03/12/2026); mobile SQLite. Kotlin/Jetpack Compose selecionado; bibliotecas, versões e modelo de leitura pendentes de homologação.
 
 ## Contexto técnico
 - Android em dispositivo corporativo; câmera, seletor de arquivo, listas pesquisáveis, armazenamento privado e autenticação provisionada.
 - API FastAPI, worker OCR e servidor Streamlit em processos independentes. Web operacional Jinja2. Homologar Python, driver SQL, serviço Windows e proxy com TI.
-- SQL Server Express: candidato 2022, confirmar compatibilidade/patch com TI; fotos em volume privado, SQL com metadados e hash; não expor compartilhamento aos clientes.
-- SQL Express não deve depender de SQL Server Agent; avaliar serviço agendador/Task Scheduler para backup e tarefas, com conta dedicada e logs.
+- SQLite no servidor (ADR-009): arquivo em disco local, WAL, `synchronous=FULL`, `BEGIN IMMEDIATE`, uma instância da API; fotos em volume privado, banco com metadados e hash; não expor compartilhamento aos clientes.
+- Backup do SQLite pelo CLI (`maximolock.cli backup`) agendado no Agendador de Tarefas ou no orquestrador, com conta dedicada e logs.
 - Maximo: adaptador desativado/fixture sintética, sem credenciais reais; AD futuro.
 
 ## Fases e gates

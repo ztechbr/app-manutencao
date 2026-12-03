@@ -28,7 +28,7 @@ Revisão humana pendente. O Spec Kit poderá regenerar seu checklist padrão. N�
 - [ ] Princípio IX, RNF09–14, T031–37 e AT65–88 rastreados; futuro isolado.
 - [ ] Kotlin/Compose decidido, versões e modelo a homologar; limites D13 e testes em aparelhos reais.
 - [ ] Sem egress aplicativo/OCR, sem conexão OT, sem Maximo no MVP; exceção futura aprovada e segregada.
-- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQL Express sem TDE, Windows lifecycle.
+- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQLite do servidor sem criptografia nativa (ADR-009), Windows lifecycle.
 - [ ] SBOM, pentest, LGPD, matriz corporativa e aprovação antes de piloto; nenhuma alegação de certificação.
 
 ## rc8

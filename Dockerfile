@@ -4,9 +4,8 @@
 ARG PYTHON_IMAGE=python:3.14.3-slim-bookworm
 FROM ${PYTHON_IMAGE}
 
-# WITH_MSSQL=1 instala o driver ODBC 18 da Microsoft (SQL Server). WITH_OCR=1 instala o motor ONNX do worker,
-# que só deve ser usado com modelo aprovado (P-01).
-ARG WITH_MSSQL=0
+# Banco: SQLite no volume /data (ADR-009). WITH_OCR=1 instala o motor ONNX do worker, que só deve ser usado
+# com modelo aprovado (P-01).
 ARG WITH_OCR=0
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -21,15 +20,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN set -eux; \
     apt-get update; \
-    apt-get install -y --no-install-recommends tini tzdata unixodbc; \
-    if [ "$WITH_MSSQL" = "1" ]; then \
-      apt-get install -y --no-install-recommends curl gnupg ca-certificates; \
-      curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg; \
-      curl -fsSL https://packages.microsoft.com/config/debian/12/prod.list -o /etc/apt/sources.list.d/mssql-release.list; \
-      apt-get update; \
-      ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18; \
-      apt-get purge -y curl gnupg; apt-get autoremove -y; \
-    fi; \
+    apt-get install -y --no-install-recommends tini tzdata; \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -46,7 +37,8 @@ COPY ocr_worker ./ocr_worker
 COPY dashboard ./dashboard
 COPY docker/entrypoint.sh docker/healthcheck.py ./docker/
 
-# Usuário sem privilégios. /data pertence a ele: um volume nomeado vazio herda essa permissão na 1ª montagem.
+# Usuário sem privilégios. /data (banco SQLite + evidências) pertence a ele: um volume nomeado vazio herda essa
+# permissão na 1ª montagem. Volume em disco local do host, nunca em compartilhamento de rede (NFS/SMB).
 RUN set -eux; \
     useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin maximolock; \
     mkdir -p /data; chown maximolock:maximolock /data; chmod 0750 /data; \

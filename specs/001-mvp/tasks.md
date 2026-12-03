@@ -16,7 +16,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 | T010 | 3 | Implementar fluxo simples, formulários, listas, edição e validação manual | T008 T009 | RF06 RF07 RF14 RNF05 |
 | T011 | 3 | Implementar registro de abertura e outbox local durável | T010 | RF07 RF09 RF15 RNF03 |
 | T012 | 3 | Implementar desbloqueio, evidência final, referência OS não verificada | T011 | RF08 RF13 RF15 |
-| T013 | 4 | Provisionar ambiente de homologação Windows e SQL Express | T001 | RNF02 RNF06 RNF07 |
+| T013 | 4 | Provisionar ambiente de homologação Windows com SQLite (ADR-009) | T001 | RNF02 RNF06 RNF07 |
 | T014 | 4 | API, persistência, versionamento, inbox e deduplicação | T006 T007 T013 | RF10 RNF03 |
 | T015 | 4 | Upload protegido de fotos, hash, ACK e recuperação | T009 T014 | RF04 RF10 RNF04 |
 | T016 | 4 | Sincronização cliente, retry, cursor e cache | T011 T014 T015 | RF02 RF09 RF10 RNF03 |
@@ -46,7 +46,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 - [ ] T010 Implementar fluxo simples, formulários, listas, edição e validação manual
 - [ ] T011 Implementar registro de abertura e outbox local durável
 - [ ] T012 Implementar desbloqueio, evidência final, referência OS não verificada
-- [ ] T013 Provisionar ambiente de homologação Windows e SQL Express
+- [ ] T013 Provisionar ambiente de homologação Windows com SQLite (ADR-009)
 - [ ] T014 API, persistência, versionamento, inbox e deduplicação
 - [ ] T015 Upload protegido de fotos, hash, ACK e recuperação
 - [ ] T016 Sincronização cliente, retry, cursor e cache
@@ -111,4 +111,4 @@ T023 depende também de T042. T038 precede criação de código próprio, inclus
 
 ## Critérios rc11 por entrega
 
-T004 inclui captura CameraX e recuperação da tela Compose. T006 inclui DAO Room e migrations sem perda. T014 entrega API FastAPI com contrato versionado e SQL Server. T016 e T021 exercitam AT101. T018 entrega o painel Streamlit consumindo a API. T029 mantém formulários Jinja2 e conflitos entre canais. T036 inclui AT102. T038 verifica os ADRs antes do bootstrap.
+T004 inclui captura CameraX e recuperação da tela Compose. T006 inclui DAO Room e migrations sem perda. T014 entrega API FastAPI com contrato versionado e banco SQLite (ADR-009). T016 e T021 exercitam AT101. T018 entrega o painel Streamlit consumindo a API. T029 mantém formulários Jinja2 e conflitos entre canais. T036 inclui AT102. T038 verifica os ADRs antes do bootstrap.

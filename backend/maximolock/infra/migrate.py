@@ -1,4 +1,4 @@
-"""Executa migrations Alembic programaticamente (mesmo caminho em SQLite e SQL Server)."""
+"""Executa migrations Alembic programaticamente no banco SQLite do servidor (ADR-009)."""
 
 from pathlib import Path
 

@@ -12,7 +12,7 @@ url = context.config.get_main_option("sqlalchemy.url") or os.environ.get(
 def run() -> None:
     engine = create_engine(url)
     with engine.connect() as connection:
-        context.configure(connection=connection, transactional_ddl=True, render_as_batch=url.startswith("sqlite"))
+        context.configure(connection=connection, transactional_ddl=True, render_as_batch=True)  # ALTER no SQLite
         with context.begin_transaction():
             context.run_migrations()
 

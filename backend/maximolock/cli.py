@@ -48,7 +48,6 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("orphans")
     b = sub.add_parser("backup")
     b.add_argument("--out", type=Path, required=True)
-    b.add_argument("--mssql-server-path", default=None)
     r = sub.add_parser("restore")
     r.add_argument("--from", dest="source", type=Path, required=True)
     v = sub.add_parser("verify-backup")
@@ -77,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         from maximolock import backup
 
         if args.cmd == "backup":
-            manifest = backup.create(settings, args.out, args.mssql_server_path)
+            manifest = backup.create(settings, args.out)
             print(f"backup criado: {len(manifest['files'])} arquivo(s)")
         elif args.cmd == "restore":
             print(backup.restore(args.source, settings))

@@ -19,7 +19,7 @@
 | 13 | Framework | Android nativo conforme ADR-001. A frota para piloto requer confirmação em P14. |
 | 14 | Falha de IA | Preenchimento manual; fotografar ou anexar imagem; propor novo item |
 | 15 | Servidor | Windows Server 2019 |
-| 16 | Banco central | SQL Server Express |
+| 16 | Banco central | SQLite (alterado pelo responsável técnico em 03/12/2026, [ADR-009](adr/ADR-009.md); resposta original: SQL Server Express) |
 | 17 | Televisores | A definir |
 | 18 | Janela do dashboard | Todos os bloqueios elétricos, mecânicos e FORCE ativos em destaque até desbloqueio e baixa confirmada; desbloqueios confirmados em cor neutra no dia do desbloqueio e nos dois dias seguintes (hoje e dois anteriores na consulta); depois somente histórico. |
 | 19 | Acesso dashboard | Todos os usuários autorizados da intranet |
@@ -35,8 +35,8 @@
 | D01 | Uma OS não pode ser reutilizada por outro cartão; chave com site/organização | Produto e Maximo |
 | D02 | Serial textual, chave única por tipo/site/série conforme política; UUID interno | Manutenção |
 | D03 | Fuso corporativo America/Sao_Paulo; fronteira 00h civil | Produto/TI |
-| D04 | SQL Server Express 2022 como candidato; fotos fora do banco, em volume protegido | TI |
-| D05 | FastAPI, SQL Server Express e dashboard Streamlit de leitura | Hospedagem e capacidade a validar com TI |
+| D04 | ~~SQL Server Express 2022 como candidato~~ SQLite no servidor ([ADR-009](adr/ADR-009.md)); fotos fora do banco, em volume protegido | TI |
+| D05 | FastAPI, SQLite ([ADR-009](adr/ADR-009.md)) e dashboard Streamlit de leitura | Hospedagem e capacidade a validar com TI |
 | D06 | Fotografias inicial e final exigidas para registro documental completo; entrada manual não dispensa evidência | Segurança/Manutenção |
 | D07 | Login offline somente para dispositivo e identidade previamente provisionados, com validade e revogação definidas | TI/Segurança |
 | D08 | Dashboard leitura para usuários autorizados; fotos e nomes completos restritos por perfil | TI/Segurança |

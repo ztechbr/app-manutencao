@@ -1,8 +1,7 @@
 """Backup/restauração conjunta de banco e evidências (T022, RNF07): manifesto SHA-256 e verificação cruzada.
 
-SQLite (demonstração): cópia consistente pela API de backup do sqlite3.
-SQL Server: `BACKUP DATABASE ... WITH CHECKSUM, COPY_ONLY` em caminho do próprio servidor; o arquivo .bak
-é copiado pela TI e referenciado no manifesto. Os arquivos de evidência continuam cifrados (chave fora do backup).
+Banco SQLite (ADR-009): cópia consistente online pela API de backup do sqlite3, conferida com
+`PRAGMA integrity_check`. Os arquivos de evidência continuam cifrados (chave fora do backup).
 """
 
 import hashlib
@@ -13,7 +12,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import create_engine, select, text
+from sqlalchemy import select
 from sqlalchemy.engine import make_url
 
 from maximolock.config import Settings
@@ -40,30 +39,31 @@ def _sqlite_path(url: str) -> Path:
     return Path(database)
 
 
-def create(settings: Settings, out: Path, mssql_server_path: str | None = None) -> dict[str, Any]:
+def _integrity(path: Path) -> None:
+    conn = sqlite3.connect(path)
+    try:
+        result = conn.execute("PRAGMA integrity_check").fetchall()
+    finally:
+        conn.close()
+    if result != [("ok",)]:
+        raise BackupError(f"integrity_check falhou: {result[:3]}")
+
+
+def create(settings: Settings, out: Path) -> dict[str, Any]:
     if out.exists() and any(out.iterdir()):
         raise BackupError(f"destino não vazio: {out}")
     out.mkdir(parents=True, exist_ok=True)
-    url = settings.database_url
     manifest: dict[str, Any] = {"format": 1, "createdAt": datetime.now(UTC).isoformat(), "files": {}}
-    if url.startswith("sqlite"):
-        src = sqlite3.connect(_sqlite_path(url))
-        dst = sqlite3.connect(out / "database.sqlite")
+    src = sqlite3.connect(_sqlite_path(settings.database_url))
+    dst = sqlite3.connect(out / "database.sqlite")
+    try:
         with dst:
             src.backup(dst)
+    finally:
         src.close()
         dst.close()
-        manifest["database"] = {"kind": "sqlite", "file": "database.sqlite"}
-    else:
-        if not mssql_server_path:
-            raise BackupError("SQL Server exige --mssql-server-path (caminho no servidor SQL)")
-        name = make_url(url).database
-        engine = create_engine(url, isolation_level="AUTOCOMMIT")
-        with engine.connect() as conn:
-            conn.execute(text(f"BACKUP DATABASE [{name}] TO DISK = :p WITH CHECKSUM, COPY_ONLY, INIT"),
-                         {"p": mssql_server_path})
-        engine.dispose()
-        manifest["database"] = {"kind": "mssql", "serverPath": mssql_server_path}
+    _integrity(out / "database.sqlite")
+    manifest["database"] = {"kind": "sqlite", "file": "database.sqlite"}
     for root_name, root in (("evidence", settings.evidence_dir),):
         if root.exists():
             for f in sorted(p for p in root.rglob("*") if p.is_file() and not p.name.endswith(".tmp")):
@@ -92,7 +92,8 @@ def restore(backup: Path, settings: Settings) -> dict[str, int]:
     """Restaura em destino vazio, depois confere evidências referenciadas × arquivos (sem órfãos/ausentes)."""
     manifest = verify(backup)
     if manifest["database"]["kind"] != "sqlite":
-        raise BackupError("restauração SQL Server: RESTORE DATABASE pela TI conforme runbook; depois rode verify")
+        raise BackupError("formato de backup não suportado (somente SQLite, ADR-009)")
+    _integrity(backup / "database.sqlite")
     db_path = _sqlite_path(settings.database_url)
     if db_path.exists() or (settings.evidence_dir.exists() and any(settings.evidence_dir.iterdir())):
         raise BackupError("destino de restauração não está vazio")

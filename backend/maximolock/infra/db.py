@@ -1,4 +1,4 @@
-"""Engine, sessão por unidade de trabalho e tipos portáveis SQLite/SQL Server."""
+"""Engine SQLite do servidor (ADR-009), sessão por unidade de trabalho e tipos de coluna."""
 
 import json
 from collections.abc import Iterator
@@ -28,7 +28,7 @@ class UtcDateTime(TypeDecorator[datetime]):
 
 
 class JsonText(TypeDecorator[Any]):
-    """JSON serializado em NVARCHAR(MAX)/TEXT."""
+    """JSON serializado em TEXT."""
 
     impl = Text
     cache_ok = True
@@ -48,19 +48,38 @@ def utcnow() -> datetime:
     return datetime.now(UTC)
 
 
+BUSY_TIMEOUT_MS = 10_000
+
+
+class UnsupportedDatabase(ValueError):
+    """Somente SQLite é suportado no servidor (ADR-009)."""
+
+
 def make_engine(url: str) -> Engine:
-    if url.startswith("sqlite"):
-        engine = create_engine(url, connect_args={"check_same_thread": False})
+    """SQLite em arquivo local (nunca em compartilhamento de rede), WAL e gravação durável.
 
-        @event.listens_for(engine, "connect")
-        def _pragmas(conn: Any, _record: Any) -> None:
-            cur = conn.cursor()
-            cur.execute("PRAGMA foreign_keys=ON")
-            cur.execute("PRAGMA journal_mode=WAL")
-            cur.close()
+    Cada unidade de trabalho abre com BEGIN IMMEDIATE: o lock de escrita é reservado no início, então
+    leitura-seguida-de-escrita concorrente espera (busy_timeout) em vez de falhar com SQLITE_BUSY.
+    """
+    if not url.startswith("sqlite"):
+        raise UnsupportedDatabase("MAXIMOLOCK_DATABASE_URL deve ser sqlite:///<arquivo> (ADR-009)")
+    engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": BUSY_TIMEOUT_MS / 1000})
 
-        return engine
-    return create_engine(url, pool_pre_ping=True, isolation_level="READ COMMITTED")
+    @event.listens_for(engine, "connect")
+    def _pragmas(conn: Any, _record: Any) -> None:
+        conn.isolation_level = None  # transações controladas pelo evento "begin" abaixo
+        cur = conn.cursor()
+        cur.execute("PRAGMA foreign_keys=ON")
+        cur.execute("PRAGMA journal_mode=WAL")
+        cur.execute("PRAGMA synchronous=FULL")  # evidência confirmada sobrevive a queda de energia
+        cur.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
+        cur.close()
+
+    @event.listens_for(engine, "begin")
+    def _begin(conn: Any) -> None:
+        conn.exec_driver_sql("BEGIN IMMEDIATE")
+
+    return engine
 
 
 class Database:

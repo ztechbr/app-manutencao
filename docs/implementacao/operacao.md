@@ -29,24 +29,16 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
   Sem manifesto `APROVADO`, cada job termina com `MODELO_NAO_PROVISIONADO` e o formulário manual segue.
 - Painel: `MAXIMOLOCK_API_URL=http://127.0.0.1:8000 .venv/Scripts/python -m streamlit run dashboard/maximolock_dash/app.py`
   (executar a partir de `dashboard/` para usar `dashboard/.streamlit/config.toml`; em HTTPS informar `MAXIMOLOCK_CA_BUNDLE`).
-- Banco: SQLite em `var/dev.db` por padrão; SQL Server via `MAXIMOLOCK_DATABASE_URL=mssql+pyodbc://...`.
+- Banco (ADR-009): somente SQLite, em `var/dev.db` por padrão ou `MAXIMOLOCK_DATABASE_URL=sqlite:///<arquivo>`.
+  O arquivo fica em disco local (nunca em compartilhamento de rede) e só uma instância da API grava nele.
 
 ## 2. Gates
 
 ```bash
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash
-.venv/Scripts/python -m pytest                                  # 78 testes, SQLite
-MAXIMOLOCK_TEST_MSSQL_URL='mssql+pyodbc://sa:<senha>@127.0.0.1:14333/master?driver=ODBC+Driver+18+for+SQL+Server&TrustServerCertificate=yes' \
-  .venv/Scripts/python -m pytest backend/tests                  # cria um banco descartável por teste
+.venv/Scripts/python -m pytest                                  # 81 testes, SQLite (inclui concorrência, ADR-009)
 .venv/Scripts/python tools/check_source_lines.py                # requer repositório Git
-```
-
-SQL Server de desenvolvimento (contêiner local, porta só em loopback):
-
-```bash
-docker run -d --name maximolock-sql -e ACCEPT_EULA=Y -e MSSQL_PID=Express -e MSSQL_SA_PASSWORD='<senha forte>' \
-  -p 127.0.0.1:14333:1433 mcr.microsoft.com/mssql/server:2022-latest
 ```
 
 ## 3. Android
@@ -82,9 +74,9 @@ Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulado
 
 - O backup copia o banco (SQLite pela API de backup) e o volume de evidências **ainda cifrado**; as chaves
   (`EVIDENCE_KEY`, `GRANT_KEY`) são guardadas separadamente no cofre — sem elas as fotos não são legíveis.
-- SQL Server: `backup --mssql-server-path <caminho no servidor>.bak` executa `BACKUP DATABASE ... WITH CHECKSUM,
-  COPY_ONLY`; a restauração usa `RESTORE DATABASE` pela TI, seguida de `verify-backup` dos arquivos e
-  `orphans`. Esse caminho não foi exercitado automaticamente (P-08).
+- O backup é online (a API pode continuar no ar) e roda `PRAGMA integrity_check` na cópia; a restauração repete a
+  verificação. Agende o `backup` no Agendador de Tarefas do Windows ou no orquestrador e copie o resultado para
+  fora do host (metas de RPO/RTO: P-08).
 - A restauração recusa destino não vazio, confere todos os SHA-256 do manifesto e falha se alguma evidência
   referenciada no banco não tiver arquivo.
 
@@ -93,7 +85,7 @@ Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulado
 Imagem única: o papel vem de `MAXIMOLOCK_SERVICE` (`api`, `dashboard` ou `ocr`). Testado localmente em 03/12/2026:
 
 ```bash
-docker build -t maximolock:dev .                                  # --build-arg WITH_MSSQL=1 para SQL Server (não testado)
+docker build -t maximolock:dev .                                  # banco SQLite no volume /data (ADR-009)
 docker run --rm maximolock:dev gen-keys --print > ml.env          # 3 chaves novas; guarde no cofre, fora do Git
 docker network create ml-net
 docker run -d --name ml-api --network ml-net -p 127.0.0.1:8000:8000 --env-file ml.env \
@@ -113,9 +105,8 @@ docker run -d --name ml-dash --network ml-net -p 127.0.0.1:8501:8501 \
    - as 3 linhas geradas por `gen-keys --print`;
    - `MAXIMOLOCK_SERVICE=api`;
    - `MAXIMOLOCK_SEED_PASSWORD=<senha>`, só para criar os usuários fictícios; remova depois do primeiro início.
-   - Opcional: `MAXIMOLOCK_DATABASE_URL` para SQL Server, com imagem construída com `WITH_MSSQL=1`.
 3. Em *Mounts*, crie um volume montado em `/data`. Use *volume* (nomeado), não *bind mount*, para herdar a permissão do usuário 10001.
-4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica** enquanto o banco for SQLite.
+4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica**: o banco SQLite aceita uma única instância gravando (ADR-009).
 5. Crie o serviço `painel` com o mesmo repositório e Dockerfile.
    - `MAXIMOLOCK_SERVICE=dashboard`.
    - `MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_api`.

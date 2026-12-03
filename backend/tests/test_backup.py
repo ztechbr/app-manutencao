@@ -17,8 +17,6 @@ pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
 
 def test_backup_verify_restore(app_client: TestClient, settings: Settings, op: dict[str, Any],
                                tmp_path: Path) -> None:
-    if not settings.database_url.startswith("sqlite"):
-        pytest.skip("restauração automatizada coberta apenas em SQLite; SQL Server segue runbook")
     card = new_id()
     event = opening(card, "93001", grant=grant_id(op))
     assert app_client.post("/api/v1/sync/events", json={"events": [event]}, headers=op["headers"]).status_code == 200
