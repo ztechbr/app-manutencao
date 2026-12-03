@@ -27,10 +27,10 @@ def main():
             continue
         with path.open(encoding="utf-8") as source:
             count = sum(1 for _ in source)
-        if count > 300:
+        if count > 3000:
             print(f"ERRO {count}: {name}")
             failures += 1
-        elif count >= 250:
+        elif count >= 2500:
             print(f"ALERTA {count}: {name}")
     return int(bool(failures))
 

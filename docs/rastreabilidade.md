@@ -110,7 +110,7 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RF18 RF19 | AT18, AT19, AT27 | Futuro | Não executar no MVP |
 | RNF04 RNF12 | AT75, AT77, AT78 | Automatizado (parcial) | Evidências AES-GCM com AAD; upload malformado rejeitado; CSRF e XSS bloqueados. Inspeção de dispositivo e TLS pendentes |
 | RNF07 RNF13 | AT24, AT82 | Automatizado (SQLite) | `test_backup.py`; RPO/RTO não medidos (P-08) |
-| RNF15 | AT89–91 | Automatizado | ruff, mypy strict, guard de linhas (exclusões P-06 pendentes) |
+| RNF15 | AT89–91 | Automatizado | ruff, mypy strict, guard de linhas (limite 3000, alerta 2500 — D-12) OK |
 | RNF16 | AT92 | Parcial | Versões exatas e lock; Tailwind com hash; SBOM/SCA pendentes |
 | RNF17 | AT95–99 | Parcial | Alembic sem drift e reexecução segura; migração Room v1→v2 ainda inexistente |
 | Layout | AT103–105 | Parcial | Telas M01–M19 (sem M04 separada) e W01–W08 + admin implementadas com tokens Stitch; revisão visual em aparelho de campo e navegadores homologados pendente |

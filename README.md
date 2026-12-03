@@ -63,7 +63,7 @@ Além do dashboard de consulta, o PC oferece abertura, desbloqueio, pesquisa de 
 Kotlin/Jetpack Compose é a escolha oficial mobile, FastAPI com Jinja2 web; versões e OCR especializados sujeitos à PoC. SQLite protegido com SQLCipher; fotos criptografadas. Maximo está na nuvem; MVP exclusivamente intranet, sem integração externa. Futuramente apenas conector segregado de saída aprovado poderá transmitir dados mínimos e anexos à instância contratada. Sem publicação externa, tráfego OT ou IA em nuvem. Aplicar princípio IX e gates de segurança. Ver [stack](docs/technology-stack.md), [limites da IA](docs/ai-embedded-limits.md), [baseline](docs/cybersecurity-baseline.md).
 
 ## Revisão rc8 — código limpo e evolução segura
-- Até 300 linhas físicas por arquivo próprio. A partir de 250, emitir alerta. Verificação transversal na CI.
+- Até 3000 linhas físicas por arquivo próprio. A partir de 2500, emitir alerta. Verificação transversal na CI.
 - Domínio isolado, contratos HTTP e exemplos de conformidade compartilhados. Cada plataforma valida a entrada e o servidor revalida as regras.
 - Atualizações por PR e versões suportadas fixadas; matriz de compatibilidade, testes offline, migrações seguras, preservação de registros/fotos/outbox, build assinado, piloto interno e recuperação homologada.
 - [Padrões de engenharia](docs/engineering-standards.md) · [Ciclo de atualização](docs/update-lifecycle.md) · [Guard de linhas (exemplo)](tools/check_source_lines.py).

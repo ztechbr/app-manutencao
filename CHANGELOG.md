@@ -1,5 +1,8 @@
 # Alterações
 
+## 0.1.1-mvp · 03/12/2026
+- Limite de linhas por arquivo elevado de 300 (alerta 250) para 3000 (alerta 2500) por decisão do responsável técnico: constituição, RNF15, AT89, normas, README e guard atualizados (D-12, antiga P-06).
+
 ## 0.1.0-mvp (implementação sintética) · 03/12/2026
 - Primeira implementação a partir da rc13: domínio e contratos compartilhados (Python e Kotlin com os mesmos vetores), API FastAPI com SQLAlchemy/Alembic (SQLite e SQL Server 2022), web operacional Jinja2 (W01–W08 e administração), painel Streamlit somente leitura, worker OCR do PC, app Android Kotlin/Compose com Room/SQLCipher, outbox e WorkManager, backup/restauração conjunta e Tailwind v4.3.5 standalone.
 - Validado: 77 testes Python (SQLite), suíte backend no SQL Server 2022 em contêiner, testes de contrato Kotlin, APK debug e fluxo integrado no emulador Android 14 (abertura, foto, outbox, sync idempotente, DESBLOQUEIO, foto final, modo avião e reinício).

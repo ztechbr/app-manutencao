@@ -33,7 +33,7 @@ Revisão humana pendente. O Spec Kit poderá regenerar seu checklist padrão. N�
 
 ## rc8
 - [ ] Princípios X/XI, RNF15–17, T038–42, AT89–100 e matriz rastreados.
-- [ ] Limite 300 linhas físicas, alerta 250, guard transversal, strict/lint, revisão e exclusões exatas de gerados definidos.
+- [ ] Limite 3000 linhas físicas, alerta 2500, guard transversal, strict/lint, revisão e exclusões exatas de gerados definidos.
 - [ ] Matriz suportada, lockfiles, SBOM, builds assinados, revisão de CVEs e gates sem auto-deploy/OTA público.
 - [ ] Migração e recuperação preservam fotos, chaves, registros e outbox; contratos compatíveis, testes offline/egress/OCR após update, P20/P21 aprovadas antes de produção.
 

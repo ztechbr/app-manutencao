@@ -130,7 +130,7 @@ Nenhum teste executado nesta revisão.
 ## rc8 — engenharia e atualizações (planejados, não executados)
 | ID | Requisito | Dado / quando | Então (esperado) |
 |---|---|---|---|
-| AT89 | RNF15 | Código próprio com 249/250/300/301 linhas, inclusive vazias/comentários, Kotlin e Python | 249 OK; 250/300 alerta; 301 bloqueia CI; sem ocultar código |
+| AT89 | RNF15 | Código próprio com 2499/2500/3000/3001 linhas, inclusive vazias/comentários, Kotlin e Python | 2499 OK; 2500/3000 alerta; 3001 bloqueia CI; sem ocultar código |
 | AT90 | RNF15 | Rota importa SQLite diretamente, domínio importa UI, tipo inseguro ou erro lint | Gate/revisão rejeita fronteira/erro; strict e formatter ativos |
 | AT91 | RNF15 | PR com fonte gerada e código próprio em pasta de exclusão | Somente exclusão exata aprovada; código próprio conta; revisão humana |
 | AT92 | RNF16 | Instalação limpa com lockfile e versão de ferramentas aprovadas | Dependências resolvidas iguais, build rastreável; drift bloqueado |

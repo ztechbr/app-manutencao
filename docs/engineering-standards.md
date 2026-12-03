@@ -17,7 +17,7 @@ Use composição e nomes de domínio. Extraia portas onde há dependência exter
 - Kotlin: formatter ktlint, detekt, Android Lint, testes unitários de domínio, instrumentados Room/migrations e Compose em build representativo.
 - Python: Ruff, verificação estática com mypy, pytest, testes de contrato e integração em SQL Server. Testar disputa entre transações, reenvio e interrupção entre arquivo e commit.
 - Web: pytest com TestClient, testes de formulário e Selenium via Python em navegador homologado. Painel: teste de sessão e autorização com duas unidades.
-- Executar o guard fornecido com `python tools/check_source_lines.py` na raiz Git. Máximo de 300 linhas físicas por arquivo próprio, incluindo comentários e vazias. Alerta a partir de 250. Exclusão de gerados somente por caminho exato aprovado. A extensão do guard deve acompanhar as linguagens introduzidas.
+- Executar o guard fornecido com `python tools/check_source_lines.py` na raiz Git. Máximo de 3000 linhas físicas por arquivo próprio, incluindo comentários e vazias. Alerta a partir de 2500 (era 300/250 até 03/12/2026). Exclusão de gerados somente por caminho exato aprovado. A extensão do guard deve acompanhar as linguagens introduzidas.
 - PR exige requisito e cenário de falha associados, revisão humana e evidência de teste. Gerar SBOM, verificar dependências e segredos antes de assinar. Registrar ADR quando mudar fronteira, persistência, plataforma ou autoridade sobre o estado. Meta proposta de 80% de cobertura no domínio crítico, sujeita a aprovação. Casos de erro permanecem obrigatórios.
 
 Para estilos de todas as interfaces web, seguir o [ADR-007](adr/ADR-007.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.

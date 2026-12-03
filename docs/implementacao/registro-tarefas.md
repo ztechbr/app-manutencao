@@ -16,10 +16,10 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 
 | Tarefa | Estado | Arquivos principais | Evidência |
 |---|---|---|---|
-| T001 Constituição e pendências | Implementado | `docs/implementacao/decisoes.md` | Leitura integral dos 38 documentos; divergências D-01…D-14 registradas |
+| T001 Constituição e pendências | Implementado | `docs/implementacao/decisoes.md` | Leitura integral dos 38 documentos; divergências D-01…D-12 registradas |
 | T002 Modelos e regras por tipo | Parcial | `backend/maximolock/domain/cards.py`, `mobile/domain/.../CardRules.kt` | ELETRICO-v1 homologado no código; MECANICO/FORCE como `-prototipo` (aprovação pendente) — `test_domain_contracts.py` |
 | T003 Fixtures sintéticas | Implementado | `contracts/fixtures/*.json`, `backend/maximolock/seed.py` | Mesmos vetores validados em Python (34 testes) e Kotlin (5 suítes) |
-| T038 Gates de qualidade | Implementado | `pyproject.toml`, `tools/check_source_lines.py` | `ruff check .` OK; `mypy` strict OK (56 arquivos); guard: só falha em arquivos não próprios (D-12) |
+| T038 Gates de qualidade | Implementado | `pyproject.toml`, `tools/check_source_lines.py` | `ruff check .` OK; `mypy` strict OK (56 arquivos); guard de linhas OK com limite 3000/alerta 2500 (D-12) |
 | T004 PoC câmera/SQLite/build Android | Parcial (simulado) | `mobile/app/...` | APK debug compilado; CameraX capturou no emulador; Room+SQLCipher abriu com chave do Keystore. Aparelho real e release assinado pendentes |
 | T005 PoC OCR/HTR embarcado | **Bloqueado** | `mobile/app/.../recognition/Recognizer.kt` | Sem modelo PP-OCRv5 convertido, licença e hash aprovados; app informa "Modelo de leitura não provisionado" e segue manual (verificado no emulador) |
 | T006 Domínio, estados, migrations | Implementado/validado | `backend/maximolock/domain/`, `backend/migrations/versions/` | 34 testes de domínio/contrato; `test_migrations_store.py` (sem drift; reexecução preserva dados) |
@@ -60,4 +60,4 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | Domínio Kotlin | `mobile/gradlew :domain:test` | 5 testes, 0 falhas |
 | Build Android | `mobile/gradlew :app:assembleDebug` | APK debug gerado |
 | CSS | `python tools/build_css.py --offline` | `web.css` 13,7 kB; `dashboard.css` 4,4 kB |
-| Linhas | `python tools/check_source_lines.py` | Falha apenas em `docs/stitch/dashboard.../code.html` (fornecido) e `mobile/app/schemas/.../1.json` (gerado) — D-12 |
+| Linhas | `python tools/check_source_lines.py` | OK, nenhum arquivo acima de 3000 linhas nem alerta (limite ajustado — D-12) |

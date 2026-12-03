@@ -111,7 +111,7 @@ Princípio IX e baseline prevalecem. Regras RF01–23, dashboard, evidências e 
 ## Requisitos rc8 — engenharia e ciclo de vida
 | ID | Requisito | Aceite |
 |---|---|---|
-| RNF15 | Código próprio <=300 linhas físicas, alerta >=250; tipagem estática em Kotlin e Python, lint, modularidade, contratos e revisão; guard CI em todas as camadas | AT89–91 |
+| RNF15 | Código próprio <=3000 linhas físicas, alerta >=2500; tipagem estática em Kotlin e Python, lint, modularidade, contratos e revisão; guard CI em todas as camadas | AT89–91 |
 | RNF16 | Inventário/lockfiles, PR de atualização, matriz suportada, SBOM e builds assinados internos; sem auto-deploy/OTA público | AT92–94, AT100 |
 | RNF17 | Migrações e contratos compatíveis, preservar SQLite/fotos/outbox, recuperação e testes reais após atualizar OCR/SDK/backend | AT95–99 |
 
