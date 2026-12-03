@@ -37,7 +37,73 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `Dockerfile`, `docker/` | Imagem única dos serviços Python para Docker/Easypanel ([ADR-008](docs/adr/ADR-008.md)) |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
-Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção 5 do mesmo documento. O app Android permite configurar o servidor na tela de login ("Configurar servidor").
+Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor").
+
+## Publicar no Easypanel
+
+Uma imagem única ([ADR-008](docs/adr/ADR-008.md)) atende os serviços. O `Dockerfile` fica na raiz do repositório. O banco é SQLite no volume `/data` ([ADR-009](docs/adr/ADR-009.md)).
+
+> Fora da rede corporativa, use somente dados fictícios até a decisão P-10 da TI ([decisões](docs/implementacao/decisoes.md)).
+
+### 1. Gerar as chaves
+
+Gere três chaves novas e guarde-as no cofre. Nunca as coloque no Git. Rode um dos comandos abaixo:
+
+```bash
+docker run --rm <imagem> gen-keys --print
+# ou, sem Docker, na raiz do projeto (Git Bash):
+PYTHONPATH=backend .venv/Scripts/python -m maximolock.cli gen-keys --print
+```
+
+Sem essas chaves, as fotos guardadas e os backups não podem ser lidos. Não as troque depois que houver dados.
+
+### 2. Criar o serviço `api` (App)
+
+| Aba | Campo | Valor |
+|---|---|---|
+| Source (GitHub) | Owner / Repository / Branch | `ztechbr` / `app-manutencao` / `main` |
+| Source | Build Path | `/` |
+| Build | Tipo / File | Dockerfile / `Dockerfile` |
+| Mounts | Volume → Mount Path | `/data` (use *Volume*, não *Bind*) |
+| Domains | Port | `8000` (HTTPS pelo Easypanel) |
+| Deploy | Réplicas | **1** (o SQLite aceita uma instância gravando) |
+
+Em Environment:
+
+```
+MAXIMOLOCK_EVIDENCE_KEY=<gerada>
+MAXIMOLOCK_UPLOAD_KEY=<gerada>
+MAXIMOLOCK_GRANT_KEY=<gerada>
+MAXIMOLOCK_SERVICE=api
+MAXIMOLOCK_SEED_PASSWORD=<senha de demonstração, mínimo 10 caracteres>
+```
+
+`MAXIMOLOCK_SEED_PASSWORD` cria os usuários fictícios `op.demo`, `consulta.demo` e `admin.demo` no primeiro início. Remova essa variável depois. O cookie de sessão já sai como `Secure`; não defina `MAXIMOLOCK_COOKIE_SECURE=false`.
+
+### 3. Criar o serviço `painel` (opcional)
+
+Use o mesmo repositório, o mesmo Build Path `/` e o mesmo `Dockerfile`. Esse serviço não usa volume nem chaves. Aponte o domínio para a porta `8501` e defina em Environment:
+
+```
+MAXIMOLOCK_SERVICE=dashboard
+MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000
+```
+
+O nome interno aparece no Easypanel, normalmente no formato `<projeto>_api`.
+
+### 4. Usar
+
+- Web operacional: `https://<domínio do api>/web`.
+- Painel: `https://<domínio do painel>`.
+- Celular: na tela de login, toque em "Configurar servidor", informe `https://<domínio do api>` e depois "Testar e salvar".
+- Backup:
+
+  ```bash
+  docker exec <contêiner api> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD
+  ```
+
+  Depois copie a pasta para fora do servidor.
+- Detalhes e comandos testados: [operacao.md, seção 5](docs/implementacao/operacao.md#5-docker-e-easypanel-adr-008).
 
 ## Comece aqui
 
