@@ -17,3 +17,4 @@ mobile/keystore/
 mobile/app/src/main/assets/models/*.onnx
 ocr_worker/models/*.onnx
 *.log
+mobile/.idea/
