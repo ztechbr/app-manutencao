@@ -56,7 +56,7 @@ O build debug aponta para `http://10.0.2.2:8000` (API local vista pelo emulador;
 usa HTTPS com PKI corporativa e só é assinado com `MAXIMOLOCK_KEYSTORE*` definidos fora do repositório.
 Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulador-2026-12-03.md).
 
-**Servidor remoto no app.** Na tela de login, toque em "Configurar servidor" e informe só a origem (`https://seu-dominio`).
+**Servidor remoto no app.** Na tela de login, toque em "Configurar servidor", digite a senha da TI (padrão `TICONFIG$`, [ADR-010](../adr/ADR-010.md)) e informe só a origem (`https://seu-dominio`).
 - O app testa `/api/v1/health` antes de salvar.
 - A troca exige estar sem sessão e sem pendências de envio, e apaga do aparelho os dados do servidor anterior.
 - "Voltar ao padrão" restaura o endereço do build.
@@ -112,7 +112,7 @@ docker run -d --name ml-dash --network ml-net -p 127.0.0.1:8501:8501 \
    - `MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_api`.
    - Domínio HTTPS na porta `8501`.
    - Sem volume e sem chaves.
-6. No celular: login → "Configurar servidor" → `https://<domínio do api>`.
+6. No celular: login → "Configurar servidor" → senha da TI (`TICONFIG$`) → `https://<domínio do api>`.
 7. Backup: `docker exec <contêiner api> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD`, depois copie para fora do host.
    - As chaves ficam só nas variáveis do Easypanel ou no cofre; sem elas as fotos do backup não abrem.
 

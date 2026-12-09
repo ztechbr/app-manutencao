@@ -10,6 +10,7 @@ import br.maximolock.app.data.db.CardEntity
 import br.maximolock.app.data.db.OutboxEntity
 import br.maximolock.app.data.repo.OfflineSession
 import br.maximolock.app.sync.SyncWorker
+import br.maximolock.domain.AdminPassword
 import br.maximolock.domain.ServerUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,10 +41,13 @@ sealed interface Route {
     data class UnlockDone(val cardId: String) : Route
     data object Pending : Route
     data class Conflict(val cardId: String) : Route
+    data object ServerUnlock : Route
     data object Server : Route
 }
 
 data class LoginState(val busy: Boolean = false, val error: String? = null, val deviceId: String = "")
+
+data class ServerUnlockState(val error: String? = null)
 
 data class ServerState(val current: String = "", val custom: Boolean = false, val busy: Boolean = false,
                        val error: String? = null)
@@ -60,6 +64,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val login: StateFlow<LoginState> = _login.asStateFlow()
     private val _server = MutableStateFlow(ServerState())
     val server: StateFlow<ServerState> = _server.asStateFlow()
+    private val _serverUnlock = MutableStateFlow(ServerUnlockState())
+    val serverUnlock: StateFlow<ServerUnlockState> = _serverUnlock.asStateFlow()
 
     val cards: StateFlow<List<CardEntity>> = container.cards.observeCards()
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
@@ -142,9 +148,24 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun serverAddress(): String = container.server.baseUrl()
 
+    /** A tela "Servidor" só abre após a senha da TI (ADR-010). */
     fun openServer() {
-        _server.value = ServerState(container.server.baseUrl(), container.server.isCustom())
-        go(Route.Server)
+        _serverUnlock.value = ServerUnlockState()
+        go(Route.ServerUnlock)
+    }
+
+    fun unlockServer(password: String) {
+        when (val r = container.server.adminPassword.check(password)) {
+            AdminPassword.Result.Ok -> {
+                _serverUnlock.value = ServerUnlockState()
+                _server.value = ServerState(container.server.baseUrl(), container.server.isCustom())
+                _route.value = Route.Server // substitui o desbloqueio: "voltar" retorna ao login
+            }
+            is AdminPassword.Result.Wrong ->
+                _serverUnlock.value = ServerUnlockState("Senha incorreta. Restam ${r.remaining} tentativa(s).")
+            is AdminPassword.Result.Locked ->
+                _serverUnlock.value = ServerUnlockState("Muitas tentativas. Aguarde ${r.seconds} s.")
+        }
     }
 
     /** Troca de servidor (ADR-008): só sem sessão e sem pendências; testa a conexão antes de salvar. */

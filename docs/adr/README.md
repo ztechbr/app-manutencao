@@ -20,6 +20,8 @@ Decisões adotadas para a especificação rc11. Ratificação operacional e evid
 
 - [ADR-009 · SQLite como banco central do servidor](ADR-009.md) — substitui o ADR-004 quanto ao banco
 
+- [ADR-010 · Configuração do servidor no app Android protegida por senha da TI](ADR-010.md) — complementa o ADR-008
+
 ## Referências e impacto
 
 | ADR | Documentos de aplicação |
@@ -33,6 +35,7 @@ Decisões adotadas para a especificação rc11. Ratificação operacional e evid
 | [ADR-007](ADR-007.md) | [layout](../layout.md), [engineering-standards](../engineering-standards.md), [update-lifecycle](../update-lifecycle.md) |
 | [ADR-008](ADR-008.md) | [architecture](../architecture.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
 | [ADR-009](ADR-009.md) | [architecture](../architecture.md), [data-model](../data-model.md), [technology-stack](../technology-stack.md), [cybersecurity-baseline](../cybersecurity-baseline.md) |
+| [ADR-010](ADR-010.md) | [mobile-ux-ai](../mobile-ux-ai.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
 
 ## Implementação sintética (2026-12-03)
 
@@ -47,6 +50,7 @@ Decisões adotadas para a especificação rc11. Ratificação operacional e evid
 | [ADR-007](ADR-007.md) | `assets/*.css`, `tools/build_css.py` | Tailwind v4.3.5 standalone, SHA-256 fixado; prevalece sobre ADR-005 quanto à compilação (D-01) |
 | [ADR-008](ADR-008.md) | `Dockerfile`, `docker/`, `executar.bat`, `ServerConfig.kt`, `ServerUrl.kt` | Imagem validada em Docker Desktop; troca de servidor validada no emulador; Easypanel real e exposição externa pendentes (P-10) |
 | [ADR-009](ADR-009.md) | `backend/maximolock/infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | SQLite exclusivo; WAL, `synchronous=FULL`, `BEGIN IMMEDIATE`; concorrência e backup com `integrity_check` testados |
+| [ADR-010](ADR-010.md) | `AdminPassword.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | Senha da TI (SHA-256 no build, padrão `TICONFIG$`) antes da tela Servidor; 4 testes unitários; emulador pendente |
 
 Divergências e pendências: [decisoes](../implementacao/decisoes.md).
 

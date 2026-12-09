@@ -16,6 +16,10 @@ android {
         versionName = "0.1.0-mvp"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "API_BASE_URL", "\"https://maximolock.intranet.invalid\"")
+        // ADR-010: SHA-256 da senha da TI para a tela "Servidor". Padrão = SHA-256 de TICONFIG$.
+        val serverConfigSha256 = (project.findProperty("maximolock.serverConfigSha256") as String?)
+            ?: "cea97c5e501e5416131da3d2d379ce493023b85fdfbd111c485ab3e2bc25fbab"
+        buildConfigField("String", "SERVER_CONFIG_SHA256", "\"$serverConfigSha256\"")
         buildConfigField("String", "MODEL_VERSION", "\"nao-provisionado\"")
     }
     signingConfigs {

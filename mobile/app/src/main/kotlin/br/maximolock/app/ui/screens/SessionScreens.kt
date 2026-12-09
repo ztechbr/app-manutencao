@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -19,6 +20,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import br.maximolock.app.data.repo.OfflineSession
 import br.maximolock.app.ui.LoginState
 import br.maximolock.app.ui.ServerState
+import br.maximolock.app.ui.ServerUnlockState
 import br.maximolock.app.ui.components.Notice
 import br.maximolock.app.ui.components.Page
 import br.maximolock.app.ui.components.PrimaryButton
@@ -50,6 +52,23 @@ fun LoginScreen(state: LoginState, server: String, onServer: () -> Unit, onSubmi
             style = MaterialTheme.typography.bodyMedium)
         Text("Servidor: $server", style = MaterialTheme.typography.bodyMedium)
         SecondaryButton("Configurar servidor", onClick = onServer)
+    }
+}
+
+/** Desbloqueio da configuração do servidor (ADR-010): senha da TI, nunca persistida. */
+@Composable
+fun ServerUnlockScreen(state: ServerUnlockState, onSubmit: (String) -> Unit, onBack: () -> Unit) {
+    var password by remember { mutableStateOf("") }
+    Page("Configuração do servidor", onBack = onBack) {
+        Text("Área restrita à TI. Informe a senha de configuração.", style = MaterialTheme.typography.bodyMedium)
+        OutlinedTextField(password, { password = it }, label = { Text("Senha da TI") }, singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), modifier = Modifier.fillMaxWidth())
+        state.error?.let { Notice(it, Tone.LOCK) }
+        PrimaryButton("Desbloquear", enabled = password.isNotEmpty()) {
+            onSubmit(password)
+            password = ""
+        }
     }
 }
 

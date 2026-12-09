@@ -37,7 +37,7 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `Dockerfile`, `docker/` | Imagem única dos serviços Python para Docker/Easypanel ([ADR-008](docs/adr/ADR-008.md)) |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
-Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor").
+Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-010](docs/adr/ADR-010.md)).
 
 ## Publicar no Easypanel
 
@@ -95,7 +95,7 @@ O nome interno aparece no Easypanel, normalmente no formato `<projeto>_api`.
 
 - Web operacional: `https://<domínio do api>/web`.
 - Painel: `https://<domínio do painel>`.
-- Celular: na tela de login, toque em "Configurar servidor", informe `https://<domínio do api>` e depois "Testar e salvar".
+- Celular: na tela de login, toque em "Configurar servidor", digite a senha da TI (`TICONFIG$`), informe `https://<domínio do api>` e depois "Testar e salvar".
 - Backup:
 
   ```bash
@@ -104,6 +104,55 @@ O nome interno aparece no Easypanel, normalmente no formato `<projeto>_api`.
 
   Depois copie a pasta para fora do servidor.
 - Detalhes e comandos testados: [operacao.md, seção 5](docs/implementacao/operacao.md#5-docker-e-easypanel-adr-008).
+
+## Configurar o servidor no app Android (TI)
+
+O endereço do servidor é configurado no próprio celular, em uma área protegida pela senha da TI ([ADR-008](docs/adr/ADR-008.md), [ADR-010](docs/adr/ADR-010.md)).
+
+### Trocar o servidor no celular
+
+1. Antes de trocar, confira que ninguém está logado e que não há pendências de envio. Se houver, faça login, sincronize e saia da sessão.
+2. Na tela de login, toque em **Configurar servidor**.
+3. Digite a senha da TI e toque em **Desbloquear**. A senha padrão é `TICONFIG$` (maiúsculas, com o `$` no final).
+   - Depois de 5 senhas erradas seguidas, o app bloqueia novas tentativas por 60 segundos.
+4. Na tela **Servidor**, informe só o endereço do servidor, por exemplo `https://maximolock.suaempresa.com.br` ou `https://servidor:8443`.
+   - Sem caminho (`/api`, `/web`), usuário ou senha no endereço.
+   - Na versão final do app só é aceito `https://`. `http://` funciona apenas no build de depuração.
+5. Toque em **Testar e salvar**. O app testa `/api/v1/health` e só salva se o servidor responder.
+6. Volte ao login e entre normalmente.
+
+Para voltar ao endereço que veio no app, use **Voltar ao padrão** na tela Servidor.
+
+Ao trocar de servidor, o app apaga do aparelho os dados do servidor anterior (cartões, catálogo e fotos já enviadas). Por isso a troca é recusada enquanto houver sessão aberta ou pendências.
+
+### Trocar a senha da TI
+
+A senha padrão `TICONFIG$` está documentada neste repositório. **Antes de usar com dados reais, gere o app com uma senha própria e longa.** O app guarda apenas o SHA-256 da senha.
+
+1. Calcule o SHA-256 da nova senha (sem quebra de linha no final):
+
+   ```bash
+   # Git Bash ou Linux
+   printf '%s' 'NovaSenhaLongaDaTI' | sha256sum
+   ```
+
+   ```powershell
+   # PowerShell
+   $b = [Text.Encoding]::UTF8.GetBytes('NovaSenhaLongaDaTI')
+   -join ([Security.Cryptography.SHA256]::HashData($b) | % { $_.ToString('x2') })
+   ```
+
+2. Gere o app informando o hash:
+
+   ```bash
+   cd mobile
+   ./gradlew assembleRelease -Pmaximolock.serverConfigSha256=<hash de 64 caracteres>
+   ```
+
+   Sem `-Pmaximolock.serverConfigSha256`, o app usa a senha padrão.
+3. Instale o novo app nos aparelhos. A senha vale para todos os aparelhos que receberem esse build.
+
+No piloto, o endereço deve vir do MDM (configuração gerenciada), e a tela Servidor serve para demonstração e implantação assistida.
 
 ## Comece aqui
 

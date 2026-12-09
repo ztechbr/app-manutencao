@@ -2,6 +2,7 @@ package br.maximolock.app.data.repo
 
 import android.content.Context
 import br.maximolock.app.BuildConfig
+import br.maximolock.domain.AdminPassword
 import br.maximolock.domain.ServerUrl
 
 /**
@@ -13,6 +14,9 @@ class ServerConfig(context: Context) {
     private val prefs = context.getSharedPreferences("server", Context.MODE_PRIVATE)
 
     val buildDefault: String = BuildConfig.API_BASE_URL
+
+    /** Senha da TI exigida antes de abrir a tela "Servidor" (ADR-010). Contador de erros só em memória. */
+    val adminPassword = AdminPassword(BuildConfig.SERVER_CONFIG_SHA256)
 
     fun baseUrl(): String = prefs.getString(KEY, null) ?: buildDefault
 
