@@ -1,5 +1,7 @@
 # Maximo Lock | SDD 1.0-rc13
 
+**Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações.
+
 **Implementação:** começar por [create.md](create.md). Consultar o [registro de ADRs e referências](docs/adr/README.md). O web operacional e o dashboard usam Tailwind CSS compilado localmente com CLI standalone.
 
 Especificação para implementação. Comece pelas [decisões de arquitetura](docs/adr/README.md), pelo [plano](specs/001-mvp/plan.md) e pelos [testes de aceitação](docs/acceptance-tests.md). O piloto móvel assume frota Android. A TI deve confirmar essa premissa em P14. O PC mantém operações em Jinja2 e ganha painel Streamlit de leitura sobre FastAPI.
@@ -153,6 +155,125 @@ A senha padrão `TICONFIG$` está documentada neste repositório. **Antes de usa
 3. Instale o novo app nos aparelhos. A senha vale para todos os aparelhos que receberem esse build.
 
 No piloto, o endereço deve vir do MDM (configuração gerenciada), e a tela Servidor serve para demonstração e implantação assistida.
+
+## Como a IA apoiou a construção deste projeto
+
+Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificação às atualizações. Cada subtítulo (`###`) foi pensado para virar um slide.
+
+### 1. A ideia central: especificar antes de programar
+
+- O projeto segue **SDD — Spec-Driven Development** (desenvolvimento dirigido por especificação), conforme o material SDD do professor ([referências](docs/referencias.md)).
+- A especificação é a fonte da verdade. O código é uma consequência dela e é verificado contra ela.
+- A IA trabalha nos dois lados: ajuda a **escrever e revisar a especificação** e depois **implementa o código** a partir dela.
+- Quem decide continua sendo a pessoa. A [constituição](.specify/memory/constitution.md) diz: *"A constituição prevalece sobre plano, tarefas e sugestões de agentes."*
+
+### 2. O kit de desenvolvimento usado
+
+| Peça | Papel | Onde está |
+|---|---|---|
+| GitHub Spec Kit | Fluxo e estrutura do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência | [speckit-prompts.md](speckit-prompts.md), `.specify/`, `specs/001-mvp/` |
+| Assistente de IA (chat) | Redação e revisão iterativa dos documentos do SDD, de rc1 a rc13 | [CHANGELOG.md](CHANGELOG.md) |
+| Google Stitch (design com IA) | Sistema visual e 28 protótipos de telas (19 mobile, 8 web, 1 dashboard) | [docs/stitch/](docs/stitch/), [layout.md](docs/layout.md) |
+| Claude Code (agente de programação) | Leitura do SDD, implementação, testes, ADRs novos e atualizações | [create.md](create.md), histórico do Git |
+| Git + GitHub | Versionamento, revisão por diff, rastreio do que a IA fez | todos os commits têm `Co-Authored-By: Claude` |
+
+### 3. Fase 1 — Levantamento: transformar o problema em requisitos
+
+- Ponto de partida: o problema da fábrica (registro de bloqueios elétricos, mecânicos e cartões FORCE) e fotos da ficha física.
+- A IA organizou as necessidades em perguntas objetivas. O solicitante respondeu **23 perguntas** ([esclarecimentos](docs/esclarecimentos.md)).
+- Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P-01…P-21), não suposição.
+- Privacidade desde o início: as fotos reais e os nomes **não** foram entregues a agentes; o projeto usa só dados sintéticos.
+
+### 4. Fase 2 — Especificação: constituição, requisitos e testes
+
+- **Constituição** com 11 princípios: segurança industrial acima da automação, perímetro corporativo, revisão humana obrigatória, offline-first, rastreabilidade, código limpo, evolução segura etc.
+- **Especificação** ([spec.md](specs/001-mvp/spec.md)) com requisitos numerados (RF, RNF, RN), **plano** ([plan.md](specs/001-mvp/plan.md)) e **tarefas** ([tasks.md](specs/001-mvp/tasks.md)).
+- **Testes de aceitação** escritos antes do código (AT01–AT105, [acceptance-tests.md](docs/acceptance-tests.md)).
+- **Matriz de rastreabilidade** ([rastreabilidade.md](docs/rastreabilidade.md)): cada requisito liga a uma tarefa e a um teste.
+- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada tecnologia foi escolhida.
+
+### 5. Fase 3 — Iterar a especificação com a IA (rc1 → rc13)
+
+Cada mudança pedida virou uma nova versão revisada do SDD, sem escrever código:
+
+| Versão | O que mudou |
+|---|---|
+| rc2 | Regras do dashboard: ativos em destaque até a baixa; desbloqueados por 3 dias civis |
+| rc3 | Reconhecimento da ficha obrigatório **no próprio aparelho**, sem servidor |
+| rc4–rc5 | Catálogo local de TAGs e matrículas; hierarquia de TAGs |
+| rc6 | Aplicativo web operacional no PC, além do dashboard |
+| rc7–rc8 | Segurança (defesa em profundidade, LGPD), código limpo e atualização segura |
+| rc9 | Terminologia da fábrica: **DESBLOQUEIO** |
+| rc10 | Revisão de arquitetura: troca de React Native por **Android nativo** (Kotlin), 6 ADRs |
+| rc11–rc13 | Sem Node.js, 28 protótipos Stitch, Tailwind local e roteiro `create.md` |
+
+Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10 custou uma revisão de texto, não uma reescrita de código.
+
+### 6. Fase 4 — Design das telas com IA
+
+- O Google Stitch gerou o **sistema visual** ([design system](docs/stitch/maximo_lock_design_system.md)) e **28 protótipos HTML** (M01–M19 mobile, W01–W08 web e dashboard).
+- Os protótipos são **referência**, não código final: a especificação manda empacotar fontes e ícones localmente, sem CDN ([layout.md](docs/layout.md)).
+- O agente usou os protótipos para implementar as telas com os mesmos tokens visuais (cores, hierarquia, estados).
+
+### 7. Fase 5 — Implementação com agente: o roteiro `create.md`
+
+- O [create.md](create.md) é o "prompt de projeto": lista **45 documentos em ordem de leitura** e **6 passos de construção**.
+- Comando único dado ao Claude Code: *"Leia create.md e execute a implementação descrita nele. Trabalhe nesta pasta e valide cada entrega."*
+- Regras importantes do roteiro:
+  - em conflito, **registrar a divergência**, seguir com o trabalho independente e pedir decisão só do ponto bloqueado;
+  - separar **evidência real** de **evidência simulada**;
+  - **não marcar como concluído** o que não foi executado.
+- Resultado (0.1.0-mvp, 03/12/2026): API FastAPI, web Jinja2, painel Streamlit, worker OCR, app Android Kotlin/Compose, contratos compartilhados Python/Kotlin.
+
+### 8. Como a IA provou o que fez: testes e evidências
+
+- **Testes automatizados**: 81 testes Python, testes de contrato Kotlin com os **mesmos vetores** do Python ([contracts/fixtures](contracts/fixtures/)).
+- **Gates de qualidade**: lint (`ruff`), tipos (`mypy` strict), limite de linhas por arquivo, imagem Docker.
+- **Fluxo ponta a ponta no emulador Android**: abertura, foto, modo avião, sincronização, desbloqueio ([evidência](docs/implementacao/evidencia-emulador-2026-12-03.md)).
+- **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado ([registro-tarefas.md](docs/implementacao/registro-tarefas.md)).
+- O que **não** pôde ser validado ficou escrito: modelo de OCR não aprovado, aparelho físico, MDM, ambiente da fábrica.
+
+### 9. Fase 6 — Atualizações: cada mudança é uma decisão registrada
+
+Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou código, testes **e** documentação no mesmo commit:
+
+| Pedido ao agente | Resultado |
+|---|---|
+| "Limite de 300 linhas por arquivo está apertado" | Limite 3000/alerta 2500 em constituição, RNF15, testes e guard (D-12) |
+| "Publicar no Easypanel com Dockerfile" | [ADR-008](docs/adr/ADR-008.md): imagem única, `executar.bat`, servidor configurável no app |
+| "Trocar SQL Server Express por SQLite" | [ADR-009](docs/adr/ADR-009.md): SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes |
+| "Proteger a configuração do servidor com senha da TI" | [ADR-010](docs/adr/ADR-010.md): o agente confirmou o que já existia e acrescentou só o que faltava |
+
+- Divergências e decisões ficam em [decisoes.md](docs/implementacao/decisoes.md) (D-01…D-16).
+- Nenhum ADR é apagado: o novo diz qual decisão substitui ou complementa ([índice](docs/adr/README.md)).
+
+### 10. Guardrails: os limites dados à IA
+
+- **Dados**: só sintéticos. Fotos reais, nomes, TAGs e endereços internos nunca vão para agentes externos.
+- **Autoridade**: constituição > requisitos > ADRs > sugestões do agente. O agente não "flexibiliza princípio para passar em teste".
+- **Revisão humana**: cada passo do Spec Kit termina com revisão do diff; o agente pede confirmação antes de ações irreversíveis (push, reiniciar serviços).
+- **Honestidade**: o agente registra o que não conseguiu validar e não declara homologação industrial.
+- **Produto**: o próprio app não usa IA em nuvem; o reconhecimento da ficha roda no aparelho ou no servidor interno.
+
+### 11. O ciclo, resumido
+
+```
+Problema → Perguntas (IA) → Respostas (pessoa) → Constituição + Spec + Testes (IA + revisão)
+   → Iterações rc1…rc13 → Protótipos (Stitch) → create.md → Implementação (Claude Code)
+   → Testes e evidências → Pedido de mudança → ADR + código + testes + docs → …
+```
+
+### 12. Lições para usar IA em desenvolvimento de sistemas
+
+1. **Especifique primeiro.** Requisitos numerados e testes de aceitação dão à IA um alvo verificável.
+2. **Escreva as regras do jogo** (constituição): o que a IA pode e não pode decidir sozinha.
+3. **Peça perguntas, não suposições.** Pendência registrada vale mais que resposta inventada.
+4. **Itere no documento**, onde mudar é barato; programe depois.
+5. **Dê um roteiro de leitura** (`create.md`) em vez de um prompt solto.
+6. **Exija evidência**: testes, comandos executados, real × simulado.
+7. **Registre decisões** (ADR) a cada mudança, no mesmo commit do código.
+8. **Proteja os dados**: nada real ou confidencial no contexto do agente.
+9. **Mantenha a pessoa no comando**: revisão de diff e aprovação das decisões.
 
 ## Comece aqui
 
