@@ -1,0 +1,320 @@
+---
+marp: true
+title: Maximo Lock — um sistema construído com IA e SDD
+paginate: true
+---
+
+<!--
+Como usar este arquivo
+- Cada slide é separado por uma linha com três hífens (---).
+- Funciona com Marp (VS Code ou marp-cli), Slidev, Gamma, Google Slides via importação de Markdown e similares.
+- Os comentários HTML como este são notas do apresentador; não aparecem nos slides.
+- Exportar com Marp: npx @marp-team/marp-cli slides/apresentacao.md --pptx  (ou --pdf)
+-->
+
+# Maximo Lock
+
+## Do problema da fábrica ao sistema funcionando, com IA em todas as etapas
+
+Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google Stitch · Claude Code
+
+<!-- Nota: apresentar o objetivo duplo — o produto e o método de usar IA para construí-lo. -->
+
+---
+
+# Roteiro
+
+1. O problema
+2. O produto
+3. A arquitetura
+4. O método: SDD com IA
+5. As fases, do levantamento às atualizações
+6. Evidências e limites da IA
+7. Resultados e lições
+
+---
+
+# 1. O problema
+
+- Na fábrica, bloqueios **elétricos**, **mecânicos** e **cartões FORCE** são registrados em fichas de papel.
+- Difícil saber **o que está bloqueado agora**, quem abriu, quem desbloqueou e quando.
+- As fichas são preenchidas **à mão**, muitas vezes em áreas **sem rede**.
+- No futuro, os registros precisarão conversar com o **IBM Maximo** (ordens de serviço).
+
+> O app **documenta** o bloqueio. Ele não substitui o procedimento físico de segurança.
+
+---
+
+# 2. O produto: o que o Maximo Lock faz
+
+- **Registrar** abertura e desbloqueio de cartões, com fotos inicial e final.
+- **Ler a ficha manuscrita** por foto, com revisão humana obrigatória de cada campo.
+- **Sugerir** TAGs, pessoas e departamentos a partir de cadastros locais.
+- **Funcionar offline** no celular e sincronizar depois.
+- **Mostrar no painel** todos os bloqueios ativos, em destaque, até a baixa confirmada.
+- **Auditar** tudo: correções só por administrador, com justificativa.
+
+---
+
+# 2. O produto: três canais
+
+| Canal | Quem usa | O que faz |
+|---|---|---|
+| **App Android** | Eletricistas e operadores em campo | Foto da ficha, leitura no próprio aparelho, offline |
+| **Web operacional** | PCs da intranet | Anexa imagens, OCR no servidor interno, registro e consulta |
+| **Dashboard** | Todos os usuários autorizados | Leitura: ativos em destaque, desbloqueados por 3 dias civis |
+
+Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no servidor da empresa**.
+
+---
+
+# 3. Arquitetura
+
+```
+ App Android (Kotlin/Compose)          PC da intranet (navegador)
+  Room + SQLCipher, offline             Web Jinja2      Painel Streamlit
+  reconhecimento embarcado                  │                 │ (somente leitura)
+          │  sincronização                  │                 │
+          └────────────── API FastAPI ──────┴─────────────────┘
+                              │
+                 SQLite (WAL) + evidências cifradas
+                              │
+                     Worker OCR interno
+```
+
+- Contratos compartilhados Python ⇄ Kotlin, com os **mesmos vetores de teste**.
+- Publicação em contêineres: `DockerFile_controle` (API, web, OCR) e `DockerFile_dashboard`.
+
+---
+
+# 3. Decisões técnicas principais
+
+| Decisão | Por quê | ADR |
+|---|---|---|
+| Android nativo (Kotlin), não React Native | Câmera, IA embarcada e segurança no aparelho | ADR-013 → ADR-015 |
+| Offline-first com fila e concessão offline | Áreas da fábrica sem rede | ADR-006, ADR-017, ADR-023 |
+| SQLite no servidor, não SQL Server Express | Implantação simples em um nó | ADR-007 → ADR-025 |
+| Tailwind local, sem CDN e sem Node.js | Intranet sem internet | ADR-021 |
+| Servidor configurável no app, com senha da TI | Trocar o ambiente sem recompilar | ADR-024, ADR-026 |
+
+---
+
+# 4. O método: SDD — especificar antes de programar
+
+- A **especificação é a fonte da verdade**; o código é consequência e é verificado contra ela.
+- A IA atua nos dois lados:
+  - **escreve e revisa** a especificação;
+  - **implementa** o código a partir dela.
+- Quem decide é a pessoa:
+
+> "A constituição prevalece sobre plano, tarefas e sugestões de agentes."
+
+---
+
+# 4. O kit de desenvolvimento
+
+| Ferramenta | Papel no projeto |
+|---|---|
+| **GitHub Spec Kit** | Fluxo do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência |
+| **Assistente de IA (chat)** | Redigir e revisar os documentos, de rc1 a rc13 |
+| **Google Stitch** | Sistema visual e 28 protótipos de telas |
+| **Claude Code** | Ler a especificação, implementar, testar, documentar e evoluir |
+| **Git + GitHub** | Histórico, revisão por diff e rastreio do que a IA fez |
+
+---
+
+# 4. A constituição: as regras do jogo
+
+1. Segurança industrial acima da automação
+2. Confidencialidade e perímetro corporativo
+3. Revisão humana obrigatória
+4. Offline-first e integridade distribuída
+5. Rastreabilidade e responsabilidades
+6. Arquitetura modular e integração controlada
+7. Qualidade verificável e SDD
+8. Usabilidade, rapidez e adoção no campo
+9. Defesa em profundidade *(rc7)*
+10. Código limpo e modular *(rc8)*
+11. Evolução e atualização seguras *(rc8)*
+
+---
+
+# 5. Linha do tempo
+
+```
+Problema + fotos da ficha
+  → Fase 1  Levantamento: 23 perguntas e respostas
+  → Fase 2  Constituição, especificação, testes de aceitação
+  → Fase 3  Iterações do documento: rc1 → rc13
+  → Fase 4  Protótipos de tela com IA (Stitch)
+  → Fase 5  Implementação com agente (create.md) → MVP 0.1.0
+  → Fase 6  Atualizações: cada pedido vira ADR + código + testes
+```
+
+---
+
+# Fase 1 — Levantamento
+
+- Entrada: o problema da fábrica, o briefing do solicitante e **4 fotos da ficha física**.
+- A IA transformou as necessidades em **perguntas objetivas**; o solicitante respondeu **23**.
+- Regra para a IA: **não inventar**. O que ficou sem resposta virou **pendência** (P01–P23).
+- Privacidade desde o início: fotos reais e nomes **não** foram entregues a agentes; o projeto usa só **dados sintéticos**.
+
+---
+
+# Fase 2 — Especificação
+
+- **Constituição**: 11 princípios.
+- **Especificação**: requisitos numerados (RF01–RF24, RNF01–RNF18, regras de negócio).
+- **Plano** e **tarefas** (T001–T046).
+- **Testes de aceitação escritos antes do código** (AT01–AT109).
+- **Matriz de rastreabilidade**: requisito → tarefa → teste.
+- **ADRs**: o *porquê* de cada decisão, numa série única (ADR-001 a ADR-026).
+
+---
+
+# Fase 3 — Iterar no documento (rc1 → rc13)
+
+| Versão | Mudança |
+|---|---|
+| rc2 | Regras do painel: ativos em destaque; desbloqueados por 3 dias civis |
+| rc3 | Leitura da ficha obrigatória **no próprio aparelho** |
+| rc4–rc5 | Catálogo de TAGs e matrículas; hierarquia de TAGs |
+| rc6 | Web operacional no PC |
+| rc7–rc8 | Segurança, LGPD, código limpo, atualização segura |
+| rc10 | **React Native → Android nativo** |
+| rc11–rc13 | Sem Node.js, protótipos Stitch, roteiro `create.md` |
+
+> **Mudar de ideia no documento é barato.** A troca de framework custou uma revisão de texto, não uma reescrita de código.
+
+---
+
+# Fase 4 — Design de telas com IA
+
+- O Google Stitch gerou o **design system** e **28 protótipos**:
+  - **19 telas mobile** (M01–M19): login, tipo de registro, câmera, leitura, conferência, pendências, conflito...
+  - **8 telas web** (W01–W08): login, novo registro, reconhecimento e revisão, busca, desbloqueio...
+  - **1 dashboard**.
+- Os protótipos são **referência**, não código final: fontes e ícones ficam locais, sem CDN.
+- O agente implementou as telas com os **mesmos tokens visuais** (cores, hierarquia, estados).
+
+---
+
+# Fase 5 — Implementação com agente: `create.md`
+
+- O `create.md` é o **prompt de projeto**: documentos em ordem de leitura + 6 passos de construção.
+- Um único comando ao Claude Code:
+
+> "Leia create.md e execute a implementação descrita nele. Trabalhe nesta pasta e valide cada entrega."
+
+- Regras do roteiro:
+  - em conflito, **registrar a divergência** e pedir decisão só do ponto bloqueado;
+  - separar **evidência real** de **evidência simulada**;
+  - **não marcar como concluído** o que não foi executado.
+
+---
+
+# Fase 5 — O que saiu (MVP 0.1.0, 03/12/2026)
+
+- **API FastAPI** com contrato versionado, sincronização e quarentena de eventos.
+- **Web Jinja2** para operação no PC, com OCR no servidor e revisão.
+- **Painel Streamlit** somente leitura.
+- **Worker OCR** interno.
+- **App Android** Kotlin/Compose: offline, fotos cifradas, fila de envio.
+- **Contratos compartilhados** (TAG, matrícula, janela civil, ranking, hash canônico).
+
+---
+
+# Como a IA provou o que fez
+
+- **81 testes Python** e **12 testes Kotlin** de domínio, com os **mesmos vetores** dos dois lados.
+- **Gates**: lint (`ruff`), tipos (`mypy --strict`), limite de linhas por arquivo, build do APK, imagem Docker.
+- **Ponta a ponta no emulador**: abertura, foto, modo avião, sincronização, desbloqueio.
+- **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado.
+- O que **não** foi validado ficou escrito: modelo de OCR, aparelho físico, MDM, ambiente da fábrica.
+
+---
+
+# Fase 6 — Atualizações por pedidos curtos
+
+| Pedido ao agente | Resultado |
+|---|---|
+| "300 linhas por arquivo está apertado" | Limite 3000 (alerta 2500) na constituição, spec, testes e guard — ADR-014 |
+| "Publicar no Easypanel" | Dois Dockerfiles, `executar.bat`, servidor configurável — ADR-024 |
+| "Trocar SQL Server Express por SQLite" | SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes — ADR-025 |
+| "Proteger a configuração do servidor" | Senha da TI; o agente confirmou o que existia e acrescentou só o que faltava — ADR-026 |
+| "Login web espremido" | Causa: colisão de nomes no Tailwind; correção e emenda no ADR-021 |
+| "Unificar a documentação" | Série única de ADRs, registro único de decisões e pendências |
+
+Cada pedido = **código + testes + documentação no mesmo commit**.
+
+---
+
+# Documentação viva e unificada
+
+- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-026.
+  - ADR-001 a 014: fase de especificação (rc1–rc8).
+  - ADR-015 a 026: arquitetura e implementação.
+- Nenhum ADR é apagado: o novo indica qual substitui (ex.: React Native → Kotlin).
+- **Registro único** de decisões menores (DI-01–DI-09) e pendências (P01–P23).
+- **Spec atualizada** com o que surgiu na implementação (RF24, RNF18, AT107–AT109).
+
+---
+
+# Guardrails: os limites dados à IA
+
+- **Dados**: só sintéticos. Fotos reais, nomes, TAGs e endereços internos nunca vão para agentes.
+- **Autoridade**: constituição > requisitos > ADRs > sugestões do agente.
+- **Revisão humana**: cada etapa termina com revisão do diff; ações irreversíveis pedem confirmação.
+- **Honestidade**: o agente registra o que não validou e não declara homologação industrial.
+- **Segredos**: chaves só no ambiente do servidor, nunca no Git ou na imagem.
+- **Produto**: sem IA em nuvem; reconhecimento no aparelho ou no servidor interno.
+
+---
+
+# O ciclo completo
+
+```
+Problema → Perguntas (IA) → Respostas (pessoa)
+   → Constituição + Spec + Testes (IA + revisão humana)
+   → Iterações rc1…rc13 → Protótipos (Stitch)
+   → create.md → Implementação (Claude Code)
+   → Testes e evidências
+   → Pedido de mudança → ADR + código + testes + docs → …
+```
+
+---
+
+# Estado atual
+
+- **Pronto (dados fictícios)**: API, web, painel, worker OCR e app Android; publicação em contêiner no Easypanel.
+- **Pendente para o piloto real**:
+  - aprovação do modelo de reconhecimento (PoC com fichas reais, na empresa);
+  - frota Android e MDM confirmados pela TI (P14);
+  - fichas oficiais de cartões mecânico e FORCE;
+  - políticas de retenção e autorização.
+- **Futuro**: integração com IBM Maximo e Active Directory.
+
+---
+
+# Lições para usar IA no desenvolvimento de sistemas
+
+1. **Especifique primeiro**: requisitos numerados e testes dão um alvo verificável.
+2. **Escreva as regras do jogo** (constituição).
+3. **Peça perguntas, não suposições**.
+4. **Itere no documento**, onde mudar é barato.
+5. **Dê um roteiro de leitura**, não um prompt solto.
+6. **Exija evidência**: testes, comandos, real × simulado.
+7. **Registre decisões** (ADR) no mesmo commit do código.
+8. **Proteja os dados**.
+9. **Mantenha a pessoa no comando**.
+
+---
+
+# Obrigado
+
+**Repositório**: `ztechbr/app-manutencao`
+
+Para começar: `README.md` → `create.md` → `docs/adr/README.md` → `specs/001-mvp/spec.md`
+
+Perguntas?

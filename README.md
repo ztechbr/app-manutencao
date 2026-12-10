@@ -1,6 +1,6 @@
 # Maximo Lock | SDD 1.0-rc13
 
-**Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações.
+**Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações. Versão em slides: [slides/apresentacao.md](slides/apresentacao.md).
 
 **Implementação:** começar por [create.md](create.md). Consultar o [registro de ADRs e referências](docs/adr/README.md). O web operacional e o dashboard usam Tailwind CSS compilado localmente com CLI standalone.
 
