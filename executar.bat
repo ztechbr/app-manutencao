@@ -1,9 +1,9 @@
 @echo off
-rem Maximo Lock - execucao local no Windows para DEMONSTRACAO (dados ficticios). ADR-008.
+rem Maximo Lock - execucao local no Windows para DEMONSTRACAO (dados ficticios). ADR-024.
 rem Sobe API + web (http://127.0.0.1:8000/web), worker OCR e painel (http://127.0.0.1:8501) em janelas separadas.
 rem Uso: executar.bat          sobe tudo
 rem      executar.bat api      sobe so API/web e worker OCR
-rem Servidor/Easypanel: use o Dockerfile (docs\implementacao\operacao.md, secao 5).
+rem Servidor/Easypanel: use DockerFile_controle e DockerFile_dashboard (docs\implementacao\operacao.md, secao 5).
 setlocal EnableExtensions
 chcp 65001 >nul
 cd /d "%~dp0"

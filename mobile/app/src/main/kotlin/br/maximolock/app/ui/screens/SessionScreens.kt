@@ -55,7 +55,7 @@ fun LoginScreen(state: LoginState, server: String, onServer: () -> Unit, onSubmi
     }
 }
 
-/** Desbloqueio da configuração do servidor (ADR-010): senha da TI, nunca persistida. */
+/** Desbloqueio da configuração do servidor (ADR-026): senha da TI, nunca persistida. */
 @Composable
 fun ServerUnlockScreen(state: ServerUnlockState, onSubmit: (String) -> Unit, onBack: () -> Unit) {
     var password by remember { mutableStateOf("") }
@@ -72,7 +72,7 @@ fun ServerUnlockScreen(state: ServerUnlockState, onSubmit: (String) -> Unit, onB
     }
 }
 
-/** Servidor remoto (ADR-008): só HTTPS; testa a conexão; trocar apaga dados locais já confirmados. */
+/** Servidor remoto (ADR-024): só HTTPS; testa a conexão; trocar apaga dados locais já confirmados. */
 @Composable
 fun ServerScreen(state: ServerState, buildDefault: String, onSave: (String) -> Unit, onDefault: () -> Unit, onBack: () -> Unit) {
     var url by rememberSaveable(state.current) { mutableStateOf(state.current) }

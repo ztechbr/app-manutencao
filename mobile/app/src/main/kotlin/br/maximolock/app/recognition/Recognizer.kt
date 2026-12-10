@@ -11,7 +11,7 @@ data class RecognitionResult(
     enum class Status { OK, MODELO_NAO_PROVISIONADO, FALHA }
 }
 
-/** Porta de reconhecimento embarcado (ADR-006). Sem fallback remoto: o app nunca chama o OCR do servidor. */
+/** Porta de reconhecimento embarcado (ADR-020). Sem fallback remoto: o app nunca chama o OCR do servidor. */
 interface Recognizer {
     suspend fun read(image: ByteArray): RecognitionResult
 }

@@ -3,7 +3,7 @@ package br.maximolock.domain
 import java.net.URI
 
 /**
- * Endereço do servidor configurado no aparelho (ADR-008). Aceita somente origem (esquema + host + porta):
+ * Endereço do servidor configurado no aparelho (ADR-024). Aceita somente origem (esquema + host + porta):
  * sem caminho, credenciais, consulta ou fragmento. HTTPS obrigatório; HTTP só em build de depuração.
  */
 object ServerUrl {

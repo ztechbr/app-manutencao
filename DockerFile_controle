@@ -1,10 +1,10 @@
-# Serviço "controle" (ADR-008): API FastAPI + web operacional Jinja2 + worker OCR embutido.
+# Serviço "controle" (ADR-024): API FastAPI + web operacional Jinja2 + worker OCR embutido.
 # No Easypanel: Build → Dockerfile, File = DockerFile_controle, Build Path = /. Porta 8000, volume em /data,
-# UMA réplica (SQLite aceita um único processo gravando, ADR-009). Segredos só por variáveis de ambiente.
+# UMA réplica (SQLite aceita um único processo gravando, ADR-025). Segredos só por variáveis de ambiente.
 ARG PYTHON_IMAGE=python:3.14.3-slim-bookworm
 FROM ${PYTHON_IMAGE}
 
-# WITH_OCR=1 instala o motor ONNX do worker, que só deve ser usado com modelo aprovado (P-01).
+# WITH_OCR=1 instala o motor ONNX do worker, que só deve ser usado com modelo aprovado (P17).
 ARG WITH_OCR=0
 
 ENV PYTHONDONTWRITEBYTECODE=1 \

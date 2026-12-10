@@ -57,7 +57,7 @@ class ApiClient(private val baseUrl: () -> String, private val tokenProvider: su
         }
     }
 
-    /** Teste de conexão com um endereço candidato, antes de salvá-lo (ADR-008). */
+    /** Teste de conexão com um endereço candidato, antes de salvá-lo (ADR-024). */
     fun health(candidate: String): Boolean {
         val conn = URL("$candidate/api/v1/health").openConnection() as HttpURLConnection
         conn.connectTimeout = 8000
@@ -89,7 +89,7 @@ class ApiClient(private val baseUrl: () -> String, private val tokenProvider: su
     suspend fun proposal(body: JSONObject): JSONObject =
         JSONObject(send("/api/v1/catalog-proposals", "POST", tokenProvider(), body))
 
-    /** Upload multipart com hash; ACK independente do evento (ADR-003). */
+    /** Upload multipart com hash; ACK independente do evento (ADR-017). */
     suspend fun uploadEvidence(id: String, cardId: String, phase: String, sha256: String, bytes: ByteArray): JSONObject {
         val boundary = "ml-" + UUID.randomUUID()
         val conn = open("/api/v1/evidence", "POST", tokenProvider())

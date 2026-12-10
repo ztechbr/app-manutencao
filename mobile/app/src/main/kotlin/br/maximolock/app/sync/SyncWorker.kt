@@ -12,7 +12,7 @@ import androidx.work.WorkerParameters
 import br.maximolock.app.MaximoLockApp
 import java.util.concurrent.TimeUnit
 
-/** Adaptador WorkManager: solicita drenagem após commit, ao abrir o app e ao recuperar rede (ADR-003). */
+/** Adaptador WorkManager: solicita drenagem após commit, ao abrir o app e ao recuperar rede (ADR-017). */
 class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as MaximoLockApp).container

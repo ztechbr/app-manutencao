@@ -15,7 +15,7 @@ Especificação para implementação. Comece pelas [decisões de arquitetura](do
 - O cadastro de TAGs é hierárquico: área (ex.: `W2`), equipamento/grupo (ex.: `N3M03`) e dispositivo. Todos são alvos válidos; usar estrutura e catálogo para sugestões locais, busca por nível e filtros no dashboard, sem inferir bloqueio físico de descendentes.
 - O número de bloqueio é o serial impresso no cartão. O número de lacre é opcional. Devem ser registradas datas e horas da abertura e do desbloqueio, respectivos responsáveis e evidências fotográficas inicial e final.
 - Cadastros ausentes podem ser propostos localmente e validados no servidor. Antes da integração, os cadastros são mantidos pelo servidor e por importação CSV/Excel.
-- O aplicativo mobile funciona offline com SQLite, fotos privadas e sincronização posterior com servidor corporativo Windows Server 2019 e banco SQLite (ADR-009).
+- O aplicativo mobile funciona offline com SQLite, fotos privadas e sincronização posterior com servidor corporativo Windows Server 2019 e banco SQLite (ADR-025).
 - O dashboard web da intranet, acessível a todos os usuários autorizados, apresenta todos os bloqueios elétricos, mecânicos e cartões FORCE ativos conhecidos pelo servidor, em cor destacada, sem limite de idade, até desbloqueio e baixa documental confirmada. Após a baixa, apresenta o cartão em cor neutra no dia civil do desbloqueio e nos dois dias seguintes; depois, apenas no histórico autorizado, sem exclusão. Pendências de baixa/sincronização permanecem destacadas.
 - Somente administradores podem corrigir registros após o desbloqueio, sempre com justificativa e auditoria.
 - O aplicativo não substitui procedimentos físicos, autorizações de trabalho ou medidas de segurança. Em contingência, seguir procedimento formal da empresa.
@@ -24,7 +24,7 @@ No futuro, porém, NÃO NESTE MOMENTO, o projeto incluirá integração real com
 
 ## Estado do projeto
 
-Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp em 03/12/2026 (código e testes automatizados, sem homologação nem piloto): ver [registro de tarefas](docs/implementacao/registro-tarefas.md), [comandos testados](docs/implementacao/operacao.md) e [divergências e pendências](docs/implementacao/decisoes.md). A primeira entrega inclui aplicativo mobile e web operacional, SQLite, servidor e dashboard, com reconhecimento manuscrito embarcado obrigatório no MVP, sujeito à aprovação da PoC (não pode ser eliminado sem mudança formal de escopo); entrada manual sempre disponível. Nenhuma OS real é criada no MVP. Modelos de cartões mecânico e FORCE, regras de autorização e política de retenção dependem de aprovação.
+Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp em 03/12/2026 (código e testes automatizados, sem homologação nem piloto): ver [registro de tarefas](docs/implementacao/registro-tarefas.md), [comandos testados](docs/implementacao/operacao.md) e [decisões e pendências](docs/decisoes.md). A primeira entrega inclui aplicativo mobile e web operacional, SQLite, servidor e dashboard, com reconhecimento manuscrito embarcado obrigatório no MVP, sujeito à aprovação da PoC (não pode ser eliminado sem mudança formal de escopo); entrada manual sempre disponível. Nenhuma OS real é criada no MVP. Modelos de cartões mecânico e FORCE, regras de autorização e política de retenção dependem de aprovação.
 
 ## Código (0.1.0-mvp)
 
@@ -36,23 +36,23 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `mobile/` | App Android Kotlin/Compose (`domain` puro + `app`) |
 | `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) |
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada e guard de linhas |
-| `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-008](docs/adr/ADR-008.md)). O `Dockerfile` genérico continua para uso local |
+| `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
-Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-010](docs/adr/ADR-010.md)).
+Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-026](docs/adr/ADR-026.md)).
 
 ## Publicar no Easypanel
 
-São dois serviços, cada um com seu Dockerfile na raiz do repositório ([ADR-008](docs/adr/ADR-008.md)):
+São dois serviços, cada um com seu Dockerfile na raiz do repositório ([ADR-024](docs/adr/ADR-024.md)):
 
 | Serviço | Dockerfile | Conteúdo | Porta | Volume |
 |---|---|---|---|---|
-| `controle` | `DockerFile_controle` | API, web operacional e worker OCR | 8000 | `/data` (banco SQLite e fotos, [ADR-009](docs/adr/ADR-009.md)) |
+| `controle` | `DockerFile_controle` | API, web operacional e worker OCR | 8000 | `/data` (banco SQLite e fotos, [ADR-025](docs/adr/ADR-025.md)) |
 | `dashboard` | `DockerFile_dashboard` | Painel Streamlit somente leitura | 8501 | nenhum |
 
 O papel de cada imagem já vem definido nela: não é preciso informar `MAXIMOLOCK_SERVICE`.
 
-> Fora da rede corporativa, use somente dados fictícios até a decisão P-10 da TI ([decisões](docs/implementacao/decisoes.md)).
+> Fora da rede corporativa, use somente dados fictícios até a decisão P23 da TI ([decisões](docs/decisoes.md)).
 
 ### 1. Gerar as chaves
 
@@ -118,11 +118,11 @@ O nome interno aparece no Easypanel, normalmente no formato `<projeto>_controle`
   ```
 
   Depois copie a pasta para fora do servidor.
-- Detalhes e comandos testados: [operacao.md, seção 5](docs/implementacao/operacao.md#5-docker-e-easypanel-adr-008).
+- Detalhes e comandos testados: [operacao.md, seção 5](docs/implementacao/operacao.md#5-docker-e-easypanel-adr-024).
 
 ## Configurar o servidor no app Android (TI)
 
-O endereço do servidor é configurado no próprio celular, em uma área protegida pela senha da TI ([ADR-008](docs/adr/ADR-008.md), [ADR-010](docs/adr/ADR-010.md)).
+O endereço do servidor é configurado no próprio celular, em uma área protegida pela senha da TI ([ADR-024](docs/adr/ADR-024.md), [ADR-026](docs/adr/ADR-026.md)).
 
 ### Trocar o servidor no celular
 
@@ -137,6 +137,8 @@ O endereço do servidor é configurado no próprio celular, em uma área protegi
 6. Volte ao login e entre normalmente.
 
 Para voltar ao endereço que veio no app, use **Voltar ao padrão** na tela Servidor.
+
+O endereço padrão do app é `https://utfpr-api.jd0rwz.easypanel.host` (API publicada no Easypanel). Para gerar o app com outro padrão: `./gradlew assembleRelease -Pmaximolock.apiBaseUrl=https://seu-servidor` (no emulador com API local: `./gradlew assembleDebug -Pmaximolock.apiBaseUrl=http://10.0.2.2:8000`).
 
 Ao trocar de servidor, o app apaga do aparelho os dados do servidor anterior (cartões, catálogo e fotos já enviadas). Por isso a troca é recusada enquanto houver sessão aberta ou pendências.
 
@@ -194,7 +196,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 
 - Ponto de partida: o problema da fábrica (registro de bloqueios elétricos, mecânicos e cartões FORCE) e fotos da ficha física.
 - A IA organizou as necessidades em perguntas objetivas. O solicitante respondeu **23 perguntas** ([esclarecimentos](docs/esclarecimentos.md)).
-- Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P-01…P-21), não suposição.
+- Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P01…P23), não suposição.
 - Privacidade desde o início: as fotos reais e os nomes **não** foram entregues a agentes; o projeto usa só dados sintéticos.
 
 ### 4. Fase 2 — Especificação: constituição, requisitos e testes
@@ -203,7 +205,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 - **Especificação** ([spec.md](specs/001-mvp/spec.md)) com requisitos numerados (RF, RNF, RN), **plano** ([plan.md](specs/001-mvp/plan.md)) e **tarefas** ([tasks.md](specs/001-mvp/tasks.md)).
 - **Testes de aceitação** escritos antes do código (AT01–AT105, [acceptance-tests.md](docs/acceptance-tests.md)).
 - **Matriz de rastreabilidade** ([rastreabilidade.md](docs/rastreabilidade.md)): cada requisito liga a uma tarefa e a um teste.
-- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada tecnologia foi escolhida.
+- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-026 da arquitetura e da implementação ([índice](docs/adr/README.md)).
 
 ### 5. Fase 3 — Iterar a especificação com a IA (rc1 → rc13)
 
@@ -252,12 +254,12 @@ Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou
 
 | Pedido ao agente | Resultado |
 |---|---|
-| "Limite de 300 linhas por arquivo está apertado" | Limite 3000/alerta 2500 em constituição, RNF15, testes e guard (D-12) |
-| "Publicar no Easypanel com Dockerfile" | [ADR-008](docs/adr/ADR-008.md): imagem única, `executar.bat`, servidor configurável no app |
-| "Trocar SQL Server Express por SQLite" | [ADR-009](docs/adr/ADR-009.md): SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes |
-| "Proteger a configuração do servidor com senha da TI" | [ADR-010](docs/adr/ADR-010.md): o agente confirmou o que já existia e acrescentou só o que faltava |
+| "Limite de 300 linhas por arquivo está apertado" | Limite 3000/alerta 2500 em constituição, RNF15, testes e guard (ADR-014) |
+| "Publicar no Easypanel com Dockerfile" | [ADR-024](docs/adr/ADR-024.md): imagem única, `executar.bat`, servidor configurável no app |
+| "Trocar SQL Server Express por SQLite" | [ADR-025](docs/adr/ADR-025.md): SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes |
+| "Proteger a configuração do servidor com senha da TI" | [ADR-026](docs/adr/ADR-026.md): o agente confirmou o que já existia e acrescentou só o que faltava |
 
-- Divergências e decisões ficam em [decisoes.md](docs/implementacao/decisoes.md) (D-01…D-16).
+- Decisões menores (DI-01…DI-09) e pendências (P01…P23) ficam no [registro de decisões](docs/decisoes.md).
 - Nenhum ADR é apagado: o novo diz qual decisão substitui ou complementa ([índice](docs/adr/README.md)).
 
 ### 10. Guardrails: os limites dados à IA
@@ -290,7 +292,7 @@ Problema → Perguntas (IA) → Respostas (pessoa) → Constituição + Spec + T
 
 ## Comece aqui
 
-1. Leia [decisões e pendências](docs/esclarecimentos.md) e [constituição](.specify/memory/constitution.md).
+1. Leia a [constituição](.specify/memory/constitution.md), os [esclarecimentos do solicitante](docs/esclarecimentos.md), as [decisões de arquitetura](docs/adr/README.md) e o [registro de decisões e pendências](docs/decisoes.md).
 2. Revise [especificação](specs/001-mvp/spec.md), [plano](specs/001-mvp/plan.md) e [tarefas](specs/001-mvp/tasks.md).
 3. Use [prompts e instruções](speckit-prompts.md) para iniciar o Spec Kit em repositório privado autorizado. São documentos de entrada, não saída executada do CLI.
 4. Consulte [referências](docs/referencias.md) e [matriz de rastreabilidade](docs/rastreabilidade.md).
@@ -326,3 +328,72 @@ Padronização de **DESBLOQUEIO** nos três tipos de cartão. Mantidos os requis
 ## Layout rc12
 
 Consultar o [inventário visual e regras de implementação](docs/layout.md).
+
+## Usuários e senhas de demonstração
+
+Não existe senha fixa no código. No primeiro início, o serviço `controle` cria usuários fictícios, todos com **a mesma senha: o valor de `MAXIMOLOCK_SEED_PASSWORD`** (10 caracteres ou mais) definido no Environment do `controle`. O mesmo usuário vale para a web, o dashboard e o app Android, porque o dashboard e o app autenticam pela API do `controle`.
+
+| Usuário | Perfil | Unidade | Uso indicado |
+|---|---|---|---|
+| `admin.demo` | Administrador | A e B | Tudo, inclusive administração e correções |
+| `op.demo` | Operador | A | Registrar abertura e desbloqueio (web e celular) |
+| `op2.demo` | Operador | A | Segundo operador, para testes com dois usuários |
+| `op.b` | Operador | B | Operador de outra unidade |
+| `consulta.demo` | Consulta | A | Somente consulta; indicado para o dashboard |
+| `consulta.b` | Consulta | B | Consulta da outra unidade |
+
+Onde entrar:
+
+- **Web operacional:** `https://<domínio do controle>/web/login`, com `op.demo` ou `admin.demo`.
+- **Dashboard:** `https://<domínio do dashboard>`, com `consulta.demo` ou `admin.demo`.
+- **App Android:** `op.demo`. No campo "Identificador do dispositivo (TI)", informe `d0000000-0000-4000-8000-00000000d001` (dispositivo de demonstração vinculado ao `op.demo`). Para outros usuários, veja [Cadastrar dispositivos](#cadastrar-provisionar-dispositivos-para-o-app-android).
+
+Onde a variável vai:
+
+| Serviço | `MAXIMOLOCK_SEED_PASSWORD` |
+|---|---|
+| `controle` | **Sim**, no primeiro deploy, para criar os usuários. Remova depois. |
+| `dashboard` | **Não.** O painel não tem banco nem usuários próprios; ele repassa o login à API do `controle`. |
+
+Se o login não funcionar:
+
+- **Sem usuários:** a variável não estava definida no `controle` durante o deploy. Defina e faça novo deploy; a criação é idempotente.
+- **Senha que não muda:** trocar `MAXIMOLOCK_SEED_PASSWORD` depois que os usuários existem **não altera a senha**, porque eles já estão no banco. Use a senha original ou apague o volume `/data` para recomeçar (isso apaga todos os dados).
+- **Bloqueio por tentativas:** após 5 senhas erradas seguidas, o usuário fica bloqueado por 15 minutos.
+
+Estes usuários são só para demonstração com dados fictícios. Em uso real, os usuários vêm do cadastro da empresa (e, no futuro, do Active Directory), sem senha compartilhada.
+
+## Cadastrar (provisionar) dispositivos para o app Android
+
+O login no celular exige um **dispositivo cadastrado no nome do usuário**. Se aparecer *"Dispositivo não provisionado para este usuário. Procure a TI."*, a senha está certa, mas o identificador digitado no campo **"Identificador do dispositivo (TI)"**:
+- não existe;
+- pertence a **outro usuário**;
+- ou foi revogado.
+
+O dispositivo de demonstração `d0000000-0000-4000-8000-00000000d001` só vale para `op.demo`. Para `admin.demo`, `op2.demo` ou qualquer outro usuário, cadastre um dispositivo próprio.
+
+### Passo a passo (administrador)
+
+1. No navegador, entre na web operacional com `admin.demo`: `https://<domínio do controle>/web/login`.
+2. Abra `https://<domínio do controle>/web/admin` e vá até a seção **Dispositivos**.
+3. Em **Usuário**, escolha quem vai usar o celular, por exemplo `op2.demo`, e clique em **Provisionar dispositivo**.
+4. A página mostra **"Dispositivo provisionado: `<ID>`"**, um código de 36 caracteres. O mesmo ID aparece na lista da seção, com o usuário e a situação "ativo".
+5. Passe esse ID para o celular. Copiar e colar é mais seguro que digitar; o ID precisa ser exato.
+
+### No celular
+
+1. Na tela de login, preencha **Usuário** e **Senha** do usuário para quem o dispositivo foi cadastrado.
+2. Em **Identificador do dispositivo (TI)**, cole o ID gerado.
+3. Toque em **Entrar**. O app guarda o ID para os próximos logins.
+
+### Regras
+
+- **Um ID por usuário.** Se duas pessoas usam o mesmo celular, cada uma precisa do próprio ID, cadastrado no nome dela.
+- **Perfis:**
+  - operadores (`op.demo`, `op2.demo`, `op.b`) registram abertura e desbloqueio;
+  - administradores também podem entrar pelo celular;
+  - usuários de consulta entram, mas não registram.
+- **Revogar:** na mesma seção, informe o motivo e clique em **Revogar**, por exemplo quando o celular for perdido. O aparelho deixa de entrar e de sincronizar, e o registro fica na auditoria.
+- **Servidor:** o dispositivo é cadastrado no servidor em que o app está configurado (padrão `https://utfpr-api.jd0rwz.easypanel.host`). Um ID cadastrado em outro servidor não vale.
+- **Volume apagado:** se o volume `/data` do `controle` for apagado, todos os dispositivos precisam ser cadastrados de novo.
+- **No piloto real,** o ID virá do MDM da empresa e não será digitado pelo usuário (P14, DI-09).

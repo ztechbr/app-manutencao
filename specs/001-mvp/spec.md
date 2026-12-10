@@ -41,7 +41,7 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 | RF17 | P1 | Acesso web | Dashboard acessível a usuários autorizados da intranet; detalhes sensíveis conforme perfil. | Usuário sem permissão não vê foto nem obtém arquivo por URL direta. |
 | RF18 | P3 | Maximo futuro | Consultar cadastros, criar previamente ou vincular OS, anexar foto inicial/final, atualizar ou solicitar encerramento conforme tipo. | Em homologação, retry após timeout reconcilia OS/anexo; aprovação é confirmada pelo sistema oficial. |
 | RF19 | P3 | AD futuro | Integrar identidade corporativa após validação TI. | Mapeamento de identidade e revogação homologados, sem duplicar contas. |
-| RF20 | P1 | Sugestões assistidas | Ranquear localmente TAGs, nomes/matrículas e departamentos por igualdade e similaridade; apresentar até três sugestões iniciais (proposta D11), pesquisa completa e entrada manual; mostrar contexto para homônimos e TAGs semelhantes. | Em modo avião, consulta por `0047` preserva zeros; candidatos ambíguos não são selecionados silenciosamente; item ausente pode virar proposta provisória sem perder foto ou edições. |
+| RF20 | P1 | Sugestões assistidas | Ranquear localmente TAGs, nomes/matrículas e departamentos por igualdade e similaridade; apresentar até três sugestões iniciais (proposta ADR-009), pesquisa completa e entrada manual; mostrar contexto para homônimos e TAGs semelhantes. | Em modo avião, consulta por `0047` preserva zeros; candidatos ambíguos não são selecionados silenciosamente; item ausente pode virar proposta provisória sem perder foto ou edições. |
 | RF21 | P1 | TAG hierárquica | Reconhecer e pesquisar alvos de área, equipamento/grupo e dispositivo offline; usar posição letra/dígito, catálogo e contexto no ranking; permitir todos os níveis, exceção provisória e confirmação explícita. Dashboard filtra por nível/área/equipamento sem alterar estados. | W2, N3M03 e dispositivo válido são aceitos; erro de OCR gera sugestão, não correção silenciosa; baixa de pai/filho não modifica outros cartões. |
 
 ## Requisitos não funcionais
@@ -53,7 +53,7 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 | RNF03 | Resiliência offline e consistência | Testes de interrupção, reinício e repetição não perdem registro confirmado nem duplicam evento |
 | RNF04 | Auditoria e integridade de evidências | Hash validado, eventos versionados, histórico preservado |
 | RNF05 | Usabilidade e acessibilidade | Fluxo Foto → Conferir → Salvar, linguagem pt-BR simples, alvos grandes, listas pesquisáveis, seleção nativa, manual imediato, status textual, acessibilidade e teste com usuários representativos (docs/mobile-ux-ai.md) |
-| RNF06 | Compatibilidade e desempenho | Validar dispositivos reais em modo avião e servidor desligado; inferência responsiva e cancelável, sem espera por sync; metas propostas D10 em docs/mobile-ux-ai.md; SLA central em P10 |
+| RNF06 | Compatibilidade e desempenho | Validar dispositivos reais em modo avião e servidor desligado; inferência responsiva e cancelável, sem espera por sync; metas propostas ADR-008 em docs/mobile-ux-ai.md; SLA central em P10 |
 | RNF07 | Recuperação e operação | Restore conjunto SQL/arquivos testado; RPO/RTO e retenção aprovados antes do piloto |
 | RNF08 | Modularidade e rastreabilidade | Domínio isolado, contratos versionados, testes e matriz de cobertura por requisito |
 
@@ -63,7 +63,7 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 - RN02: uma OS por cartão e uma ficha por OS (interpretação proposta 1:1); referência remota por identificador e site, não por número isolado. Sem integração, referência manual não é verificada.
 - RN03: estados independentes de documento, sincronismo, cadastro, evidência e OS; ausência de dado não comprova ausência de risco.
 - RN04: lacre opcional; preservar texto original, sem converter abreviações para número. Data de desbloqueio >= abertura, ano obrigatório confirmado. Horário do evento não é o da fotografia ou envio.
-- RN05: rascunho pode ter lacunas; registro documental confirmado requer campos aplicáveis e fotos da fase (proposta D06); inconsistência gera pendência, nunca autorização. Campos FORCE e mecânico dependem dos respectivos modelos.
+- RN05: rascunho pode ter lacunas; registro documental confirmado requer campos aplicáveis e fotos da fase (proposta ADR-005); inconsistência gera pendência, nunca autorização. Campos FORCE e mecânico dependem dos respectivos modelos.
 - RN06: todos os cartões ativos conhecidos (elétrico, mecânico, FORCE) permanecem destacados até desbloqueio e baixa documental confirmada pelo servidor, sem limite de idade. Cartões com desbloqueio e baixa confirmados entram no painel em cor neutra somente quando a data efetiva do desbloqueio pertence à janela civil [00:00 de hoje−2 dias, 00:00 de amanhã), no fuso corporativo proposto. O cartão sai do painel às 00:00 do terceiro dia após o desbloqueio, mas permanece consultável no histórico autorizado. A baixa documental não equivale a encerrar OS nem a liberar fisicamente o equipamento. Desbloqueio incompleto, pendente de sincronização ou com conflito impeditivo mantém o destaque do último estado central ativo conhecido, com aviso quando a pendência for conhecida. Baixa tardia usa a data efetiva do desbloqueio, não a data de envio; se fora da janela, passa ao histórico após confirmação. Datas futuras/inconsistentes exigem revisão. Não filtrar ativos pela data de abertura no painel padrão.
 - RN07: após desbloqueio, apenas admin com motivo; retificação não apaga evidências. Não reabrir ou mudar estado crítico automaticamente; procedimento a validar.
 - RN08: offline registra, não aprova; procedimento corporativo fora do software determina permissões físicas. FORCE não executa alterações em equipamentos.
@@ -72,7 +72,7 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 Conexão real ao Maximo, aprovação/encerramento real de OS, AD, controle de máquinas e TV não definida. Sem previsão automática de segurança, autorização ou liberação. Exportação pública e APIs externas proibidas.
 
 ## Dependências e pendências
-P01–P12 em docs/esclarecimentos.md. Testar com dados sintéticos até autorização. A primeira entrega acadêmica pode demonstrar modelos genéricos de FORCE/mecânico marcados como não homologados; piloto real depende de validação dos modelos e responsabilidades.
+Pendências P01–P23 em docs/decisoes.md; decisões em docs/adr. Testar com dados sintéticos até autorização. A primeira entrega acadêmica pode demonstrar modelos genéricos de FORCE/mecânico marcados como não homologados; piloto real depende de validação dos modelos e responsabilidades.
 
 ## Indicadores de sucesso
 Cobertura de todos os RF01–17 e RF20–23 por testes documentados; zero conflitos críticos abertos antes de piloto; nenhuma transferência externa observada; zero duplicação nos cenários de retry; cálculo correto de janela civil nos testes de fronteira; PoC registra precisão por campo, latência e taxa de correção humana. Metas propostas de adoção, latência e qualidade em docs/mobile-ux-ai.md; ratificar antes da seleção. HTR obrigatório; não aprovar piloto sem validação em Android. Não há resultados de testes nesta versão.
@@ -81,7 +81,7 @@ Cobertura de todos os RF01–17 e RF20–23 por testes documentados; zero confli
 - Matrícula de funcionário: quatro dígitos ASCII, armazenados como texto (`0047` ≠ `47` na persistência). Campo de busca alternativo para solicitante, operador e eletricista, na abertura e no desbloqueio conforme ficha. Não exige alteração da ficha física atual; preenchimento manual ou sugestão quando visível em modelo futuro.
 - Nome e matrícula identificam a mesma pessoa via ID interno; nome não é único. Não inventar matrícula nem completar dígitos por aproximação silenciosa. Se nome e matrícula divergem, exigir resolução explícita. Unicidade e escopo da matrícula a homologar com RH/Maximo; não bloquear cadastro legado sem matrícula.
 - TAGs, pessoas, departamentos e outros catálogos: igualdade, prefixo, similaridade e contexto são critérios de ordenação, não autorização. Botões de sugestões não substituem confirmação final. Sem candidato adequado, oferecer busca e entrada manual/proposta provisória. Não forçar correspondência a um cadastro incorreto.
-- Preservar valor bruto, ID escolhido, valor confirmado e versão de catálogo; histórico não muda ao atualizar cadastro. Campos não catalogados mantêm validação específica. Requisitos e metas D10 permanecem; detalhes em docs/mobile-ux-ai.md.
+- Preservar valor bruto, ID escolhido, valor confirmado e versão de catálogo; histórico não muda ao atualizar cadastro. Campos não catalogados mantêm validação específica. Requisitos e metas ADR-008 permanecem; detalhes em docs/mobile-ux-ai.md.
 
 ## RN10 — Hierarquia e escopo documental (rc5)
 - Estrutura informada: área = uma letra e um dígito; equipamento/grupo = código da área seguido de uma letra e dois dígitos; dispositivo = código do equipamento seguido de ao menos uma letra e eventual sequência alfanumérica. Exemplos: `W2` (Forno 2), `N3M03` (Moinho), `N3M03LS01` (dispositivo fictício).
@@ -95,12 +95,12 @@ Filtros opcionais por nível, área e equipamento incluem registros relacionados
 | RF22 | P1 | Aplicativo web operacional no PC da intranet, sem câmera; anexar imagens inicial/final, preencher manualmente, abrir/registrar desbloqueio, consultar e editar conforme perfil, propor cadastro, matrícula e TAG hierárquica. | Usuário autorizado executa as mesmas operações documentais; leitor de dashboard não grava; versão e estado são comuns aos canais; sem rede não afirmar salvamento. |
 | RF23 | P1 | OCR/HTR web somente no servidor corporativo; interface, ranking e revisão no navegador; upload privado e retorno cancelável; entrada manual imediata. | Imagem do PC gera sugestões revisáveis sem egress; falha/cancelamento não sobrescreve edição; mobile continua em modo avião com servidor desligado e sem chamadas ao worker. |
 
-RN11: os canais usam o mesmo domínio, IDs, evidências e políticas. O web é conectado; autoridade de gravação/validação central. OCR não confirma estado nem autoriza operação. Arquivo de imagem substitui câmera somente no web; evidências de abertura/desbloqueio continuam exigidas conforme D06. Sem baixa em cascata. Metas web D12 e P13 são propostas e pendências, respectivamente. Ver ../../docs/web-app.md.
+RN11: os canais usam o mesmo domínio, IDs, evidências e políticas. O web é conectado; autoridade de gravação/validação central. OCR não confirma estado nem autoriza operação. Arquivo de imagem substitui câmera somente no web; evidências de abertura/desbloqueio continuam exigidas conforme ADR-005. Sem baixa em cascata. Metas web ADR-011 e P13 são propostas e pendências, respectivamente. Ver ../../docs/web-app.md.
 
 ## Requisitos rc7 — segurança e stack
 | ID | Requisito | Aceite |
 |---|---|---|
-| RNF09 | Kotlin/Jetpack Compose, builds locais release assinados, bibliotecas/modelos homologados e pré-embarcados | AT65–67, AT80–81; PoC D13 |
+| RNF09 | Kotlin/Jetpack Compose, builds locais release assinados, bibliotecas/modelos homologados e pré-embarcados | AT65–67, AT80–81; PoC ADR-013 |
 | RNF10 | Perímetro interno deny-default, sem rota OT/internet, nenhum conector Maximo no MVP | AT68–70, AT84 |
 | RNF11 | Identidade individual, RBAC por recurso, dispositivo gerenciado, sessão offline limitada/revalidada | AT71–74 |
 | RNF12 | Criptografia dados e fotos, chaves protegidas, upload/worker isolados, TLS | AT75–79 |
@@ -117,4 +117,13 @@ Princípio IX e baseline prevalecem. Regras RF01–23, dashboard, evidências e 
 
 ## Aceitação da arquitetura rc11
 
-O mobile Android usa MVVM, Room/SQLCipher e WorkManager. FastAPI confirma o estado central. Streamlit consulta o painel e Jinja2 mantém os comandos web. Aplicam-se os ADRs 001 a 006 e AT101–102. O piloto depende de P14 e aprovação das métricas na frota real.
+O mobile Android usa MVVM, Room/SQLCipher e WorkManager. FastAPI confirma o estado central. Streamlit consulta o painel e Jinja2 mantém os comandos web. Aplicam-se os ADR-015 a ADR-020 (rc10) e AT101–102; a série completa, da baseline à implementação, está em docs/adr. O piloto depende de P14 e aprovação das métricas na frota real.
+
+## Requisitos acrescentados na implementação (0.2.0–0.5.0)
+
+Decididos pelo responsável técnico depois da baseline rc13 e incorporados aqui para que spec, ADRs e código digam a mesma coisa.
+
+| ID | Prioridade | Área | Requisito | Aceite observável | Decisão |
+|---|---|---|---|---|---|
+| RF24 | P1 | Servidor no app Android | Tela "Servidor", aberta pelo login somente após a senha da TI (padrão `TICONFIG$`, só o SHA-256 no build, 5 tentativas e bloqueio de 60 s). Aceita só a origem; HTTPS obrigatório em release. Testa `/api/v1/health` antes de salvar. Troca só sem sessão e sem pendências e apaga os dados do servidor anterior. Sem configuração, vale o endereço do build; no piloto, o endereço vem do MDM (P14). | AT107, AT108 | [ADR-024](../../docs/adr/ADR-024.md), [ADR-026](../../docs/adr/ADR-026.md) |
+| RNF18 | — | Implantação em contêiner | Um Dockerfile por serviço (`DockerFile_controle`: API, web e worker OCR; `DockerFile_dashboard`: painel). Usuário sem privilégio, segredos só por ambiente, banco SQLite e evidências no volume `/data`, uma réplica, healthcheck em loopback. Fora da intranet, apenas dados fictícios (P23). | AT109 | [ADR-024](../../docs/adr/ADR-024.md), [ADR-025](../../docs/adr/ADR-025.md) |

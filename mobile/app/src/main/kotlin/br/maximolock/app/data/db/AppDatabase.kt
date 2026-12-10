@@ -20,7 +20,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun kv(): KvDao
 
     companion object {
-        /** SQLCipher com frase aleatória protegida pelo Android Keystore (ADR-002). Migrations nunca destrutivas. */
+        /** SQLCipher com frase aleatória protegida pelo Android Keystore (ADR-016). Migrations nunca destrutivas. */
         fun open(context: Context, keys: KeyManager): AppDatabase {
             System.loadLibrary("sqlcipher")
             val factory = SupportOpenHelperFactory(keys.databasePassphrase())

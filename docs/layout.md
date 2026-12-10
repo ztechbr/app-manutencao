@@ -43,4 +43,4 @@ O [sistema visual do Stitch](stitch/maximo_lock_design_system.md) e os 28 protó
 | W07 | [W07 — Registrar Desbloqueio Web — Maximo Lock](stitch/w07_registrar_desbloqueio_web/code.html) |
 | W08 | [W08 — Resultado do Registro — Maximo Lock](stitch/w08_resultado_do_registro/code.html) |
 
-Para estilos de todas as interfaces web, seguir o [ADR-007](adr/ADR-007.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.
+Para estilos de todas as interfaces web, seguir o [ADR-021](adr/ADR-021.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.

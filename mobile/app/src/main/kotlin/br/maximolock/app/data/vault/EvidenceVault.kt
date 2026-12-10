@@ -7,7 +7,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Fotos privadas cifradas (ADR-002): grava em temporário, sincroniza e promove no mesmo volume antes da
+ * Fotos privadas cifradas (ADR-016): grava em temporário, sincroniza e promove no mesmo volume antes da
  * transação Room. Nunca usa galeria pública nem backup pessoal.
  */
 class EvidenceVault(context: Context, private val keys: KeyManager) {

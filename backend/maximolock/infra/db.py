@@ -1,4 +1,4 @@
-"""Engine SQLite do servidor (ADR-009), sessão por unidade de trabalho e tipos de coluna."""
+"""Engine SQLite do servidor (ADR-025), sessão por unidade de trabalho e tipos de coluna."""
 
 import json
 from collections.abc import Iterator
@@ -52,7 +52,7 @@ BUSY_TIMEOUT_MS = 10_000
 
 
 class UnsupportedDatabase(ValueError):
-    """Somente SQLite é suportado no servidor (ADR-009)."""
+    """Somente SQLite é suportado no servidor (ADR-025)."""
 
 
 def make_engine(url: str) -> Engine:
@@ -62,7 +62,7 @@ def make_engine(url: str) -> Engine:
     leitura-seguida-de-escrita concorrente espera (busy_timeout) em vez de falhar com SQLITE_BUSY.
     """
     if not url.startswith("sqlite"):
-        raise UnsupportedDatabase("MAXIMOLOCK_DATABASE_URL deve ser sqlite:///<arquivo> (ADR-009)")
+        raise UnsupportedDatabase("MAXIMOLOCK_DATABASE_URL deve ser sqlite:///<arquivo> (ADR-025)")
     engine = create_engine(url, connect_args={"check_same_thread": False, "timeout": BUSY_TIMEOUT_MS / 1000})
 
     @event.listens_for(engine, "connect")

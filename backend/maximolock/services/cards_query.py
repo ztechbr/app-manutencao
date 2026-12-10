@@ -78,6 +78,6 @@ def find_by_serial(session: Session, actor: Actor, serial: str) -> list[dict[str
 
 
 def _minimal(snapshot: dict[str, Any]) -> dict[str, Any]:
-    """Perfil consulta: sem nomes de pessoas (D08)."""
+    """Perfil consulta: sem nomes de pessoas (ADR-006)."""
     keep = ("tag", "departamento", "os", "descricaoServico", "localServico")
     return {k: snapshot.get(k) for k in keep}

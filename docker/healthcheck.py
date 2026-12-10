@@ -1,4 +1,4 @@
-"""Healthcheck do contêiner (ADR-008): consulta apenas o próprio serviço em loopback, sem rede externa."""
+"""Healthcheck do contêiner (ADR-024): consulta apenas o próprio serviço em loopback, sem rede externa."""
 
 import os
 import sys

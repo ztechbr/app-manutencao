@@ -1,4 +1,4 @@
-"""Transições de cartão aplicadas pela API (autoridade central, ADR-004). Sem cascata por TAG (RN10)."""
+"""Transições de cartão aplicadas pela API (autoridade central, ADR-018). Sem cascata por TAG (RN10)."""
 
 from datetime import datetime
 from typing import Any

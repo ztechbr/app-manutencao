@@ -4,11 +4,11 @@ Execução do roteiro [create.md](../../create.md). Estados: **Implementado/vali
 executado), **Parcial** (código entregue, critério de aceite depende de item externo), **Bloqueado/pendente**
 (depende de hardware, aprovação, modelo ou ambiente da fábrica). Nenhuma tarefa autoriza implantação industrial.
 Evidência **real** = executada nesta máquina; **simulada** = emulador, contêiner ou dados sintéticos.
-Divergências e decisões abertas: [decisoes.md](decisoes.md). Comandos: [operacao.md](operacao.md).
+Decisões e pendências: [registro de decisões](../decisoes.md). Comandos: [operacao.md](operacao.md).
 
 ## Ambiente efetivamente usado
 
-Windows 11 (notebook de desenvolvimento, sem MDM), Python 3.14.3 (`.venv`), SQLite (banco único desde o ADR-009; SQL Server 2022 em
+Windows 11 (notebook de desenvolvimento, sem MDM), Python 3.14.3 (`.venv`), SQLite (banco único desde o ADR-025; SQL Server 2022 em
 Docker usado até a 0.2.0), JBR 21 do Android Studio, Gradle 9.6.0 (wrapper), AGP 9.4.0, Kotlin 2.4.21,
 compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, MDM, PKI corporativa ou rede da fábrica.
 
@@ -16,10 +16,10 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 
 | Tarefa | Estado | Arquivos principais | Evidência |
 |---|---|---|---|
-| T001 Constituição e pendências | Implementado | `docs/implementacao/decisoes.md` | Leitura integral dos 38 documentos; divergências D-01…D-12 registradas |
+| T001 Constituição e pendências | Implementado | `docs/decisoes.md` | Leitura integral dos 38 documentos; divergências registradas (hoje DI-01…DI-09 e ADR-022/023) |
 | T002 Modelos e regras por tipo | Parcial | `backend/maximolock/domain/cards.py`, `mobile/domain/.../CardRules.kt` | ELETRICO-v1 homologado no código; MECANICO/FORCE como `-prototipo` (aprovação pendente) — `test_domain_contracts.py` |
 | T003 Fixtures sintéticas | Implementado | `contracts/fixtures/*.json`, `backend/maximolock/seed.py` | Mesmos vetores validados em Python (34 testes) e Kotlin (5 suítes) |
-| T038 Gates de qualidade | Implementado | `pyproject.toml`, `tools/check_source_lines.py` | `ruff check .` OK; `mypy` strict OK (56 arquivos); guard de linhas OK com limite 3000/alerta 2500 (D-12) |
+| T038 Gates de qualidade | Implementado | `pyproject.toml`, `tools/check_source_lines.py` | `ruff check .` OK; `mypy` strict OK (56 arquivos); guard de linhas OK com limite 3000/alerta 2500 (ADR-014) |
 | T004 PoC câmera/SQLite/build Android | Parcial (simulado) | `mobile/app/...` | APK debug compilado; CameraX capturou no emulador; Room+SQLCipher abriu com chave do Keystore. Aparelho real e release assinado pendentes |
 | T005 PoC OCR/HTR embarcado | **Bloqueado** | `mobile/app/.../recognition/Recognizer.kt` | Sem modelo PP-OCRv5 convertido, licença e hash aprovados; app informa "Modelo de leitura não provisionado" e segue manual (verificado no emulador) |
 | T006 Domínio, estados, migrations | Implementado/validado | `backend/maximolock/domain/`, `backend/migrations/versions/` | 34 testes de domínio/contrato; `test_migrations_store.py` (sem drift; reexecução preserva dados) |
@@ -29,7 +29,7 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T010 Fluxo Foto → Conferir → Salvar | Implementado (simulado) | `ui/screens/*.kt`, `RecordViewModel.kt` | Fluxo completo no emulador ([evidência](evidencia-emulador-2026-12-03.md)); sem teste de usabilidade com luvas/campo |
 | T011 Abertura + outbox durável | Implementado (simulado) | `CardRepository.kt` (transação Room única), `SyncEngine.kt` | Registro offline sobreviveu a `am force-stop` e foi drenado ao voltar a rede |
 | T012 DESBLOQUEIO, foto final, OS não verificada | Implementado/validado | `card_apply.py`, `CardRepository.saveUnlock` | Emulador: "Desbloqueio confirmado" após foto final; `test_flow_integrated.py` |
-| T013 Ambiente Windows + SQLite (ADR-009) | Parcial (simulado) | `backend/maximolock/infra/db.py`, `Dockerfile` | Banco SQLite com WAL, `synchronous=FULL` e `BEGIN IMMEDIATE`; suíte completa e contêiner validados. Windows Server 2019 da fábrica pendente |
+| T013 Ambiente Windows + SQLite (ADR-025) | Parcial (simulado) | `backend/maximolock/infra/db.py`, `DockerFile_controle` | Banco SQLite com WAL, `synchronous=FULL` e `BEGIN IMMEDIATE`; suíte completa e contêiner validados. Windows Server 2019 da fábrica pendente |
 | T014 API, inbox, deduplicação | Implementado/validado | `services/sync.py`, `api/routes_core.py` | Reuso de eventId, hash divergente, versão base, conflito preservado (`test_flow_integrated.py`) |
 | T015 Upload de fotos com hash e ACK | Implementado/validado | `services/evidence.py` | Hash divergente/imagem falsa rejeitados; ACK independente do evento |
 | T016 Sincronização cliente | Implementado (simulado) | `SyncEngine.kt`, `SyncWorker.kt`, `CatalogRepository.kt` | Delta de catálogo e cursor de cartões aplicados no emulador; retry exponencial do WorkManager |
@@ -41,14 +41,16 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T027 Catálogo hierárquico | Implementado/validado | `domain/tags.py`, `TagRules.kt` | Níveis área/equipamento/dispositivo; filtro direto/relacionado no painel |
 | T028 PoC web/OCR servidor | Parcial | `web/routes_record_web.py`, `ocr_worker/` | Upload, fila, polling e cancelamento validados; OCR real sem modelo aprovado |
 | T029 Web operacional | Implementado/validado | `backend/maximolock/web/` | 9 testes: login, CSRF, abertura/DESBLOQUEIO, idempotência, provisório, perfis, OCR, XSS, CSS local |
-| T030 Worker OCR isolado | Parcial | `ocr_worker/maximolock_ocr/` | Reivindicação atômica, timeout por processo filho, descarte após cancelamento (5 testes). Carga/latência D12 pendentes |
+| T030 Worker OCR isolado | Parcial | `ocr_worker/maximolock_ocr/` | Reivindicação atômica, timeout por processo filho, descarte após cancelamento (5 testes). Carga/latência ADR-011 pendentes |
 | T021 E2E | Parcial | `test_flow_integrated.py`, evidência do emulador | Automatizados: API/web/painel. Mobile e2e manual via adb (não automatizado em CI) |
 | T022 Backup/restore conjunto | Implementado/validado | `backend/maximolock/backup.py`, [operacao.md](operacao.md) | `test_backup.py`: manifesto SHA-256, destino vazio, adulteração detectada, referências × arquivos, `integrity_check` na cópia e antes de restaurar |
 | T039 Lockfiles e versões | Parcial | `pyproject.toml`, `requirements.lock.txt`, `mobile/gradle/libs.versions.toml`, `tools/build_css.py` | Versões exatas; Tailwind v4.3.5 com SHA-256 oficial. SBOM/SCA e verificação de dependências Gradle pendentes |
 | T040 Contratos e migrations | Implementado | `contracts/`, `backend/migrations/`, `mobile/app/schemas/` | Alembic roll-forward; Room schema v1 exportado. Migração Room v1→v2 ainda inexistente |
-| ADR-008 Contêiner/Easypanel | Implementado (simulado) | `Dockerfile`, `docker/`, `.dockerignore`, `executar.bat` | Build local; `api` + `dashboard` healthy; migrations, seed, worker; volume preservado no reinício; UID 10001. `executar.bat` subiu API, worker e painel. Easypanel real e exposição externa (P-10) pendentes |
-| ADR-009 SQLite no servidor | Implementado/validado | `infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | Só SQLite aceito; pragmas; 8 threads × 25 leitura→escrita = 200 exatos (a configuração anterior perdia 144). Carga real e queda de energia no host pendentes |
-| ADR-008 Servidor no Android | Implementado (simulado) | `ServerUrl.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | 3 testes `ServerUrlTest`; emulador trocou para um 2º servidor, fez login nele e voltou ao padrão ([evidência](evidencia-emulador-2026-12-03.md)). Bloqueio com pendências não exercitado |
+| T043 / ADR-024 Contêiner/Easypanel | Implementado (simulado) | `DockerFile_controle`, `DockerFile_dashboard` (desde 09/12/2026; antes `Dockerfile` único, removido), `docker/`, `.dockerignore`, `executar.bat` | Build local; `api` + `dashboard` healthy; migrations, seed, worker; volume preservado no reinício; UID 10001. `executar.bat` subiu API, worker e painel. Em 09/12/2026 o `controle` foi publicado no Easypanel (`/api/v1/health` OK); build local das duas imagens novas e decisão de exposição externa (P23) pendentes |
+| ADR-025 SQLite no servidor | Implementado/validado | `infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | Só SQLite aceito; pragmas; 8 threads × 25 leitura→escrita = 200 exatos (a configuração anterior perdia 144). Carga real e queda de energia no host pendentes |
+| T044 / ADR-024 Servidor no Android | Implementado (simulado) | `ServerUrl.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | 3 testes `ServerUrlTest`; emulador trocou para um 2º servidor, fez login nele e voltou ao padrão ([evidência](evidencia-emulador-2026-12-03.md)). Bloqueio com pendências não exercitado |
+| T045 / ADR-026 Senha da TI | Implementado | `AdminPassword.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt`, `app/build.gradle.kts` | 4 testes `AdminPasswordTest`; APK debug compilado. Desbloqueio no emulador pendente |
+| T046 Consolidação documental | Implementado | `docs/adr/`, `docs/decisoes.md`, `docs/esclarecimentos.md`, `specs/001-mvp/` | Série única ADR-001–ADR-026, registro DI/P único, RF24/RNF18/AT107–109 na spec (09/12/2026) |
 | T023, T031–T037, T041, T042 | Pendente | — | Dependem de threat model, MDM, pentest, aprovações P14–P21 e piloto |
 | T024, T025, T037 | Futuro (não executar) | — | Maximo real, AD e TV fora do MVP |
 
@@ -59,8 +61,8 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | Lint Python | `.venv/Scripts/python -m ruff check .` | OK |
 | Tipos | `.venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash` | OK, 56 arquivos |
 | Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 81 passed |
-| Domínio Kotlin | `mobile/gradlew :domain:test` | 8 testes (5 contrato + 3 `ServerUrlTest`), 0 falhas |
+| Domínio Kotlin | `mobile/gradlew :domain:test` | 12 testes (5 contrato + 3 `ServerUrlTest` + 4 `AdminPasswordTest`), 0 falhas (08/12/2026) |
 | Build Android | `mobile/gradlew :app:assembleDebug` | APK debug gerado |
-| Imagem Docker | `docker build -t maximolock:dev .` | OK; contêineres `api` e `dashboard` healthy |
+| Imagem Docker | `docker build -f DockerFile_controle .` e `-f DockerFile_dashboard .` | Imagem única anterior OK em 03/12/2026 (`api` e `dashboard` healthy); `controle` construído pelo Easypanel em 09/12/2026 |
 | CSS | `python tools/build_css.py --offline` | `web.css` 13,7 kB; `dashboard.css` 4,4 kB |
-| Linhas | `python tools/check_source_lines.py` | OK, nenhum arquivo acima de 3000 linhas nem alerta (limite ajustado — D-12) |
+| Linhas | `python tools/check_source_lines.py` | OK, nenhum arquivo acima de 3000 linhas nem alerta (limite ajustado — ADR-014) |

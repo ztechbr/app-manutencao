@@ -1,4 +1,4 @@
-"""CLI operacional: geração de chaves para o orquestrador (ADR-008)."""
+"""CLI operacional: geração de chaves para o orquestrador (ADR-024)."""
 
 import base64
 from pathlib import Path

@@ -1,5 +1,5 @@
 #!/bin/sh
-# ADR-008: escolhe o papel do contêiner. Sem argumentos usa MAXIMOLOCK_SERVICE (api|dashboard|ocr);
+# ADR-024: escolhe o papel do contêiner. Sem argumentos usa MAXIMOLOCK_SERVICE (api|dashboard|ocr);
 # com argumentos repassa ao CLI operacional (ex.: "gen-keys --print", "backup --out /data/backup-x").
 set -eu
 
@@ -26,7 +26,7 @@ case "$SERVICE" in
             python -m maximolock.cli --env-file "$ENV_FILE" seed
         fi
         # Worker OCR no mesmo contêiner (mesmo volume/banco). Sem modelo aprovado, responde
-        # MODELO_NAO_PROVISIONADO e o formulário manual segue (P-01).
+        # MODELO_NAO_PROVISIONADO e o formulário manual segue (P17).
         if [ "${MAXIMOLOCK_EMBED_OCR_WORKER:-true}" = "true" ]; then
             # shellcheck disable=SC2046
             python -m maximolock_ocr $(ocr_args) &

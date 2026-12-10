@@ -1,4 +1,4 @@
-"""Jobs OCR do PC: upload privado, fila limitada, proprietário, cancelamento e expiração (RF23, ADR-006)."""
+"""Jobs OCR do PC: upload privado, fila limitada, proprietário, cancelamento e expiração (RF23, ADR-020)."""
 
 import hashlib
 from datetime import timedelta

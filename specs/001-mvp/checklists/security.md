@@ -12,16 +12,16 @@
 Checklist do revisor; não é relatório de execução de testes.
 
 - [ ] RF05 exige inferência embarcada, modelo disponível offline e nenhuma chamada mobile ao endpoint OCR web.
-- [ ] RNF05/06 e D10 cobrem fluxo simples, timeout, edição imediata, desempenho em aparelhos reais e testes de adoção; AT36–40 rastreados.
+- [ ] RNF05/06 e ADR-008 cobrem fluxo simples, timeout, edição imediata, desempenho em aparelhos reais e testes de adoção; AT36–40 rastreados.
 
 - [ ] RF22/RF23/RN11: web operacional sem câmera, OCR somente no servidor interno para PC, revisão/ranking navegador, RBAC, evidências, concorrência, entrada manual, sem egress; T028–T030 e AT57–64 rastreados.
 - [ ] Web não afirma salvamento sem ACK; mobile preserva offline e não chama worker. Uploads temporários protegidos, limites, cancelamento e P13 revisados.
 
 ## rc7
 - [ ] Princípio IX, RNF09–14, T031–37 e AT65–88 rastreados; futuro isolado.
-- [ ] Kotlin/Compose decidido, versões e modelo a homologar; limites D13 e testes em aparelhos reais.
+- [ ] Kotlin/Compose decidido, versões e modelo a homologar; limites ADR-013 e testes em aparelhos reais.
 - [ ] Sem egress aplicativo/OCR, sem conexão OT, sem Maximo no MVP; exceção futura aprovada e segregada.
-- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQLite do servidor sem criptografia nativa (ADR-009), Windows lifecycle.
+- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQLite do servidor sem criptografia nativa (ADR-025), Windows lifecycle.
 - [ ] SBOM, pentest, LGPD, matriz corporativa e aprovação antes de piloto; nenhuma alegação de certificação.
 
 ## rc8

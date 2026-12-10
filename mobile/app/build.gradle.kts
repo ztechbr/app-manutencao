@@ -1,4 +1,4 @@
-// App Android nativo (ADR-001): Compose + MVVM, Room/SQLCipher (ADR-002), WorkManager (ADR-003).
+// App Android nativo (ADR-015): Compose + MVVM, Room/SQLCipher (ADR-016), WorkManager (ADR-017).
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
@@ -15,8 +15,13 @@ android {
         versionCode = 1
         versionName = "0.1.0-mvp"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "API_BASE_URL", "\"https://maximolock.intranet.invalid\"")
-        // ADR-010: SHA-256 da senha da TI para a tela "Servidor". Padrão = SHA-256 de TICONFIG$.
+        // Servidor padrão quando a TI não configura outro na tela "Servidor" (ADR-024/ADR-026): API publicada no
+        // Easypanel (demonstração, dados fictícios). Trocar no build: -Pmaximolock.apiBaseUrl=https://host[:porta]
+        // (emulador com API local: -Pmaximolock.apiBaseUrl=http://10.0.2.2:8000, aceito só no build debug).
+        val apiBaseUrl = (project.findProperty("maximolock.apiBaseUrl") as String?)
+            ?: "https://utfpr-api.jd0rwz.easypanel.host"
+        buildConfigField("String", "API_BASE_URL", "\"$apiBaseUrl\"")
+        // ADR-026: SHA-256 da senha da TI para a tela "Servidor". Padrão = SHA-256 de TICONFIG$.
         val serverConfigSha256 = (project.findProperty("maximolock.serverConfigSha256") as String?)
             ?: "cea97c5e501e5416131da3d2d379ce493023b85fdfbd111c485ab3e2bc25fbab"
         buildConfigField("String", "SERVER_CONFIG_SHA256", "\"$serverConfigSha256\"")
@@ -36,8 +41,7 @@ android {
     }
     buildTypes {
         debug {
-            // Emulador -> API local de desenvolvimento (cleartext restrito a 10.0.2.2 no network config de debug).
-            buildConfigField("String", "API_BASE_URL", "\"http://10.0.2.2:8000\"")
+            // Mesmo servidor padrão do release; HTTP (rede local/emulador) só é aceito neste build.
         }
         release {
             isMinifyEnabled = false

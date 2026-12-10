@@ -41,7 +41,7 @@ def test_photo_access_by_profile_and_site_at17_at71(app_client: TestClient, op: 
     dash = login(app_client, "consulta.demo", "DASHBOARD")
     assert app_client.get(url, headers=dash["headers"]).status_code == 403  # canal do painel não lê fotos
     detail = app_client.get(f"/api/v1/cards/{card}", headers=consulta["headers"]).json()
-    assert "solicitante" not in detail["snapshot"]  # nomes restritos por perfil (D08)
+    assert "solicitante" not in detail["snapshot"]  # nomes restritos por perfil (ADR-006)
 
 
 def test_dashboard_scope_and_read_only_at102(app_client: TestClient, op: dict[str, Any]) -> None:

@@ -17,7 +17,7 @@ acesso pelo emulador via 10.0.2.2 (cleartext apenas no build debug). Interação
 | `am force-stop` + reabrir offline | Pendência preservada (1 registro) |
 | Desligar modo avião | WorkManager drenou sozinho: `catalog-proposals` + `sync/events` 200; servidor tem 91002 v1 e proposta PESSOA PENDENTE |
 
-## Configuração de servidor remoto (ADR-008)
+## Configuração de servidor remoto (ADR-024)
 
 Ambiente: APK debug com a tela "Servidor"; dois contêineres da imagem `maximolock:dev`, API 1 em `10.0.2.2:8000` e API 2 em `10.0.2.2:8001`, cada um com volume próprio.
 

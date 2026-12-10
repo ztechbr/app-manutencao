@@ -37,9 +37,9 @@ Cobertura documental planejada, não execução. Tarefas e testes futuros identi
 ## Princípios → evidência prevista
 I (segurança): RF13–15, AT29, validação NR-10; II (privacidade): RNF01/02, AT20; III (revisão humana): RF05/06, AT05/06; IV (offline e integridade): RF09/10, AT21/23/28; V (auditoria): RF12, AT30; VI (modularidade): plano e ADR PoC, RF18 futuro; VII (qualidade): RNF08, AT26. Revisar após cada execução do Spec Kit.
 
-VIII (adoção e rapidez): RF05/06/09/10, RNF05/06, D10, AT36–40. AT40 também cobre RF09/10 e RNF03; AT36 cobre RNF01; AT38 cobre RF04/09.
+VIII (adoção e rapidez): RF05/06/09/10, RNF05/06, ADR-008, AT36–40. AT40 também cobre RF09/10 e RNF03; AT36 cobre RNF01; AT38 cobre RF04/09.
 
-RF20/RN09/D11: princípios III e VIII; testes AT41–48; T026 integrada a T005/T008/T010/T020 e gate T021/T023. A avaliação compara OCR bruto, sugestões e valor confirmado sem confundir precisão de OCR com precisão assistida.
+RF20/RN09/ADR-009: princípios III e VIII; testes AT41–48; T026 integrada a T005/T008/T010/T020 e gate T021/T023. A avaliação compara OCR bruto, sugestões e valor confirmado sem confundir precisão de OCR com precisão assistida.
 
 RF21/RN10/P12: princípios I, III, IV, VIII; T027 e AT49–56; validação de escopo e dashboard sem cascata. Ver docs/tag-hierarchy.md.
 
@@ -82,7 +82,7 @@ Princípio X → RNF15 / guard e revisão. Princípio XI → RNF16–17 / matriz
 
 Layout rc12: T010 e AT103 para o app, T018 e AT104 para o painel, T029 e AT105 para web e recursos locais.
 
-ADR-007 → T018, T029, T038, T039 → AT103–106.
+ADR-021 → T018, T029, T038, T039 → AT103–106.
 
 ## Resultados da implementação sintética — 2026-12-03
 
@@ -96,7 +96,7 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RF02 RF20 | AT02, AT41, AT46 | Automatizado + Emulador | Importação com erro por linha; matrícula `0047` texto; delta de catálogo aplicado offline |
 | RF03 | AT03, AT28, AT44, AT52 | Automatizado + Emulador | Proposta provisória mobile offline e web; decisão administrativa auditada |
 | RF04 RF22 | AT04, AT57 | Automatizado + Emulador | Fotos inicial/final com hash e fase; web por arquivo, sem câmera |
-| RF05 RF23 | AT05, AT36–39, AT47, AT58, AT63, AT64 | **Pendente** | Sem modelo aprovado (P-01); apenas porta, timeout, cancelamento e fallback manual validados |
+| RF05 RF23 | AT05, AT36–39, AT47, AT58, AT63, AT64 | **Pendente** | Sem modelo aprovado (P17); apenas porta, timeout, cancelamento e fallback manual validados |
 | RF06 RF20 | AT06, AT42, AT43, AT45, AT48, AT59 | Automatizado + Emulador | Vetores de ranking idênticos Python/Kotlin; top-3 em botões; data exige confirmação; leitura tardia não sobrescreve edição |
 | RF07 RF21 | AT07, AT49–51, AT53 | Automatizado | Dois cartões na mesma TAG; níveis área/equipamento/dispositivo |
 | RF08 | AT08, AT29 | Automatizado + Emulador | DESBLOQUEIO antes da abertura rejeitado; protótipos MECÂNICO/FORCE sinalizados; sem comando a CLP |
@@ -109,8 +109,16 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RF17 RNF02 | AT17, AT20 (parcial), AT61, AT102 (parcial) | Automatizado | Foto negada a CONSULTA/painel; painel somente leitura; CSP `self` |
 | RF18 RF19 | AT18, AT19, AT27 | Futuro | Não executar no MVP |
 | RNF04 RNF12 | AT75, AT77, AT78 | Automatizado (parcial) | Evidências AES-GCM com AAD; upload malformado rejeitado; CSRF e XSS bloqueados. Inspeção de dispositivo e TLS pendentes |
-| RNF07 RNF13 | AT24, AT82 | Automatizado (SQLite) | `test_backup.py`; RPO/RTO não medidos (P-08) |
-| RNF15 | AT89–91 | Automatizado | ruff, mypy strict, guard de linhas (limite 3000, alerta 2500 — D-12) OK |
+| RNF07 RNF13 | AT24, AT82 | Automatizado (SQLite) | `test_backup.py`; RPO/RTO não medidos (P05) |
+| RNF15 | AT89–91 | Automatizado | ruff, mypy strict, guard de linhas (limite 3000, alerta 2500 — ADR-014) OK |
 | RNF16 | AT92 | Parcial | Versões exatas e lock; Tailwind com hash; SBOM/SCA pendentes |
 | RNF17 | AT95–99 | Parcial | Alembic sem drift e reexecução segura; migração Room v1→v2 ainda inexistente |
 | Layout | AT103–105 | Parcial | Telas M01–M19 (sem M04 separada) e W01–W08 + admin implementadas com tokens Stitch; revisão visual em aparelho de campo e navegadores homologados pendente |
+
+## Implementação 0.2.0–0.5.0
+
+| Requisito | Tarefas | Testes | Decisão | Situação |
+|---|---|---|---|---|
+| RF24 | T044 T045 | AT107 AT108 | ADR-024, ADR-026 | `AdminPasswordTest` (4) e `ServerUrlTest` (3) automatizados; troca de servidor exercitada no emulador; desbloqueio por senha no emulador pendente |
+| RNF18 | T043 | AT109 | ADR-024, ADR-025 | Imagem única validada em Docker Desktop (03/12/2026); `controle` publicado no Easypanel a partir do `DockerFile_controle`; build local das duas imagens novas pendente |
+| RNF08 | T046 | AT26 | ADR-001 | Série única ADR-001–ADR-026, registro [decisoes](decisoes.md) e spec consolidados em 09/12/2026 |

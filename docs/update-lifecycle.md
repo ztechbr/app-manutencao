@@ -13,6 +13,6 @@
 - Modelo OCR, dicionário e pré/pós-processamento são conjunto versionado e homologado; distribuir no pacote mobile assinado (sem download durante uso), worker web com release independente. Verificar hash e licença, regressão top-1/top-3, abstenção, campos críticos, p95, RAM, consumo e fallback manual. Falha de modelo não autoriza inferência remota no mobile. Não apagar texto bruto nem confirmações anteriores.
 
 ## 4. Registro de release / checklist de evidências
-Ticket, commit, versão anterior/nova, artefatos e assinatura, SBOM, resultados dos scans, matriz de dispositivos, contratos, migrações, backup/restore, testes de aceitação IDs, métricas OCR, egress, riscos/exceções, piloto, plano de recuperação, responsável TI/Engenharia e aprovação. Campos de operação, SLA e janela N/N-1 são propostas D16/P21 até aprovação. Sem integração Maximo/egress novo no MVP. Ver [critérios](acceptance-tests.md) AT89–100.
+Ticket, commit, versão anterior/nova, artefatos e assinatura, SBOM, resultados dos scans, matriz de dispositivos, contratos, migrações, backup/restore, testes de aceitação IDs, métricas OCR, egress, riscos/exceções, piloto, plano de recuperação, responsável TI/Engenharia e aprovação. Campos de operação, SLA e janela N/N-1 são propostas ADR-014/P21 até aprovação. Sem integração Maximo/egress novo no MVP. Ver [critérios](acceptance-tests.md) AT89–100.
 
-Para estilos de todas as interfaces web, seguir o [ADR-007](adr/ADR-007.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.
+Para estilos de todas as interfaces web, seguir o [ADR-021](adr/ADR-021.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.

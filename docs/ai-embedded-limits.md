@@ -1,4 +1,4 @@
-# IA embarcada — limites, alternativas e protocolo de PoC (D13)
+# IA embarcada — limites, alternativas e protocolo de PoC (ADR-013)
 PP-OCRv5 Mobile Latin é OCR especializado (não SLM generativo). Fonte oficial publica ~14 MB de reconhecimento latino, português incluído, e ~4,7 MB detecção mobile. Não somar como tamanho final instalado: ONNX convertido, runtime, vocabulário, ABI, processamento e buffers acrescentam consumo. Métricas publicadas não são acurácia de cursiva brasileira nem latência no celular. Não presumir que todos os operadores exportados ou aceleradores sejam compatíveis. A precisão depende de manuscrito, foco, contraste, reflexo, perspectiva, layout, tamanho de texto. Não reconhece significado físico/autorização; não inventar preenchimento. Gemma 3n multimodal só experimento local posterior, não baseline. ML Kit tem métricas de uso segundo termos, portanto fora de produção até aprovação/validação.
 
 ## Implementação de referência
@@ -12,10 +12,10 @@ Inventariar aparelhos reais, inclusive mais antigo; sugestões de perfil de test
 | Feedback visual p95 | ≤200 ms |
 | OCR + sugestões p95 por aparelho | ≤3 s, frio/quente reportados separadamente |
 | Espera usuário | manual imediato, limite UI 5 s |
-| Salvar local p95 | ≤1 s conforme D10 |
+| Salvar local p95 | ≤1 s conforme ADR-008 |
 | Tempo de registro | mediana ≤30 s, p90 ≤60 s |
 | Uso sem ajuda | ≥90% (10+ profissionais, 3 tarefas cada) |
-| Exato serial/TAG, outros legíveis | ≥90% / ≥80% (D10, medir OCR bruto e valor sugerido separadamente) |
+| Exato serial/TAG, outros legíveis | ≥90% / ≥80% (ADR-008, medir OCR bruto e valor sugerido separadamente) |
 | TAG top-3 com cadastro presente, legível | ≥95% proposta; reportar cobertura e falsos candidatos, erro de nível, abstenções |
 | Segurança | zero egress do app/OCR observado nos testes, modo avião, arquivos protegidos |
 

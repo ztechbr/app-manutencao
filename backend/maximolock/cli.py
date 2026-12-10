@@ -24,7 +24,7 @@ def gen_keys(path: Path) -> None:
 
 
 def print_keys() -> None:
-    """Imprime chaves novas para o cofre/variáveis do orquestrador (ADR-008); nada é gravado em disco."""
+    """Imprime chaves novas para o cofre/variáveis do orquestrador (ADR-024); nada é gravado em disco."""
     for name in ("EVIDENCE_KEY", "UPLOAD_KEY", "GRANT_KEY"):
         print(f"MAXIMOLOCK_{name}={base64.b64encode(secrets.token_bytes(32)).decode()}")
 

@@ -16,7 +16,7 @@ Os prompts seguintes são para o chat do agente de programação, não para o sh
 
 ## 1. Constituição
 ```text
-/speckit-constitution Preserve os onze princípios, os ADRs rc11, a governança e os limites industriais. Marque D01–D16 e P01–P21 segundo seu status real.
+/speckit-constitution Preserve os onze princípios, os ADRs (docs/adr, série única ADR-001–ADR-026), a governança e os limites industriais. Marque as decisões ADR-001–ADR-026 e as pendências P01–P23 (docs/decisoes.md) segundo seu status real.
 ```
 
 ## 2. Especificação
@@ -26,7 +26,7 @@ Os prompts seguintes são para o chat do agente de programação, não para o sh
 
 ## 3. Esclarecimentos
 ```text
-/speckit-clarify Leia docs/esclarecimentos.md. Não repita as 23 respostas. Priorize pendências P01–P21 que afetam segurança, permissões, serial, fotos, identidade offline, fuso, critérios de PoC e sincronização. Para cada decisão, proponha opções com impacto, aguarde aprovação e registre no spec. Não invente modelos físicos ou regras operacionais; delimite protótipo sintético e piloto real.
+/speckit-clarify Leia docs/esclarecimentos.md. Não repita as 23 respostas. Priorize pendências P01–P23 de docs/decisoes.md que afetam segurança, permissões, serial, fotos, identidade offline, fuso, critérios de PoC e sincronização. Para cada decisão, proponha opções com impacto, aguarde aprovação e registre no spec. Não invente modelos físicos ou regras operacionais; delimite protótipo sintético e piloto real.
 ```
 
 ## 4. Plano
@@ -69,19 +69,19 @@ Em todos os comandos, preservar docs/mobile-ux-ai.md como fonte de metas propost
 
 ## Complemento obrigatório rc4 — incluir nos prompts acima
 - Constitution/specify: formalizar RF20/RN09, catálogo local de TAGs, nomes, matrículas de quatro dígitos e departamento; sugestões em botões, busca e digitação/proposta, confirmação humana e preservação de zeros. Não exigir mudança do cartão físico.
-- Clarify/plan: verificar escopo da matrícula e mapeamento Maximo/RH, índices e normalização, contexto sem exclusão indevida, homônimos, divergências, cache antigo. D11 (até três candidatos iniciais e pesos) a validar; não inventar limiar de confiança.
-- Checklist/tasks/analyze: incluir T026, AT41–48 e matriz; validar caminho crítico local, privacidade, integridade e metas D10; comparar OCR bruto × ranking top-1/top-3 × valor confirmado.
+- Clarify/plan: verificar escopo da matrícula e mapeamento Maximo/RH, índices e normalização, contexto sem exclusão indevida, homônimos, divergências, cache antigo. ADR-009 (até três candidatos iniciais e pesos) a validar; não inventar limiar de confiança.
+- Checklist/tasks/analyze: incluir T026, AT41–48 e matriz; validar caminho crítico local, privacidade, integridade e metas ADR-008; comparar OCR bruto × ranking top-1/top-3 × valor confirmado.
 - Implement/converge: executar T005 na PoC antes de homologar bibliotecas/modelo/versões; integrar T026 apenas na fase aprovada, sem rede e sem cadastro automático no Maximo; exigir evidências de testes e revisão humana. Não declarar melhora de precisão sem medição.
 
 ## Complemento obrigatório rc5 — incluir nos prompts acima
 - Constitution/specify: ler docs/tag-hierarchy.md; RF21/RN10, área L+D, equipamento L+D+L+DD e dispositivo com sufixo iniciado por letra. Aceitar área/grupo sem sufixo; hierarquia informativa, sem cascata ou inferência física. Preservar 1:1 e janela do dashboard.
 - Clarify/plan: P12, catálogo oficial, exceções, escopo site e mapeamento Maximo; parser, ranking offline e UX sem etapas obrigatórias extras; migração dos IDs e snapshots.
-- Checklist/tasks/analyze: T027, AT49–56 e matriz; detectar confusão de nível, baixa em pai/filho, filtros e riscos; manter D10.
+- Checklist/tasks/analyze: T027, AT49–56 e matriz; detectar confusão de nível, baixa em pai/filho, filtros e riscos; manter ADR-008.
 - Implement/converge: PoC antes da homologação de bibliotecas/modelo/versões; evidências de testes por nível, sem alterar dados oficiais automaticamente nem afirmar homologação.
 
 ## Complemento obrigatório rc6 — incluir nos prompts acima
 - Constitution/specify: ler docs/web-app.md, RF22/RF23/RN11; incluir web operacional no MVP, sem câmera, upload de imagem, OCR/HTR interno para web apenas, ranking/revisão navegador e persistência central. Mobile sempre embarcado. Mesmas regras e perfis.
-- Clarify/plan: D12/P13, compatibilidade browser, worker CPU/concorrência, escopos de acesso, temporários, metas ponta a ponta e ausência de promessa offline web. Compartilhar domínio/validação se viável; manter SQL e API centrais.
+- Clarify/plan: ADR-011/P13, compatibilidade browser, worker CPU/concorrência, escopos de acesso, temporários, metas ponta a ponta e ausência de promessa offline web. Compartilhar domínio/validação se viável; manter SQL e API centrais.
 - Checklist/tasks/analyze: T028–T030, AT57–64, conflitos cross-channel, ACK, egress, falha do worker, ausência de câmera, status do dashboard. Verificar que nenhum prompt transfere OCR mobile ao servidor.
 - Implement/converge: PoC mobile e web antes de homologar bibliotecas/modelo/versões; executar somente tarefas aprovadas; exigir testes nos dois canais e ausência de egress, sem dados reais ou integração Maximo.
 

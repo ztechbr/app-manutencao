@@ -21,7 +21,7 @@ data class OfflineSession(
 }
 
 /**
- * Sessão provisionada: token de API e concessão offline assinada pelo servidor (D07). A senha nunca é
+ * Sessão provisionada: token de API e concessão offline assinada pelo servidor (ADR-006). A senha nunca é
  * persistida. O banco que guarda estes valores é cifrado (SQLCipher).
  */
 class SessionStore(private val kv: KvDao) {

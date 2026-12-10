@@ -67,7 +67,7 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
         onSaved()
     }
 
-    /** Leitura embarcada cancelável com limite de 5 s (D10); manual sempre disponível. */
+    /** Leitura embarcada cancelável com limite de 5 s (ADR-008); manual sempre disponível. */
     fun read(onDone: () -> Unit) {
         val bytes = _state.value.photoBytes ?: return onDone()
         _state.update { it.copy(reading = true, readingNote = null) }

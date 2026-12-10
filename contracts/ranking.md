@@ -1,6 +1,6 @@
 # Algoritmo de sugestões (contrato v1)
 
-Proposta D11 implementada de forma idêntica em Python (`backend/maximolock/domain/ranking.py`),
+Proposta ADR-009 implementada de forma idêntica em Python (`backend/maximolock/domain/ranking.py`),
 Kotlin (`mobile/domain/.../Ranking.kt`) e JavaScript do navegador (`backend/maximolock/web/static/ranking.js`).
 Os vetores estão em `fixtures/ranking.json`. Pesos e limiares são propostas para calibração na PoC; não são
 limiares homologados. O ranking ordena candidatos, nunca confirma um campo.
@@ -35,4 +35,4 @@ limiares homologados. O ranking ordena candidatos, nunca confirma um campo.
 ## Ordem e limite
 
 Pontuação decrescente, depois rótulo normalizado crescente (código da TAG ou nome), depois `id`. Até três
-sugestões iniciais (D11). Homônimos aparecem com matrícula e departamento.
+sugestões iniciais (ADR-009). Homônimos aparecem com matrícula e departamento.

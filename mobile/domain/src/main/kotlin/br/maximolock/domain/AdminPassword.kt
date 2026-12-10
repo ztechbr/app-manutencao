@@ -3,7 +3,7 @@ package br.maximolock.domain
 import java.security.MessageDigest
 
 /**
- * Senha da TI que libera a tela "Servidor" (ADR-010). O app guarda só o SHA-256 em hexadecimal, definido no build;
+ * Senha da TI que libera a tela "Servidor" (ADR-026). O app guarda só o SHA-256 em hexadecimal, definido no build;
  * a comparação é em tempo constante. Após [MAX_FAILURES] erros seguidos, novas tentativas ficam bloqueadas por
  * [LOCK_MILLIS]. Não protege contra quem tem o APK: é uma barreira contra troca acidental pelo operador.
  */

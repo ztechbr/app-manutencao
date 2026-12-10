@@ -20,6 +20,6 @@ Use composição e nomes de domínio. Extraia portas onde há dependência exter
 - Executar o guard fornecido com `python tools/check_source_lines.py` na raiz Git. Máximo de 3000 linhas físicas por arquivo próprio, incluindo comentários e vazias. Alerta a partir de 2500 (era 300/250 até 03/12/2026). Exclusão de gerados somente por caminho exato aprovado. A extensão do guard deve acompanhar as linguagens introduzidas.
 - PR exige requisito e cenário de falha associados, revisão humana e evidência de teste. Gerar SBOM, verificar dependências e segredos antes de assinar. Registrar ADR quando mudar fronteira, persistência, plataforma ou autoridade sobre o estado. Meta proposta de 80% de cobertura no domínio crítico, sujeita a aprovação. Casos de erro permanecem obrigatórios.
 
-Para estilos de todas as interfaces web, seguir o [ADR-007](adr/ADR-007.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.
+Para estilos de todas as interfaces web, seguir o [ADR-021](adr/ADR-021.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.
 
 Critério de conclusão de cada mudança: revisar o README no mesmo PR e atualizar comandos, dependências, status, testes e implantação afetados. Atualizar o índice de ADRs e create.md quando houver nova decisão ou Markdown normativo. Validar referências locais e documentar pendências reais.

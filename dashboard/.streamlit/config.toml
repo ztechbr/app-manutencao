@@ -1,4 +1,4 @@
-# Tema nativo com tokens Stitch (ADR-007); sem telemetria nem recursos externos.
+# Tema nativo com tokens Stitch (ADR-021); sem telemetria nem recursos externos.
 [browser]
 gatherUsageStats = false
 

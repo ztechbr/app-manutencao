@@ -14,10 +14,10 @@
 Revisão humana pendente. O Spec Kit poderá regenerar seu checklist padrão. Não marcar aprovação sem evidência.
 
 - [ ] RF05 exige inferência embarcada, modelo disponível offline e nenhuma chamada mobile ao endpoint OCR web.
-- [ ] RNF05/06 e D10 cobrem fluxo simples, timeout, edição imediata, desempenho em aparelhos reais e testes de adoção; AT36–40 rastreados.
+- [ ] RNF05/06 e ADR-008 cobrem fluxo simples, timeout, edição imediata, desempenho em aparelhos reais e testes de adoção; AT36–40 rastreados.
 
 - [ ] RF20/RN09: matrícula textual de quatro dígitos e busca por nome/TAG/matrícula; homônimos, divergências, botões de sugestões e digitação/proposta; sem confirmação automática.
-- [ ] AT41–48 e T026 rastreados; avaliação OCR bruto × ranking × confirmação, preservando metas D10 e execução offline.
+- [ ] AT41–48 e T026 rastreados; avaliação OCR bruto × ranking × confirmação, preservando metas ADR-008 e execução offline.
 
 - [ ] RF21/RN10/T027/AT49–56: três níveis de TAG, confirmação explícita, exceções e P12, filtros e nenhuma propagação de baixa/isolamento; validação offline e métricas por nível.
 
@@ -26,9 +26,9 @@ Revisão humana pendente. O Spec Kit poderá regenerar seu checklist padrão. N�
 
 ## rc7
 - [ ] Princípio IX, RNF09–14, T031–37 e AT65–88 rastreados; futuro isolado.
-- [ ] Kotlin/Compose decidido, versões e modelo a homologar; limites D13 e testes em aparelhos reais.
+- [ ] Kotlin/Compose decidido, versões e modelo a homologar; limites ADR-013 e testes em aparelhos reais.
 - [ ] Sem egress aplicativo/OCR, sem conexão OT, sem Maximo no MVP; exceção futura aprovada e segregada.
-- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQLite do servidor sem criptografia nativa (ADR-009), Windows lifecycle.
+- [ ] SQLCipher, arquivos e backups criptografados, identidade offline e revogação, SQLite do servidor sem criptografia nativa (ADR-025), Windows lifecycle.
 - [ ] SBOM, pentest, LGPD, matriz corporativa e aprovação antes de piloto; nenhuma alegação de certificação.
 
 ## rc8

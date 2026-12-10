@@ -1,4 +1,4 @@
-"""Recepção idempotente de eventos (ADR-003, docs/sync.md). ACK somente após commit."""
+"""Recepção idempotente de eventos (ADR-017, docs/sync.md). ACK somente após commit."""
 
 from dataclasses import dataclass
 from datetime import datetime, timedelta

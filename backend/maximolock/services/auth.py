@@ -1,4 +1,4 @@
-"""Login próprio, sessões por canal, dispositivos e concessão offline (RF01, RNF11, D07)."""
+"""Login próprio, sessões por canal, dispositivos e concessão offline (RF01, RNF11, ADR-006)."""
 
 from dataclasses import dataclass
 from datetime import timedelta

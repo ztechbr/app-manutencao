@@ -33,7 +33,7 @@
 | AT22 | RF11 | Relógio em 29/11/2026 23:59:59, fuso America/Sao_Paulo: baixas confirmadas para desbloqueios em 26/11 23:59, 27/11 00:00 e 29/11 23:59; evento de 30/11 00:00 ainda futuro. | Somente 27 e 29 aparecem neutros; evento futuro não confirma baixa; ativo de 01/11 permanece destacado. |
 | AT23 | RF10 RF12 | Dois aparelhos registram desbloqueios divergentes do mesmo cartão | Uma transição válida; outra em conflito, sem sobreposição silenciosa |
 | AT24 | RNF07 | Restaurar backup conjunto SQL/arquivos em ambiente isolado | Integridade de referências e hashes, RPO/RTO medidos e aprovados |
-| AT25 | RNF05 RNF06 | Executar fluxo manual e foto em Android, celular/tablet; medir PoC | UI operável e métricas D10 registradas, limiares aprovados |
+| AT25 | RNF05 RNF06 | Executar fluxo manual e foto em Android, celular/tablet; medir PoC | UI operável e métricas ADR-008 registradas, limiares aprovados |
 | AT26 | RNF08 | Revisar dependências, spec, tarefas, testes e princípios | Cobertura documentada, zero violação crítica aberta |
 | AT27 | RF18 | Futuro: timeout após emissão remota, foto anexada e OS ainda não aprovada | Reconciliar sem duplicar; status oficial distinto; sem liberação |
 | AT28 | RF01 RF03 RF09 RF15 | Modo avião, credencial provisionada válida, cadastro novo, fechar/reabrir app | Fila persistida, item provisório marcado, OS não confirmada |
@@ -50,14 +50,14 @@
 | AT35 | RF11 RF08 RNF05 | Dois cartões ativos no mesmo TAG, registrar desbloqueio e dar baixa em um deles; conferir contraste, rótulos e falha de atualização | Só o cartão com desbloqueio confirmado fica neutro; outro segue destacado; rótulos não dependem da cor; falha mostra último sincronismo e não afirma liberação |
 
 ## Métricas PoC e liberação
-Registrar acurácia exata por campo, CER, abstenção, correção humana, p50/p95, RAM, tamanho do modelo e execução offline nos aparelhos-alvo. Aprovar limiares D10 com responsáveis antes da seleção; reconhecimento embarcado e adoção são gates obrigatórios. Teste manual nunca dispensa evidências quando exigidas. Critérios de saída: todos os requisitos MVP implementados ou mudança de escopo formalmente aprovada, testes relevantes aprovados, sem vulnerabilidade/conflito crítico aberto, revisão humana dos checklists, restore e homologação aplicável. Não declarar aprovação a partir da mera presença de testes.
+Registrar acurácia exata por campo, CER, abstenção, correção humana, p50/p95, RAM, tamanho do modelo e execução offline nos aparelhos-alvo. Aprovar limiares ADR-008 com responsáveis antes da seleção; reconhecimento embarcado e adoção são gates obrigatórios. Teste manual nunca dispensa evidências quando exigidas. Critérios de saída: todos os requisitos MVP implementados ou mudança de escopo formalmente aprovada, testes relevantes aprovados, sem vulnerabilidade/conflito crítico aberto, revisão humana dos checklists, restore e homologação aplicável. Não declarar aprovação a partir da mera presença de testes.
 
 ## Testes adicionais rc3 — IA embarcada e adoção
 | ID | Requisitos | Dado / quando | Então |
 |---|---|---|---|
 | AT36 | RF05 RNF01 | Android provisionados, modo avião, servidor desligado; primeira leitura a frio | Sugestões locais, nenhuma tentativa de inferência via rede ou download; fotos preservadas. |
-| AT37 | RF05 RF06 RNF05 RNF06 | Modelo lento, falha, cancelamento e edição durante inferência | Manual imediato, timeout conforme D10, nenhuma sobrescrita de edição, foto mantida. |
-| AT38 | RF04 RF05 RF06 RF09 RNF05 RNF06 | Usuários representativos registram fichas de teste nos aparelhos-alvo | Medir fluxo, erros, conclusão sem ajuda, tempos e esforço; comparar com metas D10 e processo de referência. |
+| AT37 | RF05 RF06 RNF05 RNF06 | Modelo lento, falha, cancelamento e edição durante inferência | Manual imediato, timeout conforme ADR-008, nenhuma sobrescrita de edição, foto mantida. |
+| AT38 | RF04 RF05 RF06 RF09 RNF05 RNF06 | Usuários representativos registram fichas de teste nos aparelhos-alvo | Medir fluxo, erros, conclusão sem ajuda, tempos e esforço; comparar com metas ADR-008 e processo de referência. |
 | AT39 | RF05 RF06 RNF06 | Conjunto reservado de fichas variadas e execução fria/quente | Medir acerto exato por campo, CER, abstenção, falsas sugestões, RAM e latência; modelo não confirma campos. |
 | AT40 | RF09 RF10 RNF03 RNF06 | Rede indisponível ou upload lento durante registro; reabrir aplicativo | Salvamento local não espera servidor; fila recuperada, sync posterior respeita SO. |
 
@@ -70,7 +70,7 @@ Registrar acurácia exata por campo, CER, abstenção, correção humana, p50/p9
 | AT44 | RF03 RF06 RF20 | TAG ou pessoa ausente, sem correspondência confiável | Manual imediato e proposta provisória identificada; não cadastrar oficialmente nem forçar associação. |
 | AT45 | RF06 RF20 | Nome reconhecido aponta para pessoa A e matrícula para B; matrícula parcial, duplicada ou inválida | Mostrar divergência e permitir revisão; não inventar dígitos nem confirmar candidato. |
 | AT46 | RF02 RF10 RF20 | Modo avião com catálogo antigo, item inativo e posterior delta | Busca local disponível; situação sinalizada quando conhecida; índices atualizados sem alterar snapshots ou edições. |
-| AT47 | RF05 RF06 RF20 RNF05 RNF06 | Campo vazio/ilegível, conjunto reservado e catálogo representativo | Sem sugestão arbitrária; medir top-1/top-3, correção, toques e p95 ponta a ponta; D10 ratificado é gate. |
+| AT47 | RF05 RF06 RF20 RNF05 RNF06 | Campo vazio/ilegível, conjunto reservado e catálogo representativo | Sem sugestão arbitrária; medir top-1/top-3, correção, toques e p95 ponta a ponta; ADR-008 ratificado é gate. |
 | AT48 | RF06 RF08 RF20 | Registrar desbloqueio por cartão conhecido; selecionar responsável por nome/matrícula e editar durante HTR | Escolha preservada, sem sobrescrita tardia; foto e registro locais; confirmação de baixa segue regras rc2. |
 
 ## Testes adicionais rc5 — hierarquia de TAGs
@@ -83,7 +83,7 @@ Registrar acurácia exata por campo, CER, abstenção, correção humana, p50/p9
 | AT53 | RF21 RF08 RF11 | Cartões distintos ativos em área, equipamento e dispositivo; dar baixa em um | Apenas cartão escolhido muda de estado; demais seguem destacados; não inferir isolamento. |
 | AT54 | RF21 RF11 | Filtrar nível/área/grupo e voltar ao painel padrão; ativo antigo e desbloqueado no limite civil | Filtro distingue alvo direto/relacionado; painel padrão mantém RN06 e histórico. |
 | AT55 | RF21 RF10 | Atualizar catálogo com pai alterado, conflito, ciclo ou site divergente | Validar/sinalizar inconsistência; atualização segura, snapshots e estados preservados. |
-| AT56 | RF21 RF20 RNF06 | PoC com dados reservados representativos dos três níveis e cache de escala real | Medir top-1/top-3, erro de nível, latência D10 e correções; homologar antes do piloto. |
+| AT56 | RF21 RF20 RNF06 | PoC com dados reservados representativos dos três níveis e cache de escala real | Medir top-1/top-3, erro de nível, latência ADR-008 e correções; homologar antes do piloto. |
 
 ## Testes adicionais rc6 — aplicativo web operacional
 | ID | Requisitos | Cenário | Resultado esperado |
@@ -95,7 +95,7 @@ Registrar acurácia exata por campo, CER, abstenção, correção humana, p50/p9
 | AT61 | RF22 RF17 RNF02 | Leitor de dashboard tenta registrar e acessar job de outro usuário; arquivo inválido/excessivo | Acesso negado; upload rejeitado; sem vazamento ou execução de conteúdo. |
 | AT62 | RF22 RF11 | Baixa web com evidência incompleta; depois confirmação; outros cartões no mesmo TAG | Ativo permanece destacado até baixa, depois neutro na janela civil; outros cartões intactos. |
 | AT63 | RF22 RF23 RF05 RNF01 | Desligar worker e servidor, testar mobile em modo avião e web com API indisponível | Mobile lê/salva local; web sinaliza indisponibilidade e não afirma gravação; nenhum fallback remoto mobile. |
-| AT64 | RF23 RF22 RNF06 RNF01 | Carga concorrente com imagens autorizadas/sintéticas, navegadores homologados e rede representativa | Medir upload+fila+OCR+ranking, p95, RAM e impacto na API/dashboard; validar D12/P13, sem egress. |
+| AT64 | RF23 RF22 RNF06 RNF01 | Carga concorrente com imagens autorizadas/sintéticas, navegadores homologados e rede representativa | Medir upload+fila+OCR+ranking, p95, RAM e impacto na API/dashboard; validar ADR-011/P13, sem egress. |
 
 Nenhum teste executado nesta revisão.
 
@@ -104,7 +104,7 @@ Nenhum teste executado nesta revisão.
 |---|---|---|---|
 | AT65 | RNF09 | Build Gradle release Android com dependências fixadas | Sem debug ou dependência de servidor de desenvolvimento; assinatura e versão verificadas |
 | AT66 | RNF09 | Modo avião e servidor desligado, modelo pré-instalado | OCR local e manual funcionam sem download |
-| AT67 | RNF09 | PoC frio/quente e 30 fichas consecutivas na frota | Medir D13 RAM, latência, bateria, temperatura, top-3; reprovar dispositivo que não atende |
+| AT67 | RNF09 | PoC frio/quente e 30 fichas consecutivas na frota | Medir ADR-013 RAM, latência, bateria, temperatura, top-3; reprovar dispositivo que não atende |
 | AT68 | RNF10 | Revisão de ACL e teste de conectividade em homologação | Somente fluxos internos aprovados; nenhuma rota autorizada a OT |
 | AT69 | RNF10 | Captura de tráfego durante build release em uso | Sem telemetria, CDN, OTA ou DNS externo pelo app/worker |
 | AT70 | RNF10 | Inspecionar implantação MVP | Sem conector, segredo Maximo ou acesso inbound público |
@@ -140,7 +140,7 @@ Nenhum teste executado nesta revisão.
 | AT96 | RNF17 | Interromper migration por queda de energia/espaço insuficiente | Transação recuperável ou falha segura; dados preservados, mensagem de suporte |
 | AT97 | RNF17 | Cliente anterior e novo durante mudança de API/schema | Contrato compatível na janela homologada; versão incompatível não perde fila nem afirma ACK |
 | AT98 | RNF17 | Reverter release após migration incompatível | Downgrade negado quando inseguro; roll-forward/restore autorizado e reconciliação, sem apagar eventos |
-| AT99 | RNF17 | Trocar modelo/dicionário/runtime; testar Android e web em corpus fixo | Hash e versão corretos, métricas e gates D10/D13 mantidos, manual imediato e zero egress mobile |
+| AT99 | RNF17 | Trocar modelo/dicionário/runtime; testar Android e web em corpus fixo | Hash e versão corretos, métricas e gates ADR-008/ADR-013 mantidos, manual imediato e zero egress mobile |
 | AT100 | RNF16 | Simular aviso crítico, preparar correção, piloto e documentação | Ticket/risco/SBOM/scans/testes/rollback e aprovações rastreáveis, nenhum auto-deploy |
 AT89–100 são testes de produto/CI planejados, não resultados de homologação. O guard de exemplo pode ser testado isoladamente com fixtures.
 
@@ -162,3 +162,11 @@ Casos planejados. Registrar resultados por versão e unidade de teste.
 | AT105 | Conferir W01–W08 e os três canais com acesso externo indisponível e intranet ativa | Estilos e fontes disponíveis localmente. Revisão por teclado no PC, foco visível e contraste AA verificado. |
 
 AT106 (planejado), RF11/RF22/RNF15–16. Em runner sem instalação de Node.js, compilar os dois estilos com o binário fixado. Abrir formulários e painel na intranet com internet externa bloqueada. Verificar que o CSS aplicado veio do pacote, que as classes dos estados foram preservadas e que foco, rótulos, filtros e revisão OCR funcionam.
+
+## Aceitação da implementação 0.2.0–0.5.0
+
+| ID | Requisito | Cenário | Aceite |
+|---|---|---|---|
+| AT107 | RF24 | No login, tocar "Configurar servidor"; errar a senha da TI cinco vezes e depois digitar `TICONFIG$` | Mensagens de tentativas restantes; bloqueio de 60 s; após o prazo, a senha correta abre a tela Servidor; voltar retorna ao login e exige a senha de novo. Testes `AdminPasswordTest` |
+| AT108 | RF24 | Informar endereço com caminho, credencial ou HTTP em release; depois uma origem válida com sessão ativa, com pendências e sem pendências | Endereços inválidos recusados (`ServerUrlTest`); troca recusada com sessão ou pendências; sem pendências, testa `/api/v1/health`, salva e limpa os dados do servidor anterior; "Voltar ao padrão" restaura o endereço do build |
+| AT109 | RNF18 | Construir `DockerFile_controle` e `DockerFile_dashboard`; subir com volume `/data` e chaves por ambiente; reiniciar | Processo com UID 10001; healthcheck OK; migrations aplicadas; seed só com `MAXIMOLOCK_SEED_PASSWORD`; volume preservado no reinício; painel consulta a API pelo nome interno; nenhuma chave na imagem |

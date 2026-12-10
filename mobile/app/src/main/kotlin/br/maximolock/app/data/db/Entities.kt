@@ -82,7 +82,7 @@ data class EvidenceEntity(
     val createdAtMillis: Long,
 )
 
-/** Fila durável: o evento só sai daqui após ACK persistido pelo servidor (ADR-003). */
+/** Fila durável: o evento só sai daqui após ACK persistido pelo servidor (ADR-017). */
 @Entity(tableName = "outbox", indices = [Index("cardId"), Index("state")])
 data class OutboxEntity(
     @PrimaryKey val eventId: String,

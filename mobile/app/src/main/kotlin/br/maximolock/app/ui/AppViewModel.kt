@@ -148,7 +148,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun serverAddress(): String = container.server.baseUrl()
 
-    /** A tela "Servidor" só abre após a senha da TI (ADR-010). */
+    /** A tela "Servidor" só abre após a senha da TI (ADR-026). */
     fun openServer() {
         _serverUnlock.value = ServerUnlockState()
         go(Route.ServerUnlock)
@@ -168,7 +168,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Troca de servidor (ADR-008): só sem sessão e sem pendências; testa a conexão antes de salvar. */
+    /** Troca de servidor (ADR-024): só sem sessão e sem pendências; testa a conexão antes de salvar. */
     fun saveServer(input: String, restoreDefault: Boolean = false) {
         val url = if (restoreDefault) container.server.buildDefault else when (val r = container.server.normalize(input)) {
             is ServerUrl.Result.Invalid -> { _server.value = _server.value.copy(error = r.reason); return }

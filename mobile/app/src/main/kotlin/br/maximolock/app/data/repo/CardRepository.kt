@@ -71,7 +71,7 @@ class CardRepository(private val db: AppDatabase, private val vault: EvidenceVau
         "evidenceIds" to listOfNotNull(d.evidenceId),
     )
 
-    /** Uma transação Room: cartão, vínculo da evidência e evento na outbox (ADR-002). */
+    /** Uma transação Room: cartão, vínculo da evidência e evento na outbox (ADR-016). */
     suspend fun saveOpening(d: RecordDraft, session: OfflineSession): String {
         val cardId = UUID.randomUUID().toString()
         val occurred = requireNotNull(d.occurredAt).truncatedTo(ChronoUnit.SECONDS).toString()

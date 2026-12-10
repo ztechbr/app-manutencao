@@ -1,4 +1,4 @@
-"""ADR-009: SQLite como banco do servidor — somente SQLite, pragmas de durabilidade e escrita concorrente."""
+"""ADR-025: SQLite como banco do servidor — somente SQLite, pragmas de durabilidade e escrita concorrente."""
 
 import threading
 from pathlib import Path

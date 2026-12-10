@@ -1,4 +1,4 @@
-# Contexto mínimo da imagem (ADR-008): só código Python, lock e scripts do contêiner.
+# Contexto mínimo da imagem (ADR-024): só código Python, lock e scripts do contêiner.
 **
 !pyproject.toml
 !requirements.lock.txt

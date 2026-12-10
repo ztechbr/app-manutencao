@@ -29,7 +29,7 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
   Sem manifesto `APROVADO`, cada job termina com `MODELO_NAO_PROVISIONADO` e o formulário manual segue.
 - Painel: `MAXIMOLOCK_API_URL=http://127.0.0.1:8000 .venv/Scripts/python -m streamlit run dashboard/maximolock_dash/app.py`
   (executar a partir de `dashboard/` para usar `dashboard/.streamlit/config.toml`; em HTTPS informar `MAXIMOLOCK_CA_BUNDLE`).
-- Banco (ADR-009): somente SQLite, em `var/dev.db` por padrão ou `MAXIMOLOCK_DATABASE_URL=sqlite:///<arquivo>`.
+- Banco (ADR-025): somente SQLite, em `var/dev.db` por padrão ou `MAXIMOLOCK_DATABASE_URL=sqlite:///<arquivo>`.
   O arquivo fica em disco local (nunca em compartilhamento de rede) e só uma instância da API grava nele.
 
 ## 2. Gates
@@ -37,7 +37,7 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
 ```bash
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash
-.venv/Scripts/python -m pytest                                  # 81 testes, SQLite (inclui concorrência, ADR-009)
+.venv/Scripts/python -m pytest                                  # 81 testes, SQLite (inclui concorrência, ADR-025)
 .venv/Scripts/python tools/check_source_lines.py                # requer repositório Git
 ```
 
@@ -52,15 +52,15 @@ echo "sdk.dir=C\:/Users/<usuario>/AppData/Local/Android/Sdk" > local.properties
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 ```
 
-O build debug aponta para `http://10.0.2.2:8000` (API local vista pelo emulador; cleartext só no debug). Release
-usa HTTPS com PKI corporativa e só é assinado com `MAXIMOLOCK_KEYSTORE*` definidos fora do repositório.
+Debug e release apontam por padrão para `https://utfpr-api.jd0rwz.easypanel.host` (API publicada no Easypanel, dados fictícios).
+Para o emulador com API local: `./gradlew :app:assembleDebug -Pmaximolock.apiBaseUrl=http://10.0.2.2:8000`. Release usa HTTPS com PKI corporativa e só é assinado com `MAXIMOLOCK_KEYSTORE*` definidos fora do repositório.
 Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulador-2026-12-03.md).
 
-**Servidor remoto no app.** Na tela de login, toque em "Configurar servidor", digite a senha da TI (padrão `TICONFIG$`, [ADR-010](../adr/ADR-010.md)) e informe só a origem (`https://seu-dominio`).
+**Servidor remoto no app.** Na tela de login, toque em "Configurar servidor", digite a senha da TI (padrão `TICONFIG$`, [ADR-026](../adr/ADR-026.md)) e informe só a origem (`https://seu-dominio`).
 - O app testa `/api/v1/health` antes de salvar.
 - A troca exige estar sem sessão e sem pendências de envio, e apaga do aparelho os dados do servidor anterior.
 - "Voltar ao padrão" restaura o endereço do build.
-- HTTP só é aceito no build de depuração, e só para `10.0.2.2`, pela política de rede.
+- HTTP só é aceito no build de depuração (emulador ou rede local); release exige HTTPS.
 
 ## 4. Backup e restauração (T022)
 
@@ -76,32 +76,30 @@ Fluxo validado no emulador: [evidencia-emulador-2026-12-03.md](evidencia-emulado
   (`EVIDENCE_KEY`, `GRANT_KEY`) são guardadas separadamente no cofre — sem elas as fotos não são legíveis.
 - O backup é online (a API pode continuar no ar) e roda `PRAGMA integrity_check` na cópia; a restauração repete a
   verificação. Agende o `backup` no Agendador de Tarefas do Windows ou no orquestrador e copie o resultado para
-  fora do host (metas de RPO/RTO: P-08).
+  fora do host (metas de RPO/RTO: P05).
 - A restauração recusa destino não vazio, confere todos os SHA-256 do manifesto e falha se alguma evidência
   referenciada no banco não tiver arquivo.
 
-## 5. Docker e Easypanel (ADR-008)
+## 5. Docker e Easypanel (ADR-024)
 
-Imagem única: o papel vem de `MAXIMOLOCK_SERVICE` (`api`, `dashboard` ou `ocr`). Testado localmente em 03/12/2026:
+Um Dockerfile por serviço, com o papel fixado na imagem: `DockerFile_controle` contém API, web e worker OCR, sem Streamlit; `DockerFile_dashboard` contém só Streamlit e httpx, sem backend, volume ou chaves. Teste local:
 
 ```bash
-docker build -t maximolock:dev .                                  # banco SQLite no volume /data (ADR-009)
-docker run --rm maximolock:dev gen-keys --print > ml.env          # 3 chaves novas; guarde no cofre, fora do Git
+docker build -f DockerFile_controle -t maximolock-controle .      # banco SQLite no volume /data (ADR-025)
+docker build -f DockerFile_dashboard -t maximolock-dashboard .
+docker run --rm maximolock-controle gen-keys --print > ml.env     # 3 chaves novas; guarde no cofre, fora do Git
 docker network create ml-net
-docker run -d --name ml-api --network ml-net -p 127.0.0.1:8000:8000 --env-file ml.env \
-  -e MAXIMOLOCK_COOKIE_SECURE=false -e MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' -v ml-data:/data maximolock:dev
-docker run -d --name ml-dash --network ml-net -p 127.0.0.1:8501:8501 \
-  -e MAXIMOLOCK_SERVICE=dashboard -e MAXIMOLOCK_API_URL=http://ml-api:8000 maximolock:dev
+docker run -d --name ml-controle --network ml-net -p 8000:8000 --env-file ml.env \
+  -e MAXIMOLOCK_COOKIE_SECURE=false -e MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' -v ml-data:/data maximolock-controle
+docker run -d --name ml-dash --network ml-net -p 8501:8501 \
+  -e MAXIMOLOCK_API_URL=http://ml-controle:8000 maximolock-dashboard
 ```
+
+A mesma sequência foi validada em 03/12/2026 com a imagem única anterior (`Dockerfile`, removido em 09/12/2026). As duas imagens novas ainda não foram construídas nesta máquina porque o Docker Desktop estava sem resposta; o `controle` foi construído e publicado pelo Easypanel. Com `-p 8000:8000`, a API fica acessível na rede local (`http://<IP do PC>:8000`); para restringir ao próprio PC, use `-p 127.0.0.1:8000:8000`.
 
 `MAXIMOLOCK_COOKIE_SECURE=false` só serve para teste local em HTTP. No Easypanel o TLS é do proxy e o padrão (`true`) deve ser mantido.
 
-**Easypanel** (passo a passo; a implantação real ainda não foi exercitada):
-
-No Easypanel, cada serviço usa seu próprio Dockerfile, com o papel já fixado na imagem (sem `MAXIMOLOCK_SERVICE`):
-`DockerFile_controle` (API, web e worker OCR; sem Streamlit) e `DockerFile_dashboard` (só Streamlit e httpx; sem
-backend, volume ou chaves). O `Dockerfile` genérico acima continua valendo para uso local. Os dois arquivos ainda
-não foram construídos em Docker (o Docker Desktop desta máquina estava sem resposta em 09/12/2026).
+**Easypanel** (o `controle` foi publicado em 09/12/2026 em `https://utfpr-api.jd0rwz.easypanel.host`):
 
 1. Crie um projeto e um serviço do tipo *App* chamado `controle`.
    - Fonte: repositório GitHub, branch `main`, Build Path `/`.
@@ -110,7 +108,7 @@ não foram construídos em Docker (o Docker Desktop desta máquina estava sem re
    - as 3 linhas geradas por `gen-keys --print`;
    - `MAXIMOLOCK_SEED_PASSWORD=<senha>`, só para criar os usuários fictícios; remova depois do primeiro início.
 3. Em *Mounts*, crie um volume montado em `/data`. Use *volume* (nomeado), não *bind mount*, para herdar a permissão do usuário 10001.
-4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica**: o banco SQLite aceita uma única instância gravando (ADR-009).
+4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica**: o banco SQLite aceita uma única instância gravando (ADR-025).
 5. Crie o serviço `dashboard` com o mesmo repositório e Build Path `/`, arquivo `DockerFile_dashboard`.
    - `MAXIMOLOCK_API_URL=http://<nome interno do serviço controle>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_controle`.
    - Domínio HTTPS na porta `8501`.
@@ -119,5 +117,5 @@ não foram construídos em Docker (o Docker Desktop desta máquina estava sem re
 7. Backup: `docker exec <contêiner controle> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD`, depois copie para fora do host.
    - As chaves ficam só nas variáveis do Easypanel ou no cofre; sem elas as fotos do backup não abrem.
 
-Restrição: publicar fora da rede corporativa contraria a baseline de cibersegurança. Até a decisão P-10 ([decisoes](decisoes.md)), use o Easypanel externo apenas com dados fictícios.
+Restrição: publicar fora da rede corporativa contraria a baseline de cibersegurança. Até a decisão P23 ([decisões](../decisoes.md)), use o Easypanel externo apenas com dados fictícios.
 

@@ -1,4 +1,4 @@
-"""Hash canônico do conteúdo de um evento (ADR-003). Mesma regra em Kotlin (CanonicalJson.kt)."""
+"""Hash canônico do conteúdo de um evento (ADR-017). Mesma regra em Kotlin (CanonicalJson.kt)."""
 
 import hashlib
 import json

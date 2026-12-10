@@ -19,8 +19,10 @@ Contratos conceituais, sem endpoints implementados; paths são do Maximo Lock, N
 
 Exemplo sintético de evento (sem credenciais):
 ```json
-{"eventId":"00000000-0000-4000-8000-000000000001","cardId":"00000000-0000-4000-8000-000000000002","baseVersion":0,"type":"OPENING_RECORDED","occurredAt":"2026-11-29T09:00:00-03:00","payload":{"serial":"DEMO-0001","type":"ELETRICO","equipmentId":"DEMO-EQUIP","evidenceIds":["DEMO-PHOTO"]}}
+{"eventId":"00000000-0000-4000-8000-000000000001","cardId":"00000000-0000-4000-8000-000000000002","baseVersion":0,"type":"OPENING_RECORDED","occurredAt":"2026-11-29T09:00:00-03:00","recordedAt":"2026-11-29T09:01:12-03:00","grantId":"00000000-0000-4000-8000-000000000003","payload":{"serial":"DEMO-0001","type":"ELETRICO","equipmentId":"DEMO-EQUIP","evidenceIds":["DEMO-PHOTO"]}}
 ```
+
+`occurredAt` é o instante de negócio escrito na ficha. `recordedAt` é o instante em que o aparelho registrou o evento e `grantId` identifica a concessão offline usada. Os dois ficam fora do hash de conteúdo e servem para pôr em quarentena eventos registrados fora da validade da concessão ([ADR-023](adr/ADR-023.md)).
 
 Resposta lógica: eventId, result (accepted/duplicate/conflict/rejected), serverVersion, receivedAt, pendingEvidenceIds e errorCode quando necessário. IDs demo são ilustrativos; IDs reais conforme esquema UUID. Validar JSON, tamanho, tipo, versão e relação cartão/evidência. 401/403 sem acesso; 409 conflito; 422 validação; 429/503 transitórios conforme política. Não logar payload integral. A API não fornece ação de FORCE, energização ou desbloqueio físico.
 

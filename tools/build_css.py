@@ -1,4 +1,4 @@
-"""Bootstrap reprodutível do Tailwind CSS standalone (ADR-007): versão e hash fixos, sem Node/npm/CDN.
+"""Bootstrap reprodutível do Tailwind CSS standalone (ADR-021): versão e hash fixos, sem Node/npm/CDN.
 
 Uso: python tools/build_css.py            (baixa a CLI se ausente, confere SHA-256 e compila)
      python tools/build_css.py --offline  (exige a CLI já provisionada em tools/bin)

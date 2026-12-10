@@ -1,6 +1,6 @@
 # Modelo de dados e dicionário
 
-Modelo lógico em SQLite no servidor (ADR-009) e no mobile. IDs UUID em TEXT; datas de evento com offset e instante UTC, persistir offset/fuso de origem; timestamps servidor UTC. FKs (`foreign_keys=ON`) e índices nas duas bases, migrations testadas. Não armazenar imagens binárias no banco central como padrão.
+Modelo lógico em SQLite no servidor (ADR-025) e no mobile. IDs UUID em TEXT; datas de evento com offset e instante UTC, persistir offset/fuso de origem; timestamps servidor UTC. FKs (`foreign_keys=ON`) e índices nas duas bases, migrations testadas. Não armazenar imagens binárias no banco central como padrão.
 
 | Entidade | Campos principais | Regras |
 |---|---|---|

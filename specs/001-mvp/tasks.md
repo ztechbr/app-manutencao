@@ -8,7 +8,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 | T002 | 0 | Validar modelos e regras por tipo; registrar pendências e gates | T001 | RF07 RF08 RF14 RF15 |
 | T003 | 1 | Inventariar dispositivos e preparar fixtures sintéticas | T001 | RNF01 RNF06 |
 | T004 | 1 | PoC câmera, seletor, SQLite e build Android; registrar ADR | T003 T038 | RF04 RF09 RNF05 RNF06 |
-| T005 | 1 | PoC OCR/HTR/modelo visual exclusivamente no dispositivo Android; métricas D10 e decisão | T003 T038 | RF05 RNF01 RNF05 RNF06 |
+| T005 | 1 | PoC OCR/HTR/modelo visual exclusivamente no dispositivo Android; métricas ADR-008 e decisão | T003 T038 | RF05 RNF01 RNF05 RNF06 |
 | T006 | 2 | Criar domínio, estados, validação, migrations e testes | T004 | RF07 RF08 RF09 RF13 RF14 RNF03 |
 | T007 | 2 | Implementar autenticação, provisionamento e RBAC | T006 | RF01 RF17 RNF02 |
 | T008 | 2 | Implementar cadastros, importação, proposta e validação | T006 T007 | RF02 RF03 RF16 |
@@ -16,7 +16,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 | T010 | 3 | Implementar fluxo simples, formulários, listas, edição e validação manual | T008 T009 | RF06 RF07 RF14 RNF05 |
 | T011 | 3 | Implementar registro de abertura e outbox local durável | T010 | RF07 RF09 RF15 RNF03 |
 | T012 | 3 | Implementar desbloqueio, evidência final, referência OS não verificada | T011 | RF08 RF13 RF15 |
-| T013 | 4 | Provisionar ambiente de homologação Windows com SQLite (ADR-009) | T001 | RNF02 RNF06 RNF07 |
+| T013 | 4 | Provisionar ambiente de homologação Windows com SQLite (ADR-025) | T001 | RNF02 RNF06 RNF07 |
 | T014 | 4 | API, persistência, versionamento, inbox e deduplicação | T006 T007 T013 | RF10 RNF03 |
 | T015 | 4 | Upload protegido de fotos, hash, ACK e recuperação | T009 T014 | RF04 RF10 RNF04 |
 | T016 | 4 | Sincronização cliente, retry, cursor e cache | T011 T014 T015 | RF02 RF09 RF10 RNF03 |
@@ -38,7 +38,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 - [ ] T002 Validar modelos e regras por tipo; registrar pendências e gates
 - [ ] T003 Inventariar dispositivos e preparar fixtures sintéticas
 - [ ] T004 PoC câmera, seletor, SQLite e build Android; registrar ADR
-- [ ] T005 PoC OCR/HTR/modelo visual exclusivamente no dispositivo Android; métricas D10 e decisão
+- [ ] T005 PoC OCR/HTR/modelo visual exclusivamente no dispositivo Android; métricas ADR-008 e decisão
 - [ ] T006 Criar domínio, estados, validação, migrations e testes
 - [ ] T007 Implementar autenticação, provisionamento e RBAC
 - [ ] T008 Implementar cadastros, importação, proposta e validação
@@ -46,7 +46,7 @@ Proposta de backlog, nenhuma tarefa concluída. T001–T023 são MVP; T024–T02
 - [ ] T010 Implementar fluxo simples, formulários, listas, edição e validação manual
 - [ ] T011 Implementar registro de abertura e outbox local durável
 - [ ] T012 Implementar desbloqueio, evidência final, referência OS não verificada
-- [ ] T013 Provisionar ambiente de homologação Windows com SQLite (ADR-009)
+- [ ] T013 Provisionar ambiente de homologação Windows com SQLite (ADR-025)
 - [ ] T014 API, persistência, versionamento, inbox e deduplicação
 - [ ] T015 Upload protegido de fotos, hash, ACK e recuperação
 - [ ] T016 Sincronização cliente, retry, cursor e cache
@@ -64,7 +64,7 @@ Teste correspondente executado e evidenciado, revisão de código, requisito ras
 ## Gates adicionais rc3 (parte de T004, T005, T010, T020 e T021)
 - [ ] Empacotar/provisionar modelo e testar primeira execução offline após instalação autorizada.
 - [ ] Testar latência, UI responsiva, timeout, cancelamento, persistência e ausência de inferência remota.
-- [ ] Conduzir avaliação com profissionais representativos e registrar métricas D10 antes de homologar.
+- [ ] Conduzir avaliação com profissionais representativos e registrar métricas ADR-008 antes de homologar.
 
 ## Gate rc4 (T005/T026/T021)
 - [ ] Provar busca por matrícula textual com zeros, ranking de TAG e nome, homônimos e conflitos, botões e alternativa manual em modo avião.
@@ -73,7 +73,7 @@ Teste correspondente executado e evidenciado, revisão de código, requisito ras
 
 ## Gate rc5
 - [ ] T027 entregue e AT49–56 executados; confirmar níveis e exceções, sugestões offline, filtros e ausência de cascata. T027 integra trabalhos das fases 3–6 e deve anteceder T021; não é dependência de T018 para evitar ciclo.
-- [ ] Validar P12 e métricas D10 antes do piloto.
+- [ ] Validar P12 e métricas ADR-008 antes do piloto.
 
 ## Backlog adicional rc6
 | ID | Fase | Tarefa | Dependências | Requisitos |
@@ -82,7 +82,7 @@ Teste correspondente executado e evidenciado, revisão de código, requisito ras
 | T029 | 5 | Aplicativo web operacional, perfis, formulários, sugestões, imagem inicial/final, eventos idempotentes e conflitos cross-channel | T008 T014 T015 T017 T028 | RF22 RF03 RF06 RF07 RF08 RF10 RF17 RF20 RF21 |
 | T030 | 6 | Integrar worker OCR web isolado, timeout/cancelamento, fallback manual e testes de carga e privacidade | T028 T029 | RF23 RF22 RNF01 RNF02 RNF05 RNF06 |
 
-- [ ] T028: PoC web e ADR; metas D12 e capacidade P13 a aprovar.
+- [ ] T028: PoC web e ADR; metas ADR-011 e capacidade P13 a aprovar.
 - [ ] T029: web operacional e persistência central, sem câmera, mesma regra de domínio.
 - [ ] T030: reconhecimento web interno; AT57–64 executados e mobile sem dependência do worker.
 T021 deve ocorrer após T030 e T027; T023 revisa evidências de ambos canais. Nenhuma tarefa concluída.
@@ -91,7 +91,7 @@ T021 deve ocorrer após T030 e T027; T023 revisa evidências de ambos canais. Ne
 | ID | Tarefa | Depende | Requisitos |
 |---|---|---|---|
 | T031 | Threat model, classificação, matriz zonas/fluxos, políticas internas | T001 | RNF10–14 |
-| T032 | PoC Android/ORT/SQLCipher, release assinado, manifesto modelo, limites D13 | T003 T031 T038 | RNF09 RNF06 |
+| T032 | PoC Android/ORT/SQLCipher, release assinado, manifesto modelo, limites ADR-013 | T003 T031 T038 | RNF09 RNF06 |
 | T033 | MDM, sessão offline, RBAC, criptografia e rotação | T007 T032 | RNF11 RNF12 |
 | T034 | Hardening do proxy/SQL/API/worker, segmentação e teste egress | T013 T031 T030 | RNF10 RNF12 |
 | T035 | SBOM, SCA/SAST, auditoria SIEM, backup/restore e privacidade | T022 T033 T034 | RNF13 |
@@ -111,4 +111,15 @@ T023 depende também de T042. T038 precede criação de código próprio, inclus
 
 ## Critérios rc11 por entrega
 
-T004 inclui captura CameraX e recuperação da tela Compose. T006 inclui DAO Room e migrations sem perda. T014 entrega API FastAPI com contrato versionado e banco SQLite (ADR-009). T016 e T021 exercitam AT101. T018 entrega o painel Streamlit consumindo a API. T029 mantém formulários Jinja2 e conflitos entre canais. T036 inclui AT102. T038 verifica os ADRs antes do bootstrap.
+T004 inclui captura CameraX e recuperação da tela Compose. T006 inclui DAO Room e migrations sem perda. T014 entrega API FastAPI com contrato versionado e banco SQLite (ADR-025). T016 e T021 exercitam AT101. T018 entrega o painel Streamlit consumindo a API. T029 mantém formulários Jinja2 e conflitos entre canais. T036 inclui AT102. T038 verifica os ADRs antes do bootstrap.
+
+## Tarefas da implementação (0.2.0–0.5.0)
+
+Implementadas com dados fictícios; evidências em [registro-tarefas](../../docs/implementacao/registro-tarefas.md). Não autorizam uso industrial.
+
+| ID | Fase | Tarefa | Dependências | Requisitos |
+|---|---|---|---|---|
+| T043 | 6 | Imagens de contêiner por serviço (`controle`, `dashboard`), publicação no Easypanel e `executar.bat` para demonstração local | T013 T018 T039 | RNF18 |
+| T044 | 4 | Tela "Servidor" no Android: validação da origem, teste de conexão, troca segura e endereço padrão do build | T016 T043 | RF24 |
+| T045 | 4 | Senha da TI antes da tela "Servidor" (hash no build, limite de tentativas) | T044 | RF24 |
+| T046 | 0 | Consolidação documental: série única de ADRs (ADR-001–ADR-026), registro DI/P único e spec atualizada | T001 | RNF08 |

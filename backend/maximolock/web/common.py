@@ -1,7 +1,7 @@
 """Base do web operacional Jinja2: sessão por cookie HttpOnly, CSRF em formulário e sugestões top-3.
 
 O ranking roda no servidor com o mesmo contrato (contracts/ranking.md) para não persistir catálogo de
-pessoas no navegador (docs/security.md). Divergência registrada em docs/implementacao/decisoes.md.
+pessoas no navegador (docs/security.md). Decisão registrada no ADR-022 (docs/adr/ADR-022.md).
 """
 
 from pathlib import Path

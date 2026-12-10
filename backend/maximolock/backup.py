@@ -1,6 +1,6 @@
 """Backup/restauração conjunta de banco e evidências (T022, RNF07): manifesto SHA-256 e verificação cruzada.
 
-Banco SQLite (ADR-009): cópia consistente online pela API de backup do sqlite3, conferida com
+Banco SQLite (ADR-025): cópia consistente online pela API de backup do sqlite3, conferida com
 `PRAGMA integrity_check`. Os arquivos de evidência continuam cifrados (chave fora do backup).
 """
 
@@ -92,7 +92,7 @@ def restore(backup: Path, settings: Settings) -> dict[str, int]:
     """Restaura em destino vazio, depois confere evidências referenciadas × arquivos (sem órfãos/ausentes)."""
     manifest = verify(backup)
     if manifest["database"]["kind"] != "sqlite":
-        raise BackupError("formato de backup não suportado (somente SQLite, ADR-009)")
+        raise BackupError("formato de backup não suportado (somente SQLite, ADR-025)")
     _integrity(backup / "database.sqlite")
     db_path = _sqlite_path(settings.database_url)
     if db_path.exists() or (settings.evidence_dir.exists() and any(settings.evidence_dir.iterdir())):

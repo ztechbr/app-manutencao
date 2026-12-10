@@ -1,4 +1,4 @@
-"""Fábrica da aplicação FastAPI: API JSON e web operacional Jinja2 no mesmo serviço (ADR-005)."""
+"""Fábrica da aplicação FastAPI: API JSON e web operacional Jinja2 no mesmo serviço (ADR-019)."""
 
 from pathlib import Path
 

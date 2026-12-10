@@ -1,6 +1,6 @@
 # Stack de referência rc11
 
-Android nativo em Kotlin, Jetpack Compose e MVVM, Room sobre SQLite com SQLCipher, WorkManager, FastAPI em Python, FastAPI com Jinja2 para operações web e Streamlit para o dashboard. O servidor interno mantém Windows Server 2019 com banco central SQLite (ADR-009, substituiu SQL Server Express em 03/12/2026). Selecionar versões suportadas em conjunto com TI e registrar as versões efetivamente ensaiadas.
+Android nativo em Kotlin, Jetpack Compose e MVVM, Room sobre SQLite com SQLCipher, WorkManager, FastAPI em Python, FastAPI com Jinja2 para operações web e Streamlit para o dashboard. O servidor interno mantém Windows Server 2019 com banco central SQLite (ADR-025, substituiu SQL Server Express em 03/12/2026). Selecionar versões suportadas em conjunto com TI e registrar as versões efetivamente ensaiadas.
    
 | Unidade | Dependências candidatas | Evidência antes do piloto |
 |---|---|---|
@@ -13,4 +13,4 @@ Android nativo em Kotlin, Jetpack Compose e MVVM, Room sobre SQLite com SQLCiphe
 
 Versões, SDK mínimo, ABI, driver, capacidade do host e licenças são itens de homologação. Entregar artefatos internos, manifesto de dependências e modelos. Distribuir app por MDM. Inventariar armazenamento, backup e restauração por serviço.
 
-Para estilos de todas as interfaces web, seguir o [ADR-007](adr/ADR-007.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.
+Para estilos de todas as interfaces web, seguir o [ADR-021](adr/ADR-021.md). A CI compila os estilos e inclui os arquivos resultantes nos artefatos.

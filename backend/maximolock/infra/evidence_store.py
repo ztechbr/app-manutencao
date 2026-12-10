@@ -1,4 +1,4 @@
-"""Volume privado de evidências cifradas com AES-256-GCM (ADR-002/ADR-004, RNF12).
+"""Volume privado de evidências cifradas com AES-256-GCM (ADR-016/ADR-018, RNF12).
 
 Formato: b"MLE1" + versão da chave (1 byte) + nonce (12 bytes) + ciphertext||tag.
 Os dados associados vinculam o arquivo ao ID e ao hash do registro. A chave de arquivo é aleatória,
