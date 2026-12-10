@@ -2,6 +2,11 @@
 marp: true
 title: Maximo Lock — um sistema construído com IA e SDD
 paginate: true
+style: |
+  section { font-size: 26px; }
+  section.dense { font-size: 21px; }
+  section.dense table { font-size: 19px; }
+  section.dense pre { font-size: 17px; }
 ---
 
 <!--
@@ -10,6 +15,7 @@ Como usar este arquivo
 - Funciona com Marp (VS Code ou marp-cli), Slidev, Gamma, Google Slides via importação de Markdown e similares.
 - Os comentários HTML como este são notas do apresentador; não aparecem nos slides.
 - Exportar com Marp: npx @marp-team/marp-cli slides/apresentacao.md --pptx  (ou --pdf)
+- O arquivo slides/apresentacao.pptx já foi gerado assim; refaça o comando após editar este Markdown.
 -->
 
 # Maximo Lock
@@ -56,6 +62,8 @@ Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google 
 
 ---
 
+<!-- _class: dense -->
+
 # 2. O produto: três canais
 
 | Canal | Quem usa | O que faz |
@@ -67,6 +75,8 @@ Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google 
 Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no servidor da empresa**.
 
 ---
+
+<!-- _class: dense -->
 
 # 3. Arquitetura
 
@@ -86,6 +96,8 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 - Publicação em contêineres: `DockerFile_controle` (API, web, OCR) e `DockerFile_dashboard`.
 
 ---
+
+<!-- _class: dense -->
 
 # 3. Decisões técnicas principais
 
@@ -111,6 +123,8 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 
 ---
 
+<!-- _class: dense -->
+
 # 4. O kit de desenvolvimento
 
 | Ferramenta | Papel no projeto |
@@ -122,6 +136,8 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 | **Git + GitHub** | Histórico, revisão por diff e rastreio do que a IA fez |
 
 ---
+
+<!-- _class: dense -->
 
 # 4. A constituição: as regras do jogo
 
@@ -173,6 +189,8 @@ Problema + fotos da ficha
 
 ---
 
+<!-- _class: dense -->
+
 # Fase 3 — Iterar no documento (rc1 → rc13)
 
 | Versão | Mudança |
@@ -189,6 +207,8 @@ Problema + fotos da ficha
 
 ---
 
+<!-- _class: dense -->
+
 # Fase 4 — Design de telas com IA
 
 - O Google Stitch gerou o **design system** e **28 protótipos**:
@@ -199,6 +219,8 @@ Problema + fotos da ficha
 - O agente implementou as telas com os **mesmos tokens visuais** (cores, hierarquia, estados).
 
 ---
+
+<!-- _class: dense -->
 
 # Fase 5 — Implementação com agente: `create.md`
 
@@ -235,6 +257,8 @@ Problema + fotos da ficha
 
 ---
 
+<!-- _class: dense -->
+
 # Fase 6 — Atualizações por pedidos curtos
 
 | Pedido ao agente | Resultado |
@@ -250,6 +274,8 @@ Cada pedido = **código + testes + documentação no mesmo commit**.
 
 ---
 
+<!-- _class: dense -->
+
 # Documentação viva e unificada
 
 - **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-026.
@@ -260,6 +286,8 @@ Cada pedido = **código + testes + documentação no mesmo commit**.
 - **Spec atualizada** com o que surgiu na implementação (RF24, RNF18, AT107–AT109).
 
 ---
+
+<!-- _class: dense -->
 
 # Guardrails: os limites dados à IA
 
@@ -285,6 +313,8 @@ Problema → Perguntas (IA) → Respostas (pessoa)
 
 ---
 
+<!-- _class: dense -->
+
 # Estado atual
 
 - **Pronto (dados fictícios)**: API, web, painel, worker OCR e app Android; publicação em contêiner no Easypanel.
@@ -296,6 +326,8 @@ Problema → Perguntas (IA) → Respostas (pessoa)
 - **Futuro**: integração com IBM Maximo e Active Directory.
 
 ---
+
+<!-- _class: dense -->
 
 # Lições para usar IA no desenvolvimento de sistemas
 
