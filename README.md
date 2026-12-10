@@ -186,7 +186,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 
 | Peça | Papel | Onde está |
 |---|---|---|
-| GitHub Spec Kit | Fluxo e estrutura do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência | [speckit-prompts.md](speckit-prompts.md), `.specify/`, `specs/001-mvp/` |
+| GitHub Spec Kit | Fluxo e estrutura do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência | [speckit-prompts.md](docs/speckit-prompts.md), `.specify/`, `specs/001-mvp/` |
 | Assistente de IA (chat) | Redação e revisão iterativa dos documentos do SDD, de rc1 a rc13 | [CHANGELOG.md](CHANGELOG.md) |
 | Google Stitch (design com IA) | Sistema visual e 28 protótipos de telas (19 mobile, 8 web, 1 dashboard) | [docs/stitch/](docs/stitch/), [layout.md](docs/layout.md) |
 | Claude Code (agente de programação) | Leitura do SDD, implementação, testes, ADRs novos e atualizações | [create.md](create.md), histórico do Git |
@@ -232,7 +232,7 @@ Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10
 
 ### 7. Fase 5 — Implementação com agente: o roteiro `create.md`
 
-- O [create.md](create.md) é o "prompt de projeto": lista **45 documentos em ordem de leitura** e **6 passos de construção**.
+- O [create.md](create.md) é o "prompt de projeto": lista **62 documentos em ordem de leitura** (45 na construção do MVP; a lista cresceu com a série completa de ADRs) e **6 passos de construção**.
 - Comando único dado ao Claude Code: *"Leia create.md e execute a implementação descrita nele. Trabalhe nesta pasta e valide cada entrega."*
 - Regras importantes do roteiro:
   - em conflito, **registrar a divergência**, seguir com o trabalho independente e pedir decisão só do ponto bloqueado;
@@ -294,7 +294,7 @@ Problema → Perguntas (IA) → Respostas (pessoa) → Constituição + Spec + T
 
 1. Leia a [constituição](.specify/memory/constitution.md), os [esclarecimentos do solicitante](docs/esclarecimentos.md), as [decisões de arquitetura](docs/adr/README.md) e o [registro de decisões e pendências](docs/decisoes.md).
 2. Revise [especificação](specs/001-mvp/spec.md), [plano](specs/001-mvp/plan.md) e [tarefas](specs/001-mvp/tasks.md).
-3. Use [prompts e instruções](speckit-prompts.md) para iniciar o Spec Kit em repositório privado autorizado. São documentos de entrada, não saída executada do CLI.
+3. Use [prompts e instruções](docs/speckit-prompts.md) para iniciar o Spec Kit em repositório privado autorizado. São documentos de entrada, não saída executada do CLI.
 4. Consulte [referências](docs/referencias.md) e [matriz de rastreabilidade](docs/rastreabilidade.md).
 
 Não copie fotografias reais, nomes, TAGs, endereços internos ou credenciais para repositórios ou agentes externos. Este pacote usa dados sintéticos e não inclui as fotos originais.

@@ -63,7 +63,7 @@ Leia diretamente todos os documentos abaixo na ordem indicada. Os links constitu
 55. [docs/acceptance-tests.md](docs/acceptance-tests.md)
 56. [specs/001-mvp/checklists/requirements.md](specs/001-mvp/checklists/requirements.md)
 57. [specs/001-mvp/checklists/security.md](specs/001-mvp/checklists/security.md)
-58. [speckit-prompts.md](speckit-prompts.md)
+58. [docs/speckit-prompts.md](docs/speckit-prompts.md)
 59. [docs/implementacao/registro-tarefas.md](docs/implementacao/registro-tarefas.md)
 60. [docs/implementacao/operacao.md](docs/implementacao/operacao.md)
 61. [docs/implementacao/evidencia-emulador-2026-12-03.md](docs/implementacao/evidencia-emulador-2026-12-03.md)

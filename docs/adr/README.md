@@ -44,7 +44,7 @@ Sem ADR, por não serem decisões de arquitetura:
 
 | ADR | Documentos de aplicação |
 |---|---|
-| [ADR-001](ADR-001.md) | [constituição](../../.specify/memory/constitution.md), [speckit-prompts](../../speckit-prompts.md), [rastreabilidade](../rastreabilidade.md) |
+| [ADR-001](ADR-001.md) | [constituição](../../.specify/memory/constitution.md), [speckit-prompts](../speckit-prompts.md), [rastreabilidade](../rastreabilidade.md) |
 | [ADR-002](ADR-002.md) | [maximo-integration](../maximo-integration.md), [nr10-compliance](../nr10-compliance.md), [architecture](../architecture.md) |
 | [ADR-003](ADR-003.md) | [data-model](../data-model.md), [spec](../../specs/001-mvp/spec.md) |
 | [ADR-004](ADR-004.md) | [architecture](../architecture.md), [acceptance-tests](../acceptance-tests.md) |
