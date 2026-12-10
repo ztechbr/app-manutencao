@@ -30,6 +30,11 @@
   --spacing-touch-min: 48px;
   --spacing-btn-primary: 56px;
 
+  /* Larguras de cartão com nomes próprios: no Tailwind v4, max-w-md/xl resolveriam para --spacing-md/xl
+     (16/32 px) e espremeriam o conteúdo. Use max-w-form e max-w-panel. */
+  --container-form: 28rem;
+  --container-panel: 36rem;
+
   /* Inter apenas se instalada localmente (sem Google Fonts/CDN); senão, fonte do sistema. */
   --font-body: "Inter", system-ui, "Segoe UI", Roboto, Arial, sans-serif;
 

@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% from "_macros.html" import text, primary %}
 {% block title %}Entrar{% endblock %}
 {% block content %}
-<section class="max-w-md mx-auto bg-surface rounded-lg border border-border p-lg">
+<section class="max-w-form mx-auto bg-surface rounded-lg border border-border p-lg">
   <h1 class="text-headline-lg mb-md">Entrar</h1>
   <form method="post" action="/web/login" class="space-y-md">
     {{ text("login", "Usuário", "", true) }}

@@ -4,7 +4,7 @@
 <h1 class="text-headline-lg mb-md">Registrar DESBLOQUEIO</h1>
 <section class="bg-lock-active-bg rounded-lg border-l-4 border-lock-active p-md mb-md">
   <p class="text-headline-md tabular-nums">{{ card.serial }} · {{ card.tag }}</p><p>{{ TYPE_LABEL.get(card.type, card.type) }} · aberto em {{ card.openedAt }}</p></section>
-<form method="post" action="/web/registro/conferir" class="bg-surface rounded-lg border border-border p-md space-y-md max-w-xl">
+<form method="post" action="/web/registro/conferir" class="bg-surface rounded-lg border border-border p-md space-y-md max-w-panel">
   {{ csrf(actor) }}{{ hidden(values, ["modo", "card", "site", "tipo", "serial"]) }}
   {{ text("solicitante", "Solicitante do DESBLOQUEIO (nome ou matrícula)", "") }}
   {{ text("executor", "Executor (nome ou matrícula)", "") }}

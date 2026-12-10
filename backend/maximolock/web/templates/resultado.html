@@ -2,7 +2,7 @@
 {% block title %}Resultado{% endblock %}
 {% block content %}
 {% set ok = result.result in ("accepted", "duplicate") %}
-<section class="max-w-xl bg-surface rounded-lg border border-border {{ band('neutral' if ok else 'lock') }} p-md space-y-sm" role="status">
+<section class="max-w-panel bg-surface rounded-lg border border-border {{ band('neutral' if ok else 'lock') }} p-md space-y-sm" role="status">
   {% if ok %}
   <h1 class="text-headline-lg">Registro confirmado pelo servidor</h1>
   <p>Versão {{ result.serverVersion }}{% if result.result == "duplicate" %} — envio repetido reconhecido, nada duplicado{% endif %}.</p>
