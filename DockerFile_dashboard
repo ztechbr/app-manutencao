@@ -1,0 +1,40 @@
+# Serviço "dashboard" (ADR-008): painel Streamlit somente leitura, que consulta a API do serviço controle.
+# No Easypanel: Build → Dockerfile, File = DockerFile_dashboard, Build Path = /. Porta 8501, sem volume e sem
+# chaves. Variável obrigatória: MAXIMOLOCK_API_URL=http://<nome interno do serviço controle>:8000
+ARG PYTHON_IMAGE=python:3.14.3-slim-bookworm
+FROM ${PYTHON_IMAGE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app/dashboard \
+    MAXIMOLOCK_SERVICE=dashboard \
+    STREAMLIT_BROWSER_GATHER_USAGE_STATS=false \
+    TZ=America/Sao_Paulo
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends tini tzdata; \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# O painel só precisa de Streamlit e do cliente HTTP (httpx). Versões do pyproject, transitivas pelo lock.
+COPY pyproject.toml requirements.lock.txt ./
+RUN set -eux; \
+    python -c "import tomllib; p = tomllib.load(open('pyproject.toml', 'rb'))['project']; r = [d for d in p['dependencies'] if d.startswith('httpx==')] + p['optional-dependencies']['dashboard']; print('\n'.join(r))" > /tmp/requirements.txt; \
+    pip install -r /tmp/requirements.txt -c requirements.lock.txt; \
+    rm /tmp/requirements.txt
+
+COPY dashboard ./dashboard
+COPY docker/entrypoint.sh docker/healthcheck.py ./docker/
+
+RUN set -eux; \
+    useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin maximolock; \
+    chmod 0755 docker/entrypoint.sh
+USER maximolock
+EXPOSE 8501
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 CMD ["python", "/app/docker/healthcheck.py"]
+ENTRYPOINT ["tini", "--", "/app/docker/entrypoint.sh"]

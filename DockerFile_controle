@@ -1,0 +1,48 @@
+# Serviço "controle" (ADR-008): API FastAPI + web operacional Jinja2 + worker OCR embutido.
+# No Easypanel: Build → Dockerfile, File = DockerFile_controle, Build Path = /. Porta 8000, volume em /data,
+# UMA réplica (SQLite aceita um único processo gravando, ADR-009). Segredos só por variáveis de ambiente.
+ARG PYTHON_IMAGE=python:3.14.3-slim-bookworm
+FROM ${PYTHON_IMAGE}
+
+# WITH_OCR=1 instala o motor ONNX do worker, que só deve ser usado com modelo aprovado (P-01).
+ARG WITH_OCR=0
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app/backend:/app/ocr_worker \
+    MAXIMOLOCK_SERVICE=api \
+    MAXIMOLOCK_DATA_DIR=/data \
+    MAXIMOLOCK_ENV_FILE=/run/secrets/maximolock.env \
+    TZ=America/Sao_Paulo
+
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends tini tzdata; \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Dependências diretas exatas do pyproject (sem Streamlit), transitivas restritas pelo lock validado.
+COPY pyproject.toml requirements.lock.txt ./
+RUN set -eux; \
+    python -c "import os, tomllib; p = tomllib.load(open('pyproject.toml', 'rb'))['project']; r = p['dependencies'] + (p['optional-dependencies']['ocr'] if os.environ.get('WITH_OCR') == '1' else []); print('\n'.join(r))" > /tmp/requirements.txt; \
+    pip install -r /tmp/requirements.txt -c requirements.lock.txt; \
+    rm /tmp/requirements.txt
+
+COPY backend ./backend
+COPY ocr_worker ./ocr_worker
+COPY docker/entrypoint.sh docker/healthcheck.py ./docker/
+
+# Usuário sem privilégios; /data (banco SQLite + evidências cifradas) pertence a ele. Volume em disco local.
+RUN set -eux; \
+    useradd --system --uid 10001 --home-dir /app --shell /usr/sbin/nologin maximolock; \
+    mkdir -p /data; chown maximolock:maximolock /data; chmod 0750 /data; \
+    chmod 0755 docker/entrypoint.sh
+USER maximolock
+VOLUME ["/data"]
+EXPOSE 8000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 CMD ["python", "/app/docker/healthcheck.py"]
+ENTRYPOINT ["tini", "--", "/app/docker/entrypoint.sh"]

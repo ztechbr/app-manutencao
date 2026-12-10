@@ -1,5 +1,11 @@
 # Alterações
 
+## 0.4.0-mvp · 09/12/2026
+- `DockerFile_controle` e `DockerFile_dashboard`: um Dockerfile por serviço para o Easypanel, com o papel fixado na imagem; o painel não carrega mais o backend. README, operação e ADR-008 atualizados. Build ainda não executado (Docker Desktop sem resposta).
+- ADR-010: senha da TI (padrão `TICONFIG$`) antes da tela "Servidor" do app Android; 4 testes unitários.
+- Build debug do Android aceita HTTP para servidor na rede local; release continua só HTTPS.
+- README: seção sobre como a IA apoiou o projeto, em formato de apresentação.
+
 ## 0.3.0-mvp · 03/12/2026
 - ADR-009: banco central do servidor passa de SQL Server Express para SQLite, por decisão do responsável técnico. Constituição, ADR-004 (parcialmente substituído), plano, tarefas, checklists e documentos de apoio emendados (D-15).
 - SQLite de servidor: WAL, `synchronous=FULL`, `busy_timeout`, `foreign_keys` e `BEGIN IMMEDIATE` em toda unidade de trabalho. Corrige perda de atualizações concorrentes que a configuração SQLite anterior permitia.

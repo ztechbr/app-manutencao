@@ -36,14 +36,21 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `mobile/` | App Android Kotlin/Compose (`domain` puro + `app`) |
 | `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) |
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada e guard de linhas |
-| `Dockerfile`, `docker/` | Imagem única dos serviços Python para Docker/Easypanel ([ADR-008](docs/adr/ADR-008.md)) |
+| `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-008](docs/adr/ADR-008.md)). O `Dockerfile` genérico continua para uso local |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
 Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-010](docs/adr/ADR-010.md)).
 
 ## Publicar no Easypanel
 
-Uma imagem única ([ADR-008](docs/adr/ADR-008.md)) atende os serviços. O `Dockerfile` fica na raiz do repositório. O banco é SQLite no volume `/data` ([ADR-009](docs/adr/ADR-009.md)).
+São dois serviços, cada um com seu Dockerfile na raiz do repositório ([ADR-008](docs/adr/ADR-008.md)):
+
+| Serviço | Dockerfile | Conteúdo | Porta | Volume |
+|---|---|---|---|---|
+| `controle` | `DockerFile_controle` | API, web operacional e worker OCR | 8000 | `/data` (banco SQLite e fotos, [ADR-009](docs/adr/ADR-009.md)) |
+| `dashboard` | `DockerFile_dashboard` | Painel Streamlit somente leitura | 8501 | nenhum |
+
+O papel de cada imagem já vem definido nela: não é preciso informar `MAXIMOLOCK_SERVICE`.
 
 > Fora da rede corporativa, use somente dados fictícios até a decisão P-10 da TI ([decisões](docs/implementacao/decisoes.md)).
 
@@ -52,20 +59,21 @@ Uma imagem única ([ADR-008](docs/adr/ADR-008.md)) atende os serviços. O `Docke
 Gere três chaves novas e guarde-as no cofre. Nunca as coloque no Git. Rode um dos comandos abaixo:
 
 ```bash
-docker run --rm <imagem> gen-keys --print
+docker build -f DockerFile_controle -t maximolock-controle .
+docker run --rm maximolock-controle gen-keys --print
 # ou, sem Docker, na raiz do projeto (Git Bash):
 PYTHONPATH=backend .venv/Scripts/python -m maximolock.cli gen-keys --print
 ```
 
 Sem essas chaves, as fotos guardadas e os backups não podem ser lidos. Não as troque depois que houver dados.
 
-### 2. Criar o serviço `api` (App)
+### 2. Criar o serviço `controle` (App)
 
 | Aba | Campo | Valor |
 |---|---|---|
 | Source (GitHub) | Owner / Repository / Branch | `ztechbr` / `app-manutencao` / `main` |
 | Source | Build Path | `/` |
-| Build | Tipo / File | Dockerfile / `Dockerfile` |
+| Build | Tipo / File | Dockerfile / `DockerFile_controle` |
 | Mounts | Volume → Mount Path | `/data` (use *Volume*, não *Bind*) |
 | Domains | Port | `8000` (HTTPS pelo Easypanel) |
 | Deploy | Réplicas | **1** (o SQLite aceita uma instância gravando) |
@@ -76,32 +84,37 @@ Em Environment:
 MAXIMOLOCK_EVIDENCE_KEY=<gerada>
 MAXIMOLOCK_UPLOAD_KEY=<gerada>
 MAXIMOLOCK_GRANT_KEY=<gerada>
-MAXIMOLOCK_SERVICE=api
 MAXIMOLOCK_SEED_PASSWORD=<senha de demonstração, mínimo 10 caracteres>
 ```
 
 `MAXIMOLOCK_SEED_PASSWORD` cria os usuários fictícios `op.demo`, `consulta.demo` e `admin.demo` no primeiro início. Remova essa variável depois. O cookie de sessão já sai como `Secure`; não defina `MAXIMOLOCK_COOKIE_SECURE=false`.
 
-### 3. Criar o serviço `painel` (opcional)
+### 3. Criar o serviço `dashboard` (App, opcional)
 
-Use o mesmo repositório, o mesmo Build Path `/` e o mesmo `Dockerfile`. Esse serviço não usa volume nem chaves. Aponte o domínio para a porta `8501` e defina em Environment:
+| Aba | Campo | Valor |
+|---|---|---|
+| Source (GitHub) | Owner / Repository / Branch | `ztechbr` / `app-manutencao` / `main` |
+| Source | Build Path | `/` |
+| Build | Tipo / File | Dockerfile / `DockerFile_dashboard` |
+| Domains | Port | `8501` (HTTPS pelo Easypanel) |
+
+Esse serviço não usa volume nem chaves. Em Environment:
 
 ```
-MAXIMOLOCK_SERVICE=dashboard
-MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000
+MAXIMOLOCK_API_URL=http://<nome interno do serviço controle>:8000
 ```
 
-O nome interno aparece no Easypanel, normalmente no formato `<projeto>_api`.
+O nome interno aparece no Easypanel, normalmente no formato `<projeto>_controle`.
 
 ### 4. Usar
 
-- Web operacional: `https://<domínio do api>/web`.
-- Painel: `https://<domínio do painel>`.
-- Celular: na tela de login, toque em "Configurar servidor", digite a senha da TI (`TICONFIG$`), informe `https://<domínio do api>` e depois "Testar e salvar".
+- Web operacional: `https://<domínio do controle>/web`.
+- Painel: `https://<domínio do dashboard>`.
+- Celular: na tela de login, toque em "Configurar servidor", digite a senha da TI (`TICONFIG$`), informe `https://<domínio do controle>` e depois "Testar e salvar".
 - Backup:
 
   ```bash
-  docker exec <contêiner api> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD
+  docker exec <contêiner controle> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD
   ```
 
   Depois copie a pasta para fora do servidor.

@@ -98,22 +98,25 @@ docker run -d --name ml-dash --network ml-net -p 127.0.0.1:8501:8501 \
 
 **Easypanel** (passo a passo; a implantação real ainda não foi exercitada):
 
-1. Crie um projeto e um serviço do tipo *App* chamado `api`.
-   - Fonte: repositório GitHub, branch `main`.
-   - Build: *Dockerfile*, caminho `Dockerfile`.
-2. Configure o *Environment* do `api`:
+No Easypanel, cada serviço usa seu próprio Dockerfile, com o papel já fixado na imagem (sem `MAXIMOLOCK_SERVICE`):
+`DockerFile_controle` (API, web e worker OCR; sem Streamlit) e `DockerFile_dashboard` (só Streamlit e httpx; sem
+backend, volume ou chaves). O `Dockerfile` genérico acima continua valendo para uso local. Os dois arquivos ainda
+não foram construídos em Docker (o Docker Desktop desta máquina estava sem resposta em 09/12/2026).
+
+1. Crie um projeto e um serviço do tipo *App* chamado `controle`.
+   - Fonte: repositório GitHub, branch `main`, Build Path `/`.
+   - Build: *Dockerfile*, arquivo `DockerFile_controle`.
+2. Configure o *Environment* do `controle`:
    - as 3 linhas geradas por `gen-keys --print`;
-   - `MAXIMOLOCK_SERVICE=api`;
    - `MAXIMOLOCK_SEED_PASSWORD=<senha>`, só para criar os usuários fictícios; remova depois do primeiro início.
 3. Em *Mounts*, crie um volume montado em `/data`. Use *volume* (nomeado), não *bind mount*, para herdar a permissão do usuário 10001.
 4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica**: o banco SQLite aceita uma única instância gravando (ADR-009).
-5. Crie o serviço `painel` com o mesmo repositório e Dockerfile.
-   - `MAXIMOLOCK_SERVICE=dashboard`.
-   - `MAXIMOLOCK_API_URL=http://<nome interno do serviço api>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_api`.
+5. Crie o serviço `dashboard` com o mesmo repositório e Build Path `/`, arquivo `DockerFile_dashboard`.
+   - `MAXIMOLOCK_API_URL=http://<nome interno do serviço controle>:8000`. O Easypanel mostra esse nome; normalmente é `<projeto>_controle`.
    - Domínio HTTPS na porta `8501`.
    - Sem volume e sem chaves.
-6. No celular: login → "Configurar servidor" → senha da TI (`TICONFIG$`) → `https://<domínio do api>`.
-7. Backup: `docker exec <contêiner api> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD`, depois copie para fora do host.
+6. No celular: login → "Configurar servidor" → senha da TI (`TICONFIG$`) → `https://<domínio do controle>`.
+7. Backup: `docker exec <contêiner controle> /app/docker/entrypoint.sh backup --out /data/backup-AAAAMMDD`, depois copie para fora do host.
    - As chaves ficam só nas variáveis do Easypanel ou no cofre; sem elas as fotos do backup não abrem.
 
 Restrição: publicar fora da rede corporativa contraria a baseline de cibersegurança. Até a decisão P-10 ([decisoes](decisoes.md)), use o Easypanel externo apenas com dados fictícios.
