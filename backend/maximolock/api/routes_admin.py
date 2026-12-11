@@ -3,6 +3,7 @@
 from typing import Any
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import Response
 from sqlalchemy.orm import Session
 
 from maximolock.api.deps import WEB_ONLY, AppContext, ctx, db_session
@@ -44,6 +45,13 @@ async def run_import(kind: str = Form(...), apply: bool = Form(False), file: Upl
     if len(data) > 5 * 1024 * 1024:
         raise HTTPException(413, detail={"errorCode": "ARQUIVO_GRANDE", "message": "limite 5 MB"})
     return imports.import_file(session, actor, kind, file.filename or "", data, apply)
+
+
+@router.get("/admin/exports/{kind}")
+def run_export(kind: str, actor: Actor = Depends(WEB_ONLY), session: Session = Depends(db_session)) -> Response:
+    return Response(imports.export_xlsx(session, actor, kind),
+                    media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    headers={"Content-Disposition": f'attachment; filename="{kind}.xlsx"', "Cache-Control": "no-store"})
 
 
 @router.post("/admin/devices")

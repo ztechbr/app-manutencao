@@ -34,10 +34,19 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `ocr_worker/` | Worker interno de OCR do PC (modelo pendente de aprovação) |
 | `dashboard/` | Painel Streamlit somente leitura |
 | `mobile/` | App Android Kotlin/Compose (`domain` puro + `app`) |
-| `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) |
-| `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada e guard de linhas |
+| `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) e layout da ficha de OCR (`ficha-layout.json`) |
+| `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada, guard de linhas e gerador da ficha modelo (`render_ficha.py`) |
 | `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
+
+### Novidades 0.6.0 (10/12/2026)
+
+- **Exportar e importar cadastros pelo Excel** ([ADR-027](docs/adr/ADR-027.md)). Em `/web/admin` (perfil ADMIN), os botões "Exportar pessoas", "Exportar TAGs" e "Exportar departamentos" baixam um XLSX no mesmo layout da importação, com coluna `id` e células de texto (a matrícula `0099` não vira `99`). Ajuste no Excel e importe o mesmo arquivo: sem marcar "Aplicar" é só prévia. **Se a chave já existir, o registro é atualizado, não duplicado.** A chave é o `id`; sem ele, site + código (departamento), site + TAG (TAG) ou site + código externo/matrícula (pessoa). A coluna `status` aceita `OFICIAL` ou `INATIVO`. Apagar uma linha da planilha não apaga o registro.
+- **PoC de OCR com ficha modelo** (emenda do [ADR-020](docs/adr/ADR-020.md)). Ficha sugerida `ML-ELE-L1` ([imprimível](docs/poc-ficha/ML-ELE-L1.html), [protocolo](docs/poc-ficha/README.md)) com campos fixos, preenchidos à mão em português:
+  - **BLOQUEIO:** NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA (DD/MM/AA), HORA (HH:MM) e NR LACRE;
+  - **SOLICITANDO O DESBLOQUEIO:** SOLICITANTE, ELETRICISTA, DATA e HORA.
+
+  O layout poderá ser alterado depois, **mantendo os mesmos campos**: basta uma nova entrada em [`contracts/ficha-layout.json`](contracts/ficha-layout.json) e `python tools/render_ficha.py`. O reconhecimento em si continua dependendo do modelo aprovado (P17), e o uso da ficha em campo, da aprovação P24.
 
 Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-026](docs/adr/ADR-026.md)).
 
@@ -196,16 +205,16 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 
 - Ponto de partida: o problema da fábrica (registro de bloqueios elétricos, mecânicos e cartões FORCE) e fotos da ficha física.
 - A IA organizou as necessidades em perguntas objetivas. O solicitante respondeu **23 perguntas** ([esclarecimentos](docs/esclarecimentos.md)).
-- Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P01…P23), não suposição.
+- Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P01…P24), não suposição.
 - Privacidade desde o início: as fotos reais e os nomes **não** foram entregues a agentes; o projeto usa só dados sintéticos.
 
 ### 4. Fase 2 — Especificação: constituição, requisitos e testes
 
 - **Constituição** com 11 princípios: segurança industrial acima da automação, perímetro corporativo, revisão humana obrigatória, offline-first, rastreabilidade, código limpo, evolução segura etc.
 - **Especificação** ([spec.md](specs/001-mvp/spec.md)) com requisitos numerados (RF, RNF, RN), **plano** ([plan.md](specs/001-mvp/plan.md)) e **tarefas** ([tasks.md](specs/001-mvp/tasks.md)).
-- **Testes de aceitação** escritos antes do código (AT01–AT105, [acceptance-tests.md](docs/acceptance-tests.md)).
+- **Testes de aceitação** escritos antes do código (AT01–AT105; a implementação acrescentou AT106–AT112, [acceptance-tests.md](docs/acceptance-tests.md)).
 - **Matriz de rastreabilidade** ([rastreabilidade.md](docs/rastreabilidade.md)): cada requisito liga a uma tarefa e a um teste.
-- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-026 da arquitetura e da implementação ([índice](docs/adr/README.md)).
+- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-027 da arquitetura e da implementação ([índice](docs/adr/README.md)).
 
 ### 5. Fase 3 — Iterar a especificação com a IA (rc1 → rc13)
 
@@ -232,7 +241,7 @@ Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10
 
 ### 7. Fase 5 — Implementação com agente: o roteiro `create.md`
 
-- O [create.md](create.md) é o "prompt de projeto": lista **62 documentos em ordem de leitura** (45 na construção do MVP; a lista cresceu com a série completa de ADRs) e **6 passos de construção**.
+- O [create.md](create.md) é o "prompt de projeto": lista **64 documentos em ordem de leitura** (45 na construção do MVP; a lista cresceu com a série completa de ADRs) e **6 passos de construção**.
 - Comando único dado ao Claude Code: *"Leia create.md e execute a implementação descrita nele. Trabalhe nesta pasta e valide cada entrega."*
 - Regras importantes do roteiro:
   - em conflito, **registrar a divergência**, seguir com o trabalho independente e pedir decisão só do ponto bloqueado;
@@ -242,7 +251,7 @@ Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10
 
 ### 8. Como a IA provou o que fez: testes e evidências
 
-- **Testes automatizados**: 81 testes Python, testes de contrato Kotlin com os **mesmos vetores** do Python ([contracts/fixtures](contracts/fixtures/)).
+- **Testes automatizados**: 87 testes Python, testes de contrato Kotlin com os **mesmos vetores** do Python ([contracts/fixtures](contracts/fixtures/)).
 - **Gates de qualidade**: lint (`ruff`), tipos (`mypy` strict), limite de linhas por arquivo, imagem Docker.
 - **Fluxo ponta a ponta no emulador Android**: abertura, foto, modo avião, sincronização, desbloqueio ([evidência](docs/implementacao/evidencia-emulador-2026-12-03.md)).
 - **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado ([registro-tarefas.md](docs/implementacao/registro-tarefas.md)).
@@ -258,8 +267,10 @@ Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou
 | "Publicar no Easypanel com Dockerfile" | [ADR-024](docs/adr/ADR-024.md): imagem única, `executar.bat`, servidor configurável no app |
 | "Trocar SQL Server Express por SQLite" | [ADR-025](docs/adr/ADR-025.md): SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes |
 | "Proteger a configuração do servidor com senha da TI" | [ADR-026](docs/adr/ADR-026.md): o agente confirmou o que já existia e acrescentou só o que faltava |
+| "Exportar as tabelas e reimportar pelo Excel sem duplicar" | [ADR-027](docs/adr/ADR-027.md): exportação XLSX e importação com atualização pela chave |
+| "Criar uma PoC de OCR com uma ficha modelo de campos fixos" | Emenda do [ADR-020](docs/adr/ADR-020.md): ficha `ML-ELE-L1`, contrato de campos e layout versionado |
 
-- Decisões menores (DI-01…DI-09) e pendências (P01…P23) ficam no [registro de decisões](docs/decisoes.md).
+- Decisões menores (DI-01…DI-09) e pendências (P01…P24) ficam no [registro de decisões](docs/decisoes.md).
 - Nenhum ADR é apagado: o novo diz qual decisão substitui ou complementa ([índice](docs/adr/README.md)).
 
 ### 10. Guardrails: os limites dados à IA

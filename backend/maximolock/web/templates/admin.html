@@ -30,15 +30,22 @@
 </section>
 <section class="bg-surface rounded-lg border border-border p-md mb-md"><h2 class="text-headline-md mb-sm">Quarentena ({{ quarantine|length }})</h2>
   <ul class="text-body-md">{% for q in quarantine %}<li>{{ q.receivedAt[:16] }} · {{ q.reason }} · dispositivo {{ q.deviceId or "—" }}</li>{% else %}<li>Nenhum evento em quarentena.</li>{% endfor %}</ul></section>
-<section class="bg-surface rounded-lg border border-border p-md mb-md"><h2 class="text-headline-md mb-sm">Importar cadastros (CSV/XLSX)</h2>
+<section class="bg-surface rounded-lg border border-border p-md mb-md" aria-labelledby="h-cad"><h2 id="h-cad" class="text-headline-md mb-sm">Exportar e importar cadastros (XLSX/CSV)</h2>
+  <p class="text-body-md mb-sm">Exporte a tabela, ajuste no Excel e importe o mesmo arquivo. Registros cuja chave já existe são <strong>atualizados</strong> (não duplicados): coluna <code>id</code> quando preenchida; senão departamentos por site+código, TAGs por site+TAG e pessoas por site+código externo (ou matrícula). Linhas sem <code>id</code> e com chave nova são incluídas. A coluna <code>status</code> aceita OFICIAL ou INATIVO (vazia mantém o atual).</p>
+  <div class="flex flex-wrap gap-sm mb-md">
+    <a href="/web/admin/exportacao?kind=pessoas" class="inline-flex items-center min-h-touch-min rounded border border-primary px-md text-label-md text-primary-dark hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-focus" download>Exportar pessoas</a>
+    <a href="/web/admin/exportacao?kind=tags" class="inline-flex items-center min-h-touch-min rounded border border-primary px-md text-label-md text-primary-dark hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-focus" download>Exportar TAGs</a>
+    <a href="/web/admin/exportacao?kind=departamentos" class="inline-flex items-center min-h-touch-min rounded border border-primary px-md text-label-md text-primary-dark hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-focus" download>Exportar departamentos</a>
+  </div>
   <form method="post" action="/web/admin/importacao" enctype="multipart/form-data" class="flex flex-wrap gap-sm items-end">
     {{ csrf(actor) }}
-    <label><span class="text-label-sm">Tipo</span><select name="kind" class="{{ field }}"><option value="pessoas">Pessoas</option><option value="tags">TAGs</option><option value="departamentos">Departamentos</option></select></label>
-    <label><span class="text-label-sm">Arquivo</span><input type="file" name="arquivo" accept=".csv,.xlsx" class="mt-xs block min-h-touch-min"></label>
+    <label><span class="text-label-sm">Tipo</span><select name="kind" class="{{ field }}">{% for k, label in [("pessoas", "Pessoas"), ("tags", "TAGs"), ("departamentos", "Departamentos")] %}<option value="{{ k }}"{% if import_report and import_report.kind == k %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <label><span class="text-label-sm">Arquivo</span><input type="file" name="arquivo" accept=".csv,.xlsx" required class="mt-xs block min-h-touch-min"></label>
     <label class="flex gap-xs items-center min-h-touch-min"><input type="checkbox" name="apply" class="size-5"> Aplicar (sem marcar = prévia)</label>
     {{ secondary("Enviar") }}
   </form>
-  {% if import_report %}<div class="mt-sm text-body-md" role="status"><p>Linhas lidas: {{ import_report.rows }} · com erro: {{ (import_report.get("errors") or [])|length }} · aplicado: {{ "sim" if import_report.get("applied") else "não" }}</p>
+  {% if import_report %}<div class="mt-sm text-body-md" role="status"><p>{{ "Importação aplicada" if import_report.get("applied") else ("Prévia — nada foi gravado" if not import_report.get("errors") else "Arquivo com erros — nada foi gravado") }}.
+    Linhas lidas: {{ import_report.rows }} · novos: {{ import_report.get("inserted", 0) }} · atualizados: {{ import_report.get("updated", 0) }} · sem alteração: {{ import_report.get("unchanged", 0) }} · com erro: {{ (import_report.get("errors") or [])|length }}</p>
     <ul>{% for e in (import_report.get("errors") or [])[:50] %}<li>Linha {{ e.line }}: {{ e.field }} — {{ e.message }}</li>{% endfor %}</ul></div>{% endif %}
 </section>
 <section class="bg-surface rounded-lg border border-border p-md"><h2 class="text-headline-md mb-sm">Dispositivos</h2>

@@ -154,3 +154,74 @@ def test_import_errors_per_line_and_text_matricula_at02_at41(app_client: TestCli
     op_web = login(app_client, "op.demo", "WEB")
     people = app_client.get("/api/v1/catalogs", headers=op_web["headers"]).json()["items"]["people"]
     assert any(p["matricula"] == "0099" for p in people)
+
+
+def test_export_then_reimport_updates_without_duplicating(app_client: TestClient) -> None:
+    import io
+
+    from openpyxl import load_workbook
+
+    admin = login(app_client, "admin.demo", "WEB")
+    resp = app_client.get("/api/v1/admin/exports/pessoas", headers=admin["headers"])
+    assert resp.status_code == 200 and resp.headers["content-type"].startswith("application/vnd.openxml")
+    wb = load_workbook(io.BytesIO(resp.content))
+    ws = wb.active
+    header = [c.value for c in ws[1]]
+    assert header[:2] == ["id", "site"] and "matricula" in header
+    total = ws.max_row - 1
+    assert total > 0
+    name_col = header.index("nome") + 1
+    ws.cell(row=2, column=name_col, value="Nome Ajustado Excel")
+    ws.append([None, ws.cell(row=2, column=2).value, "EXT-NOVO", "0777", "Pessoa Nova", None, None])
+    buf = io.BytesIO()
+    wb.save(buf)
+
+    def send(apply: bool) -> dict:
+        return app_client.post("/api/v1/admin/imports", headers=admin["headers"],
+                               data={"kind": "pessoas", "apply": str(apply).lower()},
+                               files={"file": ("p.xlsx", buf.getvalue(), "application/octet-stream")}).json()
+
+    preview = send(False)
+    assert preview["errors"] == [] and preview["updated"] == 1 and preview["inserted"] == 1
+    assert preview["unchanged"] == total - 1 and preview["applied"] is False
+    applied = send(True)
+    assert applied["applied"] is True
+    again = send(True)  # reimportar o mesmo arquivo não duplica (exceto a linha sem id cuja chave agora existe)
+    assert again["inserted"] == 0 and again["updated"] == 0
+    after = load_workbook(io.BytesIO(app_client.get("/api/v1/admin/exports/pessoas",
+                                                    headers=admin["headers"]).content)).active
+    names = [r[name_col - 1] for r in after.iter_rows(min_row=2, values_only=True)]
+    assert after.max_row - 1 == total + 1 and "Nome Ajustado Excel" in names
+
+
+def test_import_upsert_by_natural_key_and_duplicates_in_file(app_client: TestClient) -> None:
+    admin = login(app_client, "admin.demo", "WEB")
+
+    def send(kind: str, body: str, apply: bool = True) -> dict:
+        return app_client.post("/api/v1/admin/imports", headers=admin["headers"],
+                               data={"kind": kind, "apply": str(apply).lower()},
+                               files={"file": ("x.csv", body.encode(), "text/csv")}).json()
+
+    first = send("departamentos", "site;codigo;nome\nSITE-DEMO;DX1;Depto X\n")
+    assert first["applied"] and first["inserted"] == 1
+    second = send("departamentos", "site;codigo;nome\nSITE-DEMO;DX1;Depto X renomeado\n")
+    assert second["applied"] and second["inserted"] == 0 and second["updated"] == 1
+    dup = send("departamentos", "site;codigo;nome\nSITE-DEMO;DX2;A\nSITE-DEMO;DX2;B\n")
+    assert dup["applied"] is False and dup["errors"][0]["line"] == 3
+    tags = send("tags", "site;tag;descricao;pai\nSITE-DEMO;Z9;Area Z\nSITE-DEMO;Z9A01;Equip Z;Z9\n")
+    assert tags["applied"] and tags["inserted"] == 2, tags
+    tags2 = send("tags", "site;tag;descricao;pai\nSITE-DEMO;z9a01;Equip Z novo;Z9\n")
+    assert tags2["applied"] and tags2["updated"] == 1 and tags2["inserted"] == 0
+    cycle = send("tags", "site;tag;descricao;pai\nSITE-DEMO;Z9;Area Z;Z9A01\n")
+    assert cycle["applied"] is False and cycle["errors"][0]["field"] == "pai"
+
+
+def test_web_admin_export_download(app_client: TestClient) -> None:
+    from tests.test_web import web_login
+
+    web_login(app_client, "admin.demo")
+    page = app_client.get("/web/admin").text
+    assert "/web/admin/exportacao?kind=tags" in page
+    resp = app_client.get("/web/admin/exportacao", params={"kind": "tags"})
+    assert resp.status_code == 200 and "attachment" in resp.headers["content-disposition"]
+    assert app_client.get("/web/admin/exportacao", params={"kind": "x"}).status_code == 422

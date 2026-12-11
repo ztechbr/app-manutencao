@@ -16,17 +16,17 @@ Os prompts seguintes são para o chat do agente de programação, não para o sh
 
 ## 1. Constituição
 ```text
-/speckit-constitution Preserve os onze princípios, os ADRs (docs/adr, série única ADR-001–ADR-026), a governança e os limites industriais. Marque as decisões ADR-001–ADR-026 e as pendências P01–P23 (docs/decisoes.md) segundo seu status real.
+/speckit-constitution Preserve os onze princípios, os ADRs (docs/adr, série única ADR-001–ADR-027), a governança e os limites industriais. Marque as decisões ADR-001–ADR-027 e as pendências P01–P24 (docs/decisoes.md) segundo seu status real.
 ```
 
 ## 2. Especificação
 ```text
-/speckit-specify Mantenha IDs de requisitos, histórias e aceitação, incluindo RF20–23 e RNF09–17. Especifique Android offline, PC operacional e dashboard de leitura.
+/speckit-specify Mantenha IDs de requisitos, histórias e aceitação, incluindo RF20–26 e RNF09–18. Especifique Android offline, PC operacional e dashboard de leitura.
 ```
 
 ## 3. Esclarecimentos
 ```text
-/speckit-clarify Leia docs/esclarecimentos.md. Não repita as 23 respostas. Priorize pendências P01–P23 de docs/decisoes.md que afetam segurança, permissões, serial, fotos, identidade offline, fuso, critérios de PoC e sincronização. Para cada decisão, proponha opções com impacto, aguarde aprovação e registre no spec. Não invente modelos físicos ou regras operacionais; delimite protótipo sintético e piloto real.
+/speckit-clarify Leia docs/esclarecimentos.md. Não repita as 23 respostas. Priorize pendências P01–P24 de docs/decisoes.md que afetam segurança, permissões, serial, fotos, identidade offline, fuso, critérios de PoC e sincronização. Para cada decisão, proponha opções com impacto, aguarde aprovação e registre no spec. Não invente modelos físicos ou regras operacionais; delimite protótipo sintético e piloto real.
 ```
 
 ## 4. Plano
@@ -98,3 +98,9 @@ Leia os padrões de engenharia e ciclo de atualização. Aplique princípios X/X
 Depois aplicar clarify/plan/checklist/tasks/analyze; implementação somente em branch aprovada, homologação antes de release.
 
 **Terminologia obrigatória rc9:** usar DESBLOQUEIO nas interfaces, documentação e contratos preliminares para os três tipos de cartão. Preservar os IDs e as regras de baixa documental e janela civil.
+
+## Complemento obrigatório 0.6.0 (10/12/2026) — incluir nos prompts acima
+- Constitution/specify: RF25 ([ADR-027](adr/ADR-027.md)) — exportar cadastros em XLSX no layout da importação e, na importação, atualizar quando a chave já existir (`id`, senão chave natural), sem exclusão pela planilha. RF26 ([ADR-020](adr/ADR-020.md), emenda) — ficha modelo de OCR com 13 campos fixos em português (BLOQUEIO: NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA DD/MM/AA, HORA HH:MM, NR LACRE; SOLICITANDO O DESBLOQUEIO: SOLICITANTE, ELETRICISTA, DATA, HORA). O layout pode mudar depois, com os mesmos campos.
+- Clarify/plan: P24 (aprovação da ficha modelo) e P17 (modelo); ler [poc-ficha](poc-ficha/README.md) e `contracts/ficha-layout.json`. Não inventar campos nem trocar o conjunto de campos sem novo ADR.
+- Checklist/tasks/analyze: T047, T048, AT110–112 e matriz; verificar que o OCR devolve as chaves do `fieldSet`, que todos os campos passam por conferência humana e que a importação não duplica nem apaga.
+- Implement/converge: T048 começa pelos marcadores e recortes (sem modelo); reconhecimento só com modelo aprovado. Mudança de layout = nova entrada no JSON + `python tools/render_ficha.py`, sem alterar o reconhecimento.

@@ -20,3 +20,6 @@ Inventariar aparelhos reais, inclusive mais antigo; sugestões de perfil de test
 | Segurança | zero egress do app/OCR observado nos testes, modo avião, arquivos protegidos |
 
 Testar que campos vazios não ganham preenchimento, homônimos e TAGs não confirmam silenciosamente. Reportar CER, top-1/top-3 e acerto confirmado; denominadores explícitos. Não ocultar casos difíceis ou aparelhos reprovados. Se falhar: otimizar recortes, runtime, modelo HTR adaptado ou definir frota homologada; não trocar para OCR remoto mobile. Web usa worker CPU isolado, medir concorrência e p95 ≤5 s proposto; fallback manual. Gate conjunto TI/Manutenção; nenhum benchmark real executado. Referências em referencias.md.
+
+## Ficha modelo (emenda do ADR-020, 10/12/2026)
+A PoC usa a ficha `ML-ELE-L1`, com marcadores nos cantos, um quadrado por caractere nos campos estruturados e 13 campos fixos. O layout pode mudar mantendo os campos. Protocolo, corpus e métricas por campo em [poc-ficha](poc-ficha/README.md); contrato em `contracts/ficha-layout.json`.

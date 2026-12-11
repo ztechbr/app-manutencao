@@ -5,9 +5,9 @@ Fonte única de decisões e pendências do Maximo Lock, da baseline da especific
 | O quê | Onde |
 |---|---|
 | Princípios que prevalecem sobre tudo | [constituição](../.specify/memory/constitution.md) ([ADR-001](adr/ADR-001.md)) |
-| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-026 |
+| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-027 |
 | Decisões menores de implementação | Tabela **DI** abaixo |
-| Pendências que bloqueiam piloto ou produção | Tabela **P** abaixo (série única P01–P23) |
+| Pendências que bloqueiam piloto ou produção | Tabela **P** abaixo (série única P01–P24) |
 | Respostas do solicitante (entrada, não decisão técnica) | [esclarecimentos](esclarecimentos.md) |
 
 Em caso de conflito, a constituição e os requisitos vigentes prevalecem, seguidos do ADR mais recente, que prevalece sobre textos anteriores e sobre o changelog. Nenhuma pendência deve ser inventada por agente.
@@ -39,7 +39,7 @@ As demais decisões da implementação viraram ADR:
 | D-15 | [ADR-025](adr/ADR-025.md) |
 | D-16 | [ADR-026](adr/ADR-026.md) |
 
-## Pendências (P01–P23)
+## Pendências (P01–P24)
 
 Bloqueiam piloto ou produção, não o protótipo com dados fictícios. A situação reflete a implementação 0.5.0-mvp.
 
@@ -68,6 +68,7 @@ Bloqueiam piloto ou produção, não o protótipo com dados fictícios. A situa�
 | P21 | Cadência de vulnerabilidades, matriz de versões, compatibilidade offline, migração, recuperação e critérios de release | TI, Engenharia, Manutenção | Piloto e produção | Aberta |
 | P22 | Licença e empacotamento local da fonte Inter e dos ícones aprovados | TI, Jurídico | Visual final | Fonte do sistema como alternativa (DI-02) |
 | P23 | Onde o Easypanel roda e se API, web e painel podem ficar acessíveis fora da rede corporativa ([ADR-012](adr/ADR-012.md) proíbe publicação externa) | TI (Segurança) | Uso de dados reais fora da intranet | Publicado no Easypanel só com dados fictícios ([ADR-024](adr/ADR-024.md)) |
+| P24 | Aprovação da ficha modelo de OCR (layout `ML-ELE-L1` ou sucessor com os mesmos campos): impressão, formato, material, campos obrigatórios e convivência com as fichas atuais | Manutenção, Segurança | Uso da ficha modelo em campo | Layout proposto e ficha imprimível para a PoC ([ADR-020](adr/ADR-020.md), emenda de 10/12/2026) |
 
 ## Correspondência de identificadores antigos
 

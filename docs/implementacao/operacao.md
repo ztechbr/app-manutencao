@@ -31,13 +31,18 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
   (executar a partir de `dashboard/` para usar `dashboard/.streamlit/config.toml`; em HTTPS informar `MAXIMOLOCK_CA_BUNDLE`).
 - Banco (ADR-025): somente SQLite, em `var/dev.db` por padrão ou `MAXIMOLOCK_DATABASE_URL=sqlite:///<arquivo>`.
   O arquivo fica em disco local (nunca em compartilhamento de rede) e só uma instância da API grava nele.
+- Cadastros pelo Excel (ADR-027): em `/web/admin` (perfil ADMIN), "Exportar pessoas/TAGs/departamentos" baixa um XLSX;
+  ajuste e importe o mesmo arquivo. Sem marcar "Aplicar" é só prévia. Chave existente é atualizada, não duplicada.
+- Ficha modelo da PoC de OCR (ADR-020): `python tools/render_ficha.py` gera `docs/poc-ficha/ML-ELE-L1.html`;
+  imprimir em A5, escala 100%.
 
 ## 2. Gates
 
 ```bash
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash
-.venv/Scripts/python -m pytest                                  # 81 testes, SQLite (inclui concorrência, ADR-025)
+.venv/Scripts/python -m pytest                                  # 87 testes, SQLite (inclui concorrência, ADR-025)
+.venv/Scripts/python tools/render_ficha.py --check              # ficha modelo da PoC igual ao contrato (ADR-020)
 .venv/Scripts/python tools/check_source_lines.py                # requer repositório Git
 ```
 

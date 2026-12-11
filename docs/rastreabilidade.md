@@ -115,10 +115,12 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RNF17 | AT95–99 | Parcial | Alembic sem drift e reexecução segura; migração Room v1→v2 ainda inexistente |
 | Layout | AT103–105 | Parcial | Telas M01–M19 (sem M04 separada) e W01–W08 + admin implementadas com tokens Stitch; revisão visual em aparelho de campo e navegadores homologados pendente |
 
-## Implementação 0.2.0–0.5.0
+## Implementação 0.2.0–0.6.0
 
 | Requisito | Tarefas | Testes | Decisão | Situação |
 |---|---|---|---|---|
 | RF24 | T044 T045 | AT107 AT108 | ADR-024, ADR-026 | `AdminPasswordTest` (4) e `ServerUrlTest` (3) automatizados; troca de servidor exercitada no emulador; desbloqueio por senha no emulador pendente |
 | RNF18 | T043 | AT109 | ADR-024, ADR-025 | Imagem única validada em Docker Desktop (03/12/2026); `controle` publicado no Easypanel a partir do `DockerFile_controle`; build local das duas imagens novas pendente |
 | RNF08 | T046 | AT26 | ADR-001 | Série única ADR-001–ADR-026, registro [decisoes](decisoes.md) e spec consolidados em 09/12/2026 |
+| RF25 | T047 | AT110 | ADR-027 | Exportação XLSX e importação com *upsert* automatizadas (3 testes); exercício na instância publicada pendente |
+| RF26 | T048 | AT111, AT112 | ADR-020 (emenda) | Contrato de campos, ficha `ML-ELE-L1` e gerador com teste (AT111); PoC em aparelho (AT112) planejada, depende de P17 e P24 |

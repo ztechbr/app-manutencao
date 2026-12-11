@@ -23,7 +23,7 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 | ID | Prioridade | Área | Requisito | Aceite observável |
 |---|---|---|---|---|
 | RF01 | P1 | Autenticação | Login próprio e perfis; sessão offline somente provisionada e válida. | Usuário não autorizado é impedido de acessar dados; sessão offline expirada não permite operação. |
-| RF02 | P1 | Cadastros | Importar CSV/Excel e manter pessoas, departamentos/centros de custo e equipamentos via web; cache versionado, incluindo matrícula textual de quatro dígitos quando disponível. | Importação inválida mostra erros por linha sem corromper dados; cache permanece acessível offline. |
+| RF02 | P1 | Cadastros | Importar CSV/Excel e manter pessoas, departamentos/centros de custo e equipamentos via web; cache versionado, incluindo matrícula textual de quatro dígitos quando disponível. | Importação inválida mostra erros por linha sem corromper dados; cache permanece acessível offline. Exportação e atualização pela chave no RF25. |
 | RF03 | P1 | Cadastros provisórios | Criar proposta local de pessoa/TAG/departamento ausente; validar no servidor e mapear ao ID oficial. | Item pendente é rotulado, não vira cadastro oficial nem habilita integração automaticamente. |
 | RF04 | P1 | Captura | Capturar com câmera ou selecionar imagem autorizada; associar evidências inicial e final. | Imagem original privada é preservada com hash e fase correta; falha de captura permite tentar novamente. |
 | RF05 | P1 | Reconhecimento | No mobile, extrair serial impresso e manuscritos exclusivamente no aparelho, com modelo pré-instalado e execução cancelável; cruzar candidatos com o catálogo SQLite sem rede. | Em modo avião e servidor desligado, extrai sugestões; ao falhar, atingir limite de espera ou cancelar, abre edição manual sem perder foto/dados. Nenhuma chamada remota de inferência pelo mobile. |
@@ -69,13 +69,13 @@ P1 = essencial ao MVP, inclusive reconhecimento embarcado mobile e OCR/HTR web; 
 - RN08: offline registra, não aprova; procedimento corporativo fora do software determina permissões físicas. FORCE não executa alterações em equipamentos.
 
 ## Fora do escopo inicial
-Conexão real ao Maximo, aprovação/encerramento real de OS, AD, controle de máquinas e TV não definida. Sem previsão automática de segurança, autorização ou liberação. Exportação pública e APIs externas proibidas.
+Conexão real ao Maximo, aprovação/encerramento real de OS, AD, controle de máquinas e TV não definida. Sem previsão automática de segurança, autorização ou liberação. Exportação pública e APIs externas proibidas; a exportação de cadastros do RF25 é interna, restrita ao ADMIN e auditada.
 
 ## Dependências e pendências
-Pendências P01–P23 em docs/decisoes.md; decisões em docs/adr. Testar com dados sintéticos até autorização. A primeira entrega acadêmica pode demonstrar modelos genéricos de FORCE/mecânico marcados como não homologados; piloto real depende de validação dos modelos e responsabilidades.
+Pendências P01–P24 em docs/decisoes.md; decisões em docs/adr. Testar com dados sintéticos até autorização. A primeira entrega acadêmica pode demonstrar modelos genéricos de FORCE/mecânico marcados como não homologados; piloto real depende de validação dos modelos e responsabilidades.
 
 ## Indicadores de sucesso
-Cobertura de todos os RF01–17 e RF20–23 por testes documentados; zero conflitos críticos abertos antes de piloto; nenhuma transferência externa observada; zero duplicação nos cenários de retry; cálculo correto de janela civil nos testes de fronteira; PoC registra precisão por campo, latência e taxa de correção humana. Metas propostas de adoção, latência e qualidade em docs/mobile-ux-ai.md; ratificar antes da seleção. HTR obrigatório; não aprovar piloto sem validação em Android. Não há resultados de testes nesta versão.
+Cobertura de todos os RF01–17 e RF20–26 por testes documentados; zero conflitos críticos abertos antes de piloto; nenhuma transferência externa observada; zero duplicação nos cenários de retry; cálculo correto de janela civil nos testes de fronteira; PoC registra precisão por campo, latência e taxa de correção humana. Metas propostas de adoção, latência e qualidade em docs/mobile-ux-ai.md; ratificar antes da seleção. HTR obrigatório; não aprovar piloto sem validação em Android. Não há resultados de testes nesta versão.
 
 ## RN09 — Identificação assistida por cadastros (rc4)
 - Matrícula de funcionário: quatro dígitos ASCII, armazenados como texto (`0047` ≠ `47` na persistência). Campo de busca alternativo para solicitante, operador e eletricista, na abertura e no desbloqueio conforme ficha. Não exige alteração da ficha física atual; preenchimento manual ou sugestão quando visível em modelo futuro.
@@ -119,7 +119,7 @@ Princípio IX e baseline prevalecem. Regras RF01–23, dashboard, evidências e 
 
 O mobile Android usa MVVM, Room/SQLCipher e WorkManager. FastAPI confirma o estado central. Streamlit consulta o painel e Jinja2 mantém os comandos web. Aplicam-se os ADR-015 a ADR-020 (rc10) e AT101–102; a série completa, da baseline à implementação, está em docs/adr. O piloto depende de P14 e aprovação das métricas na frota real.
 
-## Requisitos acrescentados na implementação (0.2.0–0.5.0)
+## Requisitos acrescentados na implementação (0.2.0–0.6.0)
 
 Decididos pelo responsável técnico depois da baseline rc13 e incorporados aqui para que spec, ADRs e código digam a mesma coisa.
 
@@ -127,3 +127,5 @@ Decididos pelo responsável técnico depois da baseline rc13 e incorporados aqui
 |---|---|---|---|---|---|
 | RF24 | P1 | Servidor no app Android | Tela "Servidor", aberta pelo login somente após a senha da TI (padrão `TICONFIG$`, só o SHA-256 no build, 5 tentativas e bloqueio de 60 s). Aceita só a origem; HTTPS obrigatório em release. Testa `/api/v1/health` antes de salvar. Troca só sem sessão e sem pendências e apaga os dados do servidor anterior. Sem configuração, vale o endereço do build; no piloto, o endereço vem do MDM (P14). | AT107, AT108 | [ADR-024](../../docs/adr/ADR-024.md), [ADR-026](../../docs/adr/ADR-026.md) |
 | RNF18 | — | Implantação em contêiner | Um Dockerfile por serviço (`DockerFile_controle`: API, web e worker OCR; `DockerFile_dashboard`: painel). Usuário sem privilégio, segredos só por ambiente, banco SQLite e evidências no volume `/data`, uma réplica, healthcheck em loopback. Fora da intranet, apenas dados fictícios (P23). | AT109 | [ADR-024](../../docs/adr/ADR-024.md), [ADR-025](../../docs/adr/ADR-025.md) |
+| RF25 | P1 | Exportação e importação de cadastros | Na administração web, exportar pessoas, TAGs e departamentos em XLSX no layout da importação (coluna `id`, células de texto, só os sites do ADMIN, auditado). Na importação CSV/XLSX, quando a chave já existir, atualizar o registro em vez de duplicar: `id`; senão site+código (departamento), site+TAG (TAG), site+código externo ou matrícula (pessoa). Nova versão e `seq` por registro alterado, `status` OFICIAL/INATIVO opcional, sem exclusão pela planilha. Prévia, erro por linha e aplicação atômica mantidos. | AT110 | [ADR-027](../../docs/adr/ADR-027.md) |
+| RF26 | P1 | Ficha modelo para OCR (PoC) | O reconhecimento usa um conjunto **fixo** de campos manuscritos em português. BLOQUEIO: NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA (DD/MM/AA), HORA (HH:MM), NR LACRE. SOLICITANDO O DESBLOQUEIO: SOLICITANTE, ELETRICISTA, DATA, HORA. O layout é versionado em `contracts/ficha-layout.json` e **poderá ser alterado posteriormente, mantendo os mesmos campos**. Mobile e worker do PC devolvem os campos com as chaves do contrato; todos passam por conferência humana; ano de dois dígitos exige confirmação. | AT111, AT112 | [ADR-020](../../docs/adr/ADR-020.md) (emenda de 10/12/2026) |

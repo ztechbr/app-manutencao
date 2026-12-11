@@ -1,0 +1,48 @@
+{
+  "_doc": "ADR-020 (PoC da ficha). Conjunto de campos FIXO (fieldSet) e layouts VERSIONADOS. Um layout novo pode mudar posicoes, tamanhos e papel, mas deve conter exatamente os mesmos campos do fieldSet. Coordenadas em mm a partir do canto superior esquerdo da pagina; o reconhecimento corrige a perspectiva pelos 4 marcadores. Dados sinteticos.",
+  "fieldSetVersion": 1,
+  "fieldSet": [
+    {"id": "numero_bloqueio", "label": "NÚMERO DO BLOQUEIO", "section": "BLOQUEIO", "domain": "Cartao.serial", "kind": "digits", "pattern": "^[0-9]{1,6}$", "catalog": null, "required": true},
+    {"id": "departamento", "label": "DEPTO", "section": "BLOQUEIO", "domain": "Cartao.departamento_id", "kind": "text", "pattern": null, "catalog": "departamentos", "required": true},
+    {"id": "nome_pessoa", "label": "NOME DA PESSOA", "section": "BLOQUEIO", "domain": "Cartao.solicitante_id", "kind": "text", "pattern": null, "catalog": "pessoas", "required": true},
+    {"id": "tag", "label": "TAG", "section": "BLOQUEIO", "domain": "Cartao.alvo_tag_id", "kind": "tag", "pattern": "^[A-Z0-9]{2,10}$", "catalog": "tags", "required": true},
+    {"id": "operador", "label": "OPERADOR", "section": "BLOQUEIO", "domain": "Cartao.operador_id", "kind": "text", "pattern": null, "catalog": "pessoas", "required": true},
+    {"id": "eletricista", "label": "ELETRICISTA", "section": "BLOQUEIO", "domain": "Cartao.executor_id", "kind": "text", "pattern": null, "catalog": "pessoas", "required": true},
+    {"id": "data", "label": "DATA (DD/MM/AA)", "section": "BLOQUEIO", "domain": "Cartao.instante_abertura (data)", "kind": "date_ddmmaa", "pattern": "^[0-9]{2}/[0-9]{2}/[0-9]{2}$", "catalog": null, "required": true},
+    {"id": "hora", "label": "HORA (HH:MM)", "section": "BLOQUEIO", "domain": "Cartao.instante_abertura (hora)", "kind": "time_hhmm", "pattern": "^[0-9]{2}:[0-9]{2}$", "catalog": null, "required": true},
+    {"id": "nr_lacre", "label": "NR LACRE", "section": "BLOQUEIO", "domain": "Cartao.lacre", "kind": "text", "pattern": null, "catalog": null, "required": false},
+    {"id": "desbloqueio_solicitante", "label": "SOLICITANTE", "section": "SOLICITANDO O DESBLOQUEIO", "domain": "Desbloqueio.solicitante_id", "kind": "text", "pattern": null, "catalog": "pessoas", "required": true},
+    {"id": "desbloqueio_eletricista", "label": "ELETRICISTA", "section": "SOLICITANDO O DESBLOQUEIO", "domain": "Desbloqueio.executor_id", "kind": "text", "pattern": null, "catalog": "pessoas", "required": true},
+    {"id": "desbloqueio_data", "label": "DATA (DD/MM/AA)", "section": "SOLICITANDO O DESBLOQUEIO", "domain": "Desbloqueio.instante_desbloqueio (data)", "kind": "date_ddmmaa", "pattern": "^[0-9]{2}/[0-9]{2}/[0-9]{2}$", "catalog": null, "required": true},
+    {"id": "desbloqueio_hora", "label": "HORA (HH:MM)", "section": "SOLICITANDO O DESBLOQUEIO", "domain": "Desbloqueio.instante_desbloqueio (hora)", "kind": "time_hhmm", "pattern": "^[0-9]{2}:[0-9]{2}$", "catalog": null, "required": true}
+  ],
+  "layouts": [
+    {
+      "code": "ML-ELE-L1",
+      "status": "PROPOSTA_POC",
+      "cardType": "ELETRICO",
+      "title": "CARTÃO DE BLOQUEIO — ELÉTRICO",
+      "page": {"widthMm": 148, "heightMm": 210, "name": "A5 retrato"},
+      "markers": {"sizeMm": 7, "centers": [[10, 10], [138, 10], [10, 200], [138, 200]]},
+      "sections": [
+        {"title": "BLOQUEIO", "bbox": [16, 32, 116, 6]},
+        {"title": "SOLICITANDO O DESBLOQUEIO", "bbox": [16, 152, 116, 6]}
+      ],
+      "fields": [
+        {"id": "numero_bloqueio", "bbox": [16, 46, 60, 10], "input": "comb", "cellGroups": [[16, 60, 6]]},
+        {"id": "nr_lacre", "bbox": [82, 46, 50, 10], "input": "box"},
+        {"id": "departamento", "bbox": [16, 64, 116, 10], "input": "box"},
+        {"id": "nome_pessoa", "bbox": [16, 82, 116, 10], "input": "box"},
+        {"id": "tag", "bbox": [16, 100, 116, 10], "input": "comb", "cellGroups": [[16, 116, 10]]},
+        {"id": "operador", "bbox": [16, 118, 56, 10], "input": "box"},
+        {"id": "eletricista", "bbox": [76, 118, 56, 10], "input": "box"},
+        {"id": "data", "bbox": [16, 136, 64, 10], "input": "comb", "cellGroups": [[16, 18, 2], [39, 18, 2], [62, 18, 2]], "separator": "/"},
+        {"id": "hora", "bbox": [91, 136, 41, 10], "input": "comb", "cellGroups": [[91, 18, 2], [114, 18, 2]], "separator": ":"},
+        {"id": "desbloqueio_solicitante", "bbox": [16, 166, 56, 10], "input": "box"},
+        {"id": "desbloqueio_eletricista", "bbox": [76, 166, 56, 10], "input": "box"},
+        {"id": "desbloqueio_data", "bbox": [16, 184, 64, 10], "input": "comb", "cellGroups": [[16, 18, 2], [39, 18, 2], [62, 18, 2]], "separator": "/"},
+        {"id": "desbloqueio_hora", "bbox": [91, 184, 41, 10], "input": "comb", "cellGroups": [[91, 18, 2], [114, 18, 2]], "separator": ":"}
+      ]
+    }
+  ]
+}

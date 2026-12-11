@@ -59,6 +59,7 @@ Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google 
 - **Funcionar offline** no celular e sincronizar depois.
 - **Mostrar no painel** todos os bloqueios ativos, em destaque, até a baixa confirmada.
 - **Auditar** tudo: correções só por administrador, com justificativa.
+- **Manter cadastros pelo Excel**: exportar, ajustar e reimportar, atualizando sem duplicar.
 
 ---
 
@@ -108,6 +109,8 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 | SQLite no servidor, não SQL Server Express | Implantação simples em um nó | ADR-007 → ADR-025 |
 | Tailwind local, sem CDN e sem Node.js | Intranet sem internet | ADR-021 |
 | Servidor configurável no app, com senha da TI | Trocar o ambiente sem recompilar | ADR-024, ADR-026 |
+| Cadastros pelo Excel com atualização pela chave | Ajustar sem duplicar nem apagar | ADR-027 |
+| Ficha modelo para OCR, campos fixos e layout versionado | Ler manuscrito com mais precisão | ADR-020 (emenda) |
 
 ---
 
@@ -173,7 +176,7 @@ Problema + fotos da ficha
 
 - Entrada: o problema da fábrica, o briefing do solicitante e **4 fotos da ficha física**.
 - A IA transformou as necessidades em **perguntas objetivas**; o solicitante respondeu **23**.
-- Regra para a IA: **não inventar**. O que ficou sem resposta virou **pendência** (P01–P23).
+- Regra para a IA: **não inventar**. O que ficou sem resposta virou **pendência** (P01–P24).
 - Privacidade desde o início: fotos reais e nomes **não** foram entregues a agentes; o projeto usa só **dados sintéticos**.
 
 ---
@@ -181,11 +184,11 @@ Problema + fotos da ficha
 # Fase 2 — Especificação
 
 - **Constituição**: 11 princípios.
-- **Especificação**: requisitos numerados (RF01–RF24, RNF01–RNF18, regras de negócio).
-- **Plano** e **tarefas** (T001–T046).
-- **Testes de aceitação escritos antes do código** (AT01–AT109).
+- **Especificação**: requisitos numerados (RF01–RF26, RNF01–RNF18, regras de negócio).
+- **Plano** e **tarefas** (T001–T048).
+- **Testes de aceitação escritos antes do código** (AT01–AT112).
 - **Matriz de rastreabilidade**: requisito → tarefa → teste.
-- **ADRs**: o *porquê* de cada decisão, numa série única (ADR-001 a ADR-026).
+- **ADRs**: o *porquê* de cada decisão, numa série única (ADR-001 a ADR-027).
 
 ---
 
@@ -249,7 +252,7 @@ Problema + fotos da ficha
 
 # Como a IA provou o que fez
 
-- **81 testes Python** e **12 testes Kotlin** de domínio, com os **mesmos vetores** dos dois lados.
+- **87 testes Python** e **12 testes Kotlin** de domínio, com os **mesmos vetores** dos dois lados.
 - **Gates**: lint (`ruff`), tipos (`mypy --strict`), limite de linhas por arquivo, build do APK, imagem Docker.
 - **Ponta a ponta no emulador**: abertura, foto, modo avião, sincronização, desbloqueio.
 - **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado.
@@ -269,6 +272,8 @@ Problema + fotos da ficha
 | "Proteger a configuração do servidor" | Senha da TI; o agente confirmou o que existia e acrescentou só o que faltava — ADR-026 |
 | "Login web espremido" | Causa: colisão de nomes no Tailwind; correção e emenda no ADR-021 |
 | "Unificar a documentação" | Série única de ADRs, registro único de decisões e pendências |
+| "Exportar as tabelas e reimportar pelo Excel sem duplicar" | Exportação XLSX e *upsert* pela chave — ADR-027 |
+| "PoC de OCR com ficha modelo de campos fixos" | Ficha `ML-ELE-L1`, contrato de campos e layout versionado — emenda do ADR-020 |
 
 Cada pedido = **código + testes + documentação no mesmo commit**.
 
@@ -276,14 +281,58 @@ Cada pedido = **código + testes + documentação no mesmo commit**.
 
 <!-- _class: dense -->
 
+<style scoped>section { font-size: 18px; }</style>
+
+# Atualização 0.6.0 — PoC de OCR com ficha modelo
+
+![bg right:38% contain](img/ficha-ML-ELE-L1.png)
+
+- Ficha **desenhada para o OCR** (layout `ML-ELE-L1`, A5):
+  - 4 marcadores nos cantos → o app acha a ficha e corrige a perspectiva;
+  - **um quadrado por caractere** no número, na TAG, na data e na hora;
+  - `/` e `:` já impressos; instrução "LETRA DE FORMA".
+- **Campos fixos**, à mão e em português:
+  - **BLOQUEIO**: NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA (DD/MM/AA), HORA (HH:MM), NR LACRE;
+  - **SOLICITANDO O DESBLOQUEIO**: SOLICITANTE, ELETRICISTA, DATA, HORA.
+- **O layout pode mudar; os campos, não**: novo layout = nova entrada em `contracts/ficha-layout.json`, sem mudar o reconhecimento.
+- Revisão humana de todos os campos continua obrigatória.
+
+<!-- Nota: o reconhecimento ainda depende do modelo aprovado (P17); a ficha em campo depende da P24. -->
+
+---
+
+<!-- _class: dense -->
+
+# Atualização 0.6.0 — cadastros pelo Excel
+
+```
+Exportar (XLSX) → ajustar no Excel → importar em prévia → aplicar
+```
+
+- **Exportar** pessoas, TAGs e departamentos no mesmo layout da importação, com coluna `id` e células de texto (`0099` continua `0099`).
+- **Importar atualizando**: se a chave já existe, o registro é **atualizado, não duplicado**.
+
+| Cadastro | Chave (sem `id`) |
+|---|---|
+| Departamento | site + código |
+| TAG | site + TAG |
+| Pessoa | site + código externo (ou matrícula) |
+
+- Nova versão por registro alterado, sincronizada aos celulares; auditoria do antes e depois.
+- Apagar a linha **não** apaga o registro: use `status = INATIVO`.
+
+---
+
+<!-- _class: dense -->
+
 # Documentação viva e unificada
 
-- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-026.
+- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-027.
   - ADR-001 a 014: fase de especificação (rc1–rc8).
-  - ADR-015 a 026: arquitetura e implementação.
+  - ADR-015 a 027: arquitetura e implementação.
 - Nenhum ADR é apagado: o novo indica qual substitui (ex.: React Native → Kotlin).
-- **Registro único** de decisões menores (DI-01–DI-09) e pendências (P01–P23).
-- **Spec atualizada** com o que surgiu na implementação (RF24, RNF18, AT107–AT109).
+- **Registro único** de decisões menores (DI-01–DI-09) e pendências (P01–P24).
+- **Spec atualizada** com o que surgiu na implementação (RF24–RF26, RNF18, AT107–AT112).
 
 ---
 
@@ -319,7 +368,8 @@ Problema → Perguntas (IA) → Respostas (pessoa)
 
 - **Pronto (dados fictícios)**: API, web, painel, worker OCR e app Android; publicação em contêiner no Easypanel.
 - **Pendente para o piloto real**:
-  - aprovação do modelo de reconhecimento (PoC com fichas reais, na empresa);
+  - aprovação do modelo de reconhecimento (PoC com a ficha modelo, na empresa — P17);
+  - aprovação da ficha modelo para uso em campo (P24);
   - frota Android e MDM confirmados pela TI (P14);
   - fichas oficiais de cartões mecânico e FORCE;
   - políticas de retenção e autorização.

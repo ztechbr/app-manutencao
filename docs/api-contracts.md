@@ -16,6 +16,7 @@ Contratos conceituais, sem endpoints implementados; paths são do Maximo Lock, N
 | POST /api/v1/admin/catalog-decisions | Aprovar/rejeitar/mapear proposta |
 | POST /api/v1/admin/conflict-decisions | Resolver conflito com justificativa |
 | POST /api/v1/admin/imports | CSV/Excel validado, relatório e confirmação |
+| GET /api/v1/admin/exports/{kind} | XLSX (pessoas, tags, departamentos) no layout da importação, com coluna `id`; reimportação faz upsert pela chave |
 
 Exemplo sintético de evento (sem credenciais):
 ```json

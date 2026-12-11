@@ -1,4 +1,4 @@
-"""Administração web: cadastros provisórios, conflitos, quarentena, importação e dispositivos (somente ADMIN)."""
+"""Administração web: provisórios, conflitos, quarentena, importação/exportação e dispositivos (somente ADMIN)."""
 
 from typing import Any
 
@@ -19,6 +19,7 @@ from maximolock.web.common import check_csrf, redirect, render, web_actor
 router = APIRouter(prefix="/web/admin")
 ADMIN = (Role.ADMIN,)
 IMPORT_LIMIT = 5 * 1024 * 1024
+XLSX_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
 def _page(request: Request, session: Session, actor: Actor, status_code: int = 200, **extra: Any) -> Response:
@@ -81,6 +82,20 @@ async def run_import(request: Request, session: Session = Depends(db_session)) -
         session.rollback()
         return _page(request, session, actor, 422, error=exc.message)
     return _page(request, session, actor, import_report=report)
+
+
+@router.get("/exportacao")
+def run_export(request: Request, kind: str = "", session: Session = Depends(db_session)) -> Response:
+    """XLSX no mesmo layout da importação (com coluna id), para ajuste no Excel e reimportação."""
+    actor = web_actor(request, session, ADMIN)
+    try:
+        data = imports.export_xlsx(session, actor, kind)
+    except DomainError as exc:
+        session.rollback()
+        return _page(request, session, actor, 422, error=exc.message)
+    return Response(data, media_type=XLSX_TYPE,
+                    headers={"Content-Disposition": f'attachment; filename="{kind}.xlsx"',
+                             "Cache-Control": "no-store"})
 
 
 @router.post("/dispositivos")

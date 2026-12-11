@@ -11,7 +11,7 @@ Modelo lógico em SQLite no servidor (ADR-025) e no mobile. IDs UUID em TEXT; da
 | Pessoa | id, codigo_externo, matricula (texto de 4 dígitos, nullable para legado/provisório), nome, papeis, departamento_id, status, versao | Nomes não são identificadores únicos; matrícula com escopo de unicidade a homologar |
 | AlvoTAG (evolução do cadastro Equipamento) | id, site_id, tag, tag_busca, nivel, pai_id nullable, descricao, assetnum_externo nullable, location_externa nullable, status, versao | AREA/EQUIPAMENTO/DISPOSITIVO; referência pai validada, códigos originais preservados; exceção provisória sem pai confirmado |
 | PropostaCadastro | id, tipo, valor, criado_por, status, id_oficial, motivo_decisao | PENDENTE/APROVADA/REJEITADA; resolução auditada |
-| ModeloFicha | id, tipo, versao, esquema_campos, homologado | Elétrico observado; mecânico/FORCE pendentes |
+| ModeloFicha | id, tipo, versao, esquema_campos, homologado | Elétrico observado; mecânico/FORCE pendentes. Para o OCR, campos fixos e layouts versionados em `contracts/ficha-layout.json` (ADR-020) |
 | Cartao | id, tipo, serial, site_id, serie, modelo_id, departamento_id, centro_custo_id, solicitante_id, alvo_tag_id, operador_id, executor_id, instante_abertura, lacre, descricao_servico, local_servico, procedimento_ref, estado_doc, versao, criado_por | Unicidade proposta (site,tipo,serie,serial); lacre nullable; campos aplicáveis conforme modelo |
 | Desbloqueio | id, cartao_id, solicitante_id, executor_id, instante_desbloqueio, registrado_por, observacao | Um desbloqueio efetivo por cartão; correção versionada; instante >= abertura |
 | Evidencia | id, cartao_id, fase, tipo_mime, tamanho, hash_sha256, chave_arquivo, capturado_em, origem, estado, versao | INICIAL/FINAL; original privado, derivadas separadas; revisão não sobrescreve original |
@@ -37,6 +37,8 @@ Modelo lógico em SQLite no servidor (ADR-025) e no mobile. IDs UUID em TEXT; da
 | Desbloqueio — ELETRICISTA | Desbloqueio.executor_id |
 | Desbloqueio — DATA / HORA | instante_desbloqueio |
 
+A ficha modelo da PoC de OCR ([poc-ficha](poc-ficha/README.md), layout `ML-ELE-L1`) usa estes mesmos campos com os rótulos NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA (DD/MM/AA), HORA (HH:MM) e NR LACRE; no desbloqueio, SOLICITANTE, ELETRICISTA, DATA e HORA. O layout pode mudar; os campos, não (ADR-020).
+
 Preservar snapshot de rótulos/códigos utilizados no evento para histórico mesmo se cadastro mudar. Não inferir ano de data manuscrita pelo ano de impressão. Datas inválidas não confirmam evento. Nome ambíguo exige escolha explícita. Campos específicos FORCE (motivo, responsáveis, autorização, prazo) são candidatos; validar formulário oficial. Modelo mecânico também pendente.
 
 ## Estados independentes
@@ -53,7 +55,7 @@ Cartao por chave serial, alvo TAG e estado; desbloqueio por instante; eventos po
 A projeção usa tipo, estado documental, instante efetivo de desbloqueio e confirmação de baixa documental no servidor (incluindo evidência final válida). A confirmação deve ser rastreável por evento/versão e instante de recebimento ou conclusão; não confundir com `ReferenciaOS.status`. A classificação visual não é estado físico nem precisa ser persistida: deriva da confirmação e do calendário corporativo a cada consulta. Baixa pendente ou conflito impeditivo conserva o último estado central ativo. Índice de desbloqueio por instante e de cartão por estado apoia a consulta; histórico não sofre exclusão pela janela de exibição.
 
 ## Índices e matrícula (rc4)
-Matrícula deve ser TEXT nos bancos SQLite (servidor e mobile); validar exatamente quatro dígitos ASCII e preservar zeros à esquerda na importação/exportação. Planilhas com valor numérico ou comprimento inesperado exigem regra de importação aprovada ou correção explícita; não preencher zeros por suposição. Permitir NULL quando não fornecida em cadastro legado/provisório. Identidade interna por UUID e código oficial mapeado; escopo/duplicidade de matrícula precisa ser validado com RH/Maximo. Não presumir que matrícula seja credencial de login ou autorização.
+Matrícula deve ser TEXT nos bancos SQLite (servidor e mobile); validar exatamente quatro dígitos ASCII e preservar zeros à esquerda na importação/exportação. Planilhas com valor numérico ou comprimento inesperado exigem regra de importação aprovada ou correção explícita; não preencher zeros por suposição. A exportação XLSX formata as células como texto e a importação atualiza o registro quando a chave já existe (ADR-027). Permitir NULL quando não fornecida em cadastro legado/provisório. Identidade interna por UUID e código oficial mapeado; escopo/duplicidade de matrícula precisa ser validado com RH/Maximo. Não presumir que matrícula seja credencial de login ou autorização.
 Indexar matrícula, TAG/site, nomes normalizados, departamento e centro de custo; manter valores originais para exibição. Índices de busca derivados podem ser reconstruídos atomicamente após delta. Registrar escolha e snapshots necessários, sem persistir a lista completa de candidatos por padrão. Proposta de pessoa pode conter nome e matrícula informada, sem virar identidade oficial automaticamente.
 
 ## Hierarquia rc5

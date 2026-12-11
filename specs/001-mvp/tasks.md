@@ -113,7 +113,7 @@ T023 depende também de T042. T038 precede criação de código próprio, inclus
 
 T004 inclui captura CameraX e recuperação da tela Compose. T006 inclui DAO Room e migrations sem perda. T014 entrega API FastAPI com contrato versionado e banco SQLite (ADR-025). T016 e T021 exercitam AT101. T018 entrega o painel Streamlit consumindo a API. T029 mantém formulários Jinja2 e conflitos entre canais. T036 inclui AT102. T038 verifica os ADRs antes do bootstrap.
 
-## Tarefas da implementação (0.2.0–0.5.0)
+## Tarefas da implementação (0.2.0–0.6.0)
 
 Implementadas com dados fictícios; evidências em [registro-tarefas](../../docs/implementacao/registro-tarefas.md). Não autorizam uso industrial.
 
@@ -123,3 +123,7 @@ Implementadas com dados fictícios; evidências em [registro-tarefas](../../docs
 | T044 | 4 | Tela "Servidor" no Android: validação da origem, teste de conexão, troca segura e endereço padrão do build | T016 T043 | RF24 |
 | T045 | 4 | Senha da TI antes da tela "Servidor" (hash no build, limite de tentativas) | T044 | RF24 |
 | T046 | 0 | Consolidação documental: série única de ADRs (ADR-001–ADR-026), registro DI/P único e spec atualizada | T001 | RNF08 |
+| T047 | 2 | Exportação XLSX de cadastros e importação com *upsert* pela chave na administração web e na API ([ADR-027](../../docs/adr/ADR-027.md)) | T008 T019 | RF02 RF25 |
+| T048 | 1 | PoC de OCR com ficha modelo: contrato de campos e layout, ficha imprimível, localização por marcadores, recorte por campo, reconhecimento com alfabeto restrito, uso de todos os campos na conferência (mobile e worker), corpus e métricas por campo ([ADR-020](../../docs/adr/ADR-020.md), [poc-ficha](../../docs/poc-ficha/README.md)) | T003 T005 T026 | RF05 RF06 RF23 RF26 |
+
+T048 começa pelo que não depende do modelo (contrato, ficha, marcadores e recortes). O reconhecimento e as métricas dependem de P17, e o uso da ficha em campo depende de P24. T005 e T020 passam a usar o contrato da ficha; T048 não substitui os gates do ADR-008.

@@ -27,13 +27,14 @@ Ratificação operacional e evidências de piloto continuam pendentes. Um ADR no
 | rc10 | [ADR-017](ADR-017.md) | Protocolo offline e concorrência | Vigente; emendada pelo ADR-023 |
 | rc10 | [ADR-018](ADR-018.md) | API transacional Python | Vigente; banco substituído pelo ADR-025 |
 | rc10–rc11 | [ADR-019](ADR-019.md) | Web operacional e dashboard | Vigente |
-| rc10 | [ADR-020](ADR-020.md) | Inferência embarcada e worker do PC | Vigente; modelo pendente (P17) |
+| rc10 | [ADR-020](ADR-020.md) | Inferência embarcada e worker do PC | Vigente; modelo pendente (P17); emendada em 10/12/2026 com a PoC da ficha modelo |
 | rc13 | [ADR-021](ADR-021.md) | Tailwind CSS nas interfaces fora do Android | Vigente; larguras emendadas em 09/12/2026 |
 | 0.1.0 · 03/12/2026 | [ADR-022](ADR-022.md) | Ranking de sugestões do web executado no servidor | Vigente |
 | 0.1.0 · 03/12/2026 | [ADR-023](ADR-023.md) | Instante de registro no aparelho no envelope de eventos | Vigente |
 | 0.2.0 · 03/12/2026 | [ADR-024](ADR-024.md) | Implantação em contêiner (Easypanel) | Demonstração; um Dockerfile por serviço desde 09/12/2026 |
 | 0.3.0 · 03/12/2026 | [ADR-025](ADR-025.md) | SQLite como banco central do servidor | Vigente |
 | 0.4.0 · 08/12/2026 | [ADR-026](ADR-026.md) | Configuração do servidor no app protegida por senha da TI | Vigente |
+| 0.6.0 · 10/12/2026 | [ADR-027](ADR-027.md) | Exportação e importação de cadastros com atualização pela chave | Vigente |
 
 Sem ADR, por não serem decisões de arquitetura:
 - rc9: terminologia **DESBLOQUEIO** (constituição);
@@ -63,13 +64,14 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-017](ADR-017.md) | [sync](../sync.md), [api-contracts](../api-contracts.md) |
 | [ADR-018](ADR-018.md) | [architecture](../architecture.md), [api-contracts](../api-contracts.md) |
 | [ADR-019](ADR-019.md) | [web-app](../web-app.md), [layout](../layout.md) |
-| [ADR-020](ADR-020.md) | [ai-embedded-limits](../ai-embedded-limits.md), [mobile-ux-ai](../mobile-ux-ai.md) |
+| [ADR-020](ADR-020.md) | [ai-embedded-limits](../ai-embedded-limits.md), [mobile-ux-ai](../mobile-ux-ai.md), [poc-ficha](../poc-ficha/README.md), [data-model](../data-model.md) |
 | [ADR-021](ADR-021.md) | [layout](../layout.md), [engineering-standards](../engineering-standards.md), [update-lifecycle](../update-lifecycle.md) |
 | [ADR-022](ADR-022.md) | [web-app](../web-app.md), [ranking](../../contracts/ranking.md), [security](../security.md) |
 | [ADR-023](ADR-023.md) | [api-contracts](../api-contracts.md), [sync](../sync.md) |
 | [ADR-024](ADR-024.md) | [architecture](../architecture.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
 | [ADR-025](ADR-025.md) | [architecture](../architecture.md), [data-model](../data-model.md), [technology-stack](../technology-stack.md), [cybersecurity-baseline](../cybersecurity-baseline.md) |
 | [ADR-026](ADR-026.md) | [mobile-ux-ai](../mobile-ux-ai.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
+| [ADR-027](ADR-027.md) | [api-contracts](../api-contracts.md), [data-model](../data-model.md), [operacao](../implementacao/operacao.md) |
 
 ## Implementação sintética
 
@@ -84,11 +86,12 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-017](ADR-017.md) | `SyncEngine.kt`, `SyncWorker.kt`, `backend/maximolock/services/sync.py` | Outbox, inbox idempotente, cursor; `recordedAt` ([ADR-023](ADR-023.md)) |
 | [ADR-018](ADR-018.md) | `backend/maximolock/api`, `backend/migrations` | FastAPI + SQLAlchemy/Alembic; banco SQLite desde o ADR-025 (SQL Server 2022 testado até a 0.2.0 e removido) |
 | [ADR-019](ADR-019.md) | `backend/maximolock/web`, `dashboard/maximolock_dash` | Jinja2 sem JavaScript próprio (DI-07); Streamlit via API; ranking web no servidor ([ADR-022](ADR-022.md)) |
-| [ADR-020](ADR-020.md) | `Recognizer.kt`, `ocr_worker/maximolock_ocr` | Portas, timeout e cancelamento; modelo pendente (P17) |
+| [ADR-020](ADR-020.md) | `Recognizer.kt`, `ocr_worker/maximolock_ocr`, `contracts/ficha-layout.json`, `tools/render_ficha.py` | Portas, timeout e cancelamento; modelo pendente (P17). Ficha modelo `ML-ELE-L1` e contrato de campos com teste (`test_ficha_layout.py`); reconhecimento por campo ainda não implementado (T048) |
 | [ADR-021](ADR-021.md) | `assets/*.css`, `tools/build_css.py` | Tailwind v4.3.5 standalone, SHA-256 fixado; prevalece sobre o ADR-019 quanto à compilação (DI-01) |
 | [ADR-024](ADR-024.md) | `DockerFile_controle`, `DockerFile_dashboard`, `docker/`, `executar.bat`, `ServerConfig.kt`, `ServerUrl.kt` | `controle` publicado no Easypanel; troca de servidor validada no emulador; exposição externa só com dados fictícios (P23) |
 | [ADR-025](ADR-025.md) | `backend/maximolock/infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | SQLite exclusivo; WAL, `synchronous=FULL`, `BEGIN IMMEDIATE`; concorrência e backup com `integrity_check` testados |
 | [ADR-026](ADR-026.md) | `AdminPassword.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | Senha da TI (SHA-256 no build, padrão `TICONFIG$`) antes da tela Servidor; 4 testes unitários; emulador pendente |
+| [ADR-027](ADR-027.md) | `services/imports.py`, `web/routes_admin_web.py`, `api/routes_admin.py`, `templates/admin.html` | Exportação XLSX e importação com *upsert* pela chave; 3 testes automatizados |
 
 ## Renumeração de 09/12/2026
 
