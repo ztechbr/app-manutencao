@@ -1,4 +1,4 @@
-"""Administração web: provisórios, conflitos, quarentena, importação/exportação e dispositivos (somente ADMIN)."""
+"""Administração web: provisórios, conflitos, quarentena, cadastros, dispositivos e usuários (somente ADMIN)."""
 
 from typing import Any
 
@@ -12,7 +12,7 @@ from maximolock.api.deps import AppContext, ctx, db_session
 from maximolock.domain.enums import Role
 from maximolock.domain.errors import DomainError
 from maximolock.infra.models_catalog import Device, User
-from maximolock.services import admin, auth, catalog, imports
+from maximolock.services import admin, auth, catalog, imports, users
 from maximolock.services.common import Actor, audit, new_id
 from maximolock.web.common import check_csrf, redirect, render, web_actor
 
@@ -124,3 +124,64 @@ async def revoke(request: Request, session: Session = Depends(db_session)) -> Re
         session.rollback()
         return _page(request, session, actor, 422, error=exc.message)
     return redirect("/web/admin")
+
+
+def _users_page(request: Request, session: Session, actor: Actor, status_code: int = 200,
+                **extra: Any) -> Response:
+    return render(request, "usuarios.html", actor, status_code, users=users.list_users(session, actor),
+                  sites=users.list_sites(session, actor), roles=[r.value for r in Role], **extra)
+
+
+@router.get("/usuarios")
+def users_page(request: Request, session: Session = Depends(db_session)) -> Response:
+    return _users_page(request, session, web_actor(request, session, ADMIN))
+
+
+@router.post("/usuarios")
+async def create_user(request: Request, session: Session = Depends(db_session)) -> Response:
+    actor = web_actor(request, session, ADMIN)
+    form = await request.form()
+    check_csrf(actor, str(form.get("csrf")))
+    login = str(form.get("login") or "")
+    if str(form.get("password") or "") != str(form.get("confirm") or ""):
+        return _users_page(request, session, actor, 422, error="A confirmação não confere com a senha.",
+                           draft={"login": login, "displayName": form.get("displayName") or ""})
+    try:
+        created = users.create_user(session, actor, login, str(form.get("displayName") or ""),
+                                    str(form.get("role") or ""), [str(s) for s in form.getlist("sites")],
+                                    str(form.get("password") or ""))
+    except DomainError as exc:
+        session.rollback()
+        return _users_page(request, session, actor, 422, error=exc.message,
+                           draft={"login": login, "displayName": form.get("displayName") or ""})
+    return _users_page(request, session, actor, notice=f"Usuário {created['login']} criado.")
+
+
+@router.post("/usuarios/editar")
+async def update_user(request: Request, session: Session = Depends(db_session)) -> Response:
+    actor = web_actor(request, session, ADMIN)
+    form = await request.form()
+    check_csrf(actor, str(form.get("csrf")))
+    try:
+        updated = users.update_user(session, actor, str(form.get("id") or ""), str(form.get("displayName") or ""),
+                                    str(form.get("role") or ""), form.get("active") == "on",
+                                    [str(s) for s in form.getlist("sites")])
+    except DomainError as exc:
+        session.rollback()
+        return _users_page(request, session, actor, 422, error=exc.message)
+    return _users_page(request, session, actor, notice=f"Usuário {updated['login']} atualizado.")
+
+
+@router.post("/usuarios/senha")
+async def reset_password(request: Request, session: Session = Depends(db_session)) -> Response:
+    actor = web_actor(request, session, ADMIN)
+    form = await request.form()
+    check_csrf(actor, str(form.get("csrf")))
+    if str(form.get("password") or "") != str(form.get("confirm") or ""):
+        return _users_page(request, session, actor, 422, error="A confirmação não confere com a senha.")
+    try:
+        users.reset_password(session, actor, str(form.get("id") or ""), str(form.get("password") or ""))
+    except DomainError as exc:
+        session.rollback()
+        return _users_page(request, session, actor, 422, error=exc.message)
+    return _users_page(request, session, actor, notice="Senha redefinida; as sessões do usuário foram encerradas.")

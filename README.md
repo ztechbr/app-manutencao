@@ -39,6 +39,10 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
 
+### Novidades 0.7.0 (10/12/2026)
+
+- **Usuários e senhas pela administração web** ([ADR-028](docs/adr/ADR-028.md)). Menu "Usuários" (`/web/admin/usuarios`, perfil ADMIN): criar usuário (login, nome, perfil, unidades e senha), editar nome, perfil, unidades e ativo, e redefinir senha, o que também desbloqueia a conta. Senha de 10 a 128 caracteres com letras e números, sem conter o login, gravada só em hash Argon2id. Mudar acesso ou senha encerra as sessões do usuário. O administrador não desativa nem rebaixa a si mesmo, e sempre resta um ADMIN ativo. Não há exclusão: desative o usuário.
+
 ### Novidades 0.6.0 (10/12/2026)
 
 - **Exportar e importar cadastros pelo Excel** ([ADR-027](docs/adr/ADR-027.md)). Em `/web/admin` (perfil ADMIN), os botões "Exportar pessoas", "Exportar TAGs" e "Exportar departamentos" baixam um XLSX no mesmo layout da importação, com coluna `id` e células de texto (a matrícula `0099` não vira `99`). Ajuste no Excel e importe o mesmo arquivo: sem marcar "Aplicar" é só prévia. **Se a chave já existir, o registro é atualizado, não duplicado.** A chave é o `id`; sem ele, site + código (departamento), site + TAG (TAG) ou site + código externo/matrícula (pessoa). A coluna `status` aceita `OFICIAL` ou `INATIVO`. Apagar uma linha da planilha não apaga o registro.
@@ -212,9 +216,9 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 
 - **Constituição** com 11 princípios: segurança industrial acima da automação, perímetro corporativo, revisão humana obrigatória, offline-first, rastreabilidade, código limpo, evolução segura etc.
 - **Especificação** ([spec.md](specs/001-mvp/spec.md)) com requisitos numerados (RF, RNF, RN), **plano** ([plan.md](specs/001-mvp/plan.md)) e **tarefas** ([tasks.md](specs/001-mvp/tasks.md)).
-- **Testes de aceitação** escritos antes do código (AT01–AT105; a implementação acrescentou AT106–AT112, [acceptance-tests.md](docs/acceptance-tests.md)).
+- **Testes de aceitação** escritos antes do código (AT01–AT105; a implementação acrescentou AT106–AT115, [acceptance-tests.md](docs/acceptance-tests.md)).
 - **Matriz de rastreabilidade** ([rastreabilidade.md](docs/rastreabilidade.md)): cada requisito liga a uma tarefa e a um teste.
-- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-027 da arquitetura e da implementação ([índice](docs/adr/README.md)).
+- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-028 da arquitetura e da implementação ([índice](docs/adr/README.md)).
 
 ### 5. Fase 3 — Iterar a especificação com a IA (rc1 → rc13)
 
@@ -241,7 +245,7 @@ Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10
 
 ### 7. Fase 5 — Implementação com agente: o roteiro `create.md`
 
-- O [create.md](create.md) é o "prompt de projeto": lista **64 documentos em ordem de leitura** (45 na construção do MVP; a lista cresceu com a série completa de ADRs) e **6 passos de construção**.
+- O [create.md](create.md) é o "prompt de projeto": lista **65 documentos em ordem de leitura** (45 na construção do MVP; a lista cresceu com a série completa de ADRs) e **6 passos de construção**.
 - Comando único dado ao Claude Code: *"Leia create.md e execute a implementação descrita nele. Trabalhe nesta pasta e valide cada entrega."*
 - Regras importantes do roteiro:
   - em conflito, **registrar a divergência**, seguir com o trabalho independente e pedir decisão só do ponto bloqueado;
@@ -251,7 +255,7 @@ Lição: **mudar de ideia no documento é barato**. A troca de framework na rc10
 
 ### 8. Como a IA provou o que fez: testes e evidências
 
-- **Testes automatizados**: 87 testes Python, testes de contrato Kotlin com os **mesmos vetores** do Python ([contracts/fixtures](contracts/fixtures/)).
+- **Testes automatizados**: 90 testes Python, testes de contrato Kotlin com os **mesmos vetores** do Python ([contracts/fixtures](contracts/fixtures/)).
 - **Gates de qualidade**: lint (`ruff`), tipos (`mypy` strict), limite de linhas por arquivo, imagem Docker.
 - **Fluxo ponta a ponta no emulador Android**: abertura, foto, modo avião, sincronização, desbloqueio ([evidência](docs/implementacao/evidencia-emulador-2026-12-03.md)).
 - **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado ([registro-tarefas.md](docs/implementacao/registro-tarefas.md)).
@@ -268,6 +272,7 @@ Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou
 | "Trocar SQL Server Express por SQLite" | [ADR-025](docs/adr/ADR-025.md): SQLite com WAL; o agente achou e corrigiu perda de atualizações concorrentes |
 | "Proteger a configuração do servidor com senha da TI" | [ADR-026](docs/adr/ADR-026.md): o agente confirmou o que já existia e acrescentou só o que faltava |
 | "Exportar as tabelas e reimportar pelo Excel sem duplicar" | [ADR-027](docs/adr/ADR-027.md): exportação XLSX e importação com atualização pela chave |
+| "No menu de administração, criar e editar usuários e senhas" | [ADR-028](docs/adr/ADR-028.md): tela Usuários e senhas, sem exclusão, com encerramento de sessões |
 | "Criar uma PoC de OCR com uma ficha modelo de campos fixos" | Emenda do [ADR-020](docs/adr/ADR-020.md): ficha `ML-ELE-L1`, contrato de campos e layout versionado |
 
 - Decisões menores (DI-01…DI-09) e pendências (P01…P24) ficam no [registro de decisões](docs/decisoes.md).

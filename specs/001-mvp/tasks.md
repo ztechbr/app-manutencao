@@ -125,5 +125,6 @@ Implementadas com dados fictícios; evidências em [registro-tarefas](../../docs
 | T046 | 0 | Consolidação documental: série única de ADRs (ADR-001–ADR-026), registro DI/P único e spec atualizada | T001 | RNF08 |
 | T047 | 2 | Exportação XLSX de cadastros e importação com *upsert* pela chave na administração web e na API ([ADR-027](../../docs/adr/ADR-027.md)) | T008 T019 | RF02 RF25 |
 | T048 | 1 | PoC de OCR com ficha modelo: contrato de campos e layout, ficha imprimível, localização por marcadores, recorte por campo, reconhecimento com alfabeto restrito, uso de todos os campos na conferência (mobile e worker), corpus e métricas por campo ([ADR-020](../../docs/adr/ADR-020.md), [poc-ficha](../../docs/poc-ficha/README.md)) | T003 T005 T026 | RF05 RF06 RF23 RF26 |
+| T049 | 2 | Gestão de usuários e senhas na administração web: criar, editar, desativar e redefinir senha, com política de senha, encerramento de sessões e auditoria ([ADR-028](../../docs/adr/ADR-028.md)) | T003 T019 | RF01 RF27 |
 
 T048 começa pelo que não depende do modelo (contrato, ficha, marcadores e recortes). O reconhecimento e as métricas dependem de P17, e o uso da ficha em campo depende de P24. T005 e T020 passam a usar o contrato da ficha; T048 não substitui os gates do ADR-008.

@@ -13,6 +13,7 @@
 | Autorizar trabalho/energização/force físico | Não pelo aplicativo | Não | Não pelo aplicativo |
 
 ## Controles de TI
+- Gestão de usuários ([ADR-028](adr/ADR-028.md)): somente ADMIN pela web, dentro das próprias unidades; senha de 10 a 128 caracteres com letras e números e sem o login; mudança de acesso ou senha encerra sessões e concessões offline; sem exclusão; auditoria sem senha.
 - Login próprio: hash resistente a força bruta no servidor (ex.: Argon2id conforme stack aprovada), proteção contra tentativas, revogação e expiração; não armazenar senha no celular. Sessão offline provisionada, limitada e revogação efetiva quando reconectar. Definir janela e procedimento em caso de revogação durante offline.
 - Chaves e tokens em Android Keystore; proteção efetiva de SQLite e imagens em repouso, inclusive backups. MDM, bloqueio de tela, dispositivo perdido e recuperação avaliados com TI. Não permitir backup pessoal, galeria pública ou compartilhamento irrestrito de imagens.
 - TLS com validação de certificado; sem bypass em produção. Segmentar rede e limitar egress. SQL privado; credenciais servidor/Maximo em secret store autorizado. Sem API pública de IA, relatórios de erro externos, telemetria ou envio a agentes de programação.

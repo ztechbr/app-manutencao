@@ -5,7 +5,7 @@ Fonte única de decisões e pendências do Maximo Lock, da baseline da especific
 | O quê | Onde |
 |---|---|
 | Princípios que prevalecem sobre tudo | [constituição](../.specify/memory/constitution.md) ([ADR-001](adr/ADR-001.md)) |
-| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-027 |
+| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-028 |
 | Decisões menores de implementação | Tabela **DI** abaixo |
 | Pendências que bloqueiam piloto ou produção | Tabela **P** abaixo (série única P01–P24) |
 | Respostas do solicitante (entrada, não decisão técnica) | [esclarecimentos](esclarecimentos.md) |

@@ -63,6 +63,10 @@ Fase 0: T031 threat model, classificação, matriz de fluxos e decisões P14–P
 ## Plano rc8 — engenharia e manutenção
 T038 na fase 0 antes do bootstrap: ADR de módulos, padrões e CI com lint, strict, max-lines e guard transversal. T039 na fase 1: matriz de versões, pin de ferramentas, lockfiles e build local, inventário/SBOM e validação Android/ORT; estabelecer baseline. T040 nas fases 2–4: contratos e migrations expand-contract, versões N/N-1 propostas, testes de atualização offline com outbox e fotos. T041 fase 6: ensaio de upgrade, rollback/roll-forward, distribuição piloto e regressão, T042 gate final. T023 depende também de T042. Não avançar para piloto sem aprovação P20/P21. Ver [engenharia](../../docs/engineering-standards.md) e [atualização](../../docs/update-lifecycle.md).
 
+## Plano complementar 0.7.0 (10/12/2026)
+
+- **Usuários e senhas (T049, [ADR-028](../../docs/adr/ADR-028.md)).** Fase 2, já entregue: tela `/web/admin/usuarios` para criar, editar, desativar e redefinir senha, sem mudança de esquema. Política de senha, encerramento de sessões e concessões offline ao mudar acesso, proteção contra autorrebaixamento e último ADMIN, auditoria sem senha. Integração AD continua futura (T025, P15).
+
 ## Plano complementar 0.6.0 (10/12/2026)
 
 - **PoC da ficha modelo (T048, [ADR-020](../../docs/adr/ADR-020.md)).** Fase 1, junto ao T005. O conjunto de 13 campos é fixo e o layout é dado em `contracts/ficha-layout.json`. Primeiro, imprimir a ficha `ML-ELE-L1` e coletar o corpus sintético. Depois, implementar a localização pelos marcadores e o recorte por campo, que não dependem do modelo. Por fim, quando P17 liberar o modelo, ligar o reconhecimento com alfabeto restrito. Medir por campo e comparar com a ficha atual. Protocolo em [poc-ficha](../../docs/poc-ficha/README.md). Trocar o layout depois é uma nova entrada no JSON, sem mudar código.

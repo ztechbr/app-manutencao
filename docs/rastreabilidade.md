@@ -124,3 +124,4 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RNF08 | T046 | AT26 | ADR-001 | Série única ADR-001–ADR-026, registro [decisoes](decisoes.md) e spec consolidados em 09/12/2026 |
 | RF25 | T047 | AT110 | ADR-027 | Exportação XLSX e importação com *upsert* automatizadas (3 testes); exercício na instância publicada pendente |
 | RF26 | T048 | AT111, AT112 | ADR-020 (emenda) | Contrato de campos, ficha `ML-ELE-L1` e gerador com teste (AT111); PoC em aparelho (AT112) planejada, depende de P17 e P24 |
+| RF27 | T049 | AT113, AT114, AT115 | ADR-028 | Criação, edição, desativação e redefinição de senha automatizadas (3 testes); exercício na instância publicada pendente |

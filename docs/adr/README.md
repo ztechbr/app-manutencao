@@ -35,6 +35,7 @@ Ratificação operacional e evidências de piloto continuam pendentes. Um ADR no
 | 0.3.0 · 03/12/2026 | [ADR-025](ADR-025.md) | SQLite como banco central do servidor | Vigente |
 | 0.4.0 · 08/12/2026 | [ADR-026](ADR-026.md) | Configuração do servidor no app protegida por senha da TI | Vigente |
 | 0.6.0 · 10/12/2026 | [ADR-027](ADR-027.md) | Exportação e importação de cadastros com atualização pela chave | Vigente |
+| 0.7.0 · 10/12/2026 | [ADR-028](ADR-028.md) | Gestão de usuários e senhas na administração web | Vigente |
 
 Sem ADR, por não serem decisões de arquitetura:
 - rc9: terminologia **DESBLOQUEIO** (constituição);
@@ -72,6 +73,7 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-025](ADR-025.md) | [architecture](../architecture.md), [data-model](../data-model.md), [technology-stack](../technology-stack.md), [cybersecurity-baseline](../cybersecurity-baseline.md) |
 | [ADR-026](ADR-026.md) | [mobile-ux-ai](../mobile-ux-ai.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
 | [ADR-027](ADR-027.md) | [api-contracts](../api-contracts.md), [data-model](../data-model.md), [operacao](../implementacao/operacao.md) |
+| [ADR-028](ADR-028.md) | [security](../security.md), [operacao](../implementacao/operacao.md) |
 
 ## Implementação sintética
 
@@ -92,6 +94,7 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-025](ADR-025.md) | `backend/maximolock/infra/db.py`, `backup.py`, `tests/test_sqlite_server.py` | SQLite exclusivo; WAL, `synchronous=FULL`, `BEGIN IMMEDIATE`; concorrência e backup com `integrity_check` testados |
 | [ADR-026](ADR-026.md) | `AdminPassword.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | Senha da TI (SHA-256 no build, padrão `TICONFIG$`) antes da tela Servidor; 4 testes unitários; emulador pendente |
 | [ADR-027](ADR-027.md) | `services/imports.py`, `web/routes_admin_web.py`, `api/routes_admin.py`, `templates/admin.html` | Exportação XLSX e importação com *upsert* pela chave; 3 testes automatizados |
+| [ADR-028](ADR-028.md) | `services/users.py`, `web/routes_admin_web.py`, `templates/usuarios.html` | Criar, editar, desativar e redefinir senha; sessões encerradas ao mudar o acesso; 3 testes automatizados |
 
 ## Renumeração de 09/12/2026
 

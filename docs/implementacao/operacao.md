@@ -33,6 +33,8 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
   O arquivo fica em disco local (nunca em compartilhamento de rede) e só uma instância da API grava nele.
 - Cadastros pelo Excel (ADR-027): em `/web/admin` (perfil ADMIN), "Exportar pessoas/TAGs/departamentos" baixa um XLSX;
   ajuste e importe o mesmo arquivo. Sem marcar "Aplicar" é só prévia. Chave existente é atualizada, não duplicada.
+- Usuários e senhas (ADR-028): em `/web/admin/usuarios` (menu "Usuários", perfil ADMIN), criar usuário, editar
+  nome/perfil/unidades/ativo e redefinir senha. Mudar acesso ou senha encerra as sessões do usuário. Sem exclusão.
 - Ficha modelo da PoC de OCR (ADR-020): `python tools/render_ficha.py` gera `docs/poc-ficha/ML-ELE-L1.html`;
   imprimir em A5, escala 100%.
 
@@ -41,7 +43,7 @@ Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `e
 ```bash
 .venv/Scripts/python -m ruff check .
 .venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash
-.venv/Scripts/python -m pytest                                  # 87 testes, SQLite (inclui concorrência, ADR-025)
+.venv/Scripts/python -m pytest                                  # 90 testes, SQLite (inclui concorrência, ADR-025)
 .venv/Scripts/python tools/render_ficha.py --check              # ficha modelo da PoC igual ao contrato (ADR-020)
 .venv/Scripts/python tools/check_source_lines.py                # requer repositório Git
 ```
@@ -112,6 +114,7 @@ A mesma sequência foi validada em 03/12/2026 com a imagem única anterior (`Doc
 2. Configure o *Environment* do `controle`:
    - as 3 linhas geradas por `gen-keys --print`;
    - `MAXIMOLOCK_SEED_PASSWORD=<senha>`, só para criar os usuários fictícios; remova depois do primeiro início.
+     Depois, troque as senhas e crie os usuários reais em `/web/admin/usuarios` (ADR-028).
 3. Em *Mounts*, crie um volume montado em `/data`. Use *volume* (nomeado), não *bind mount*, para herdar a permissão do usuário 10001.
 4. Em *Domains*, aponte o domínio HTTPS para a porta `8000`. Mantenha **uma réplica**: o banco SQLite aceita uma única instância gravando (ADR-025).
 5. Crie o serviço `dashboard` com o mesmo repositório e Build Path `/`, arquivo `DockerFile_dashboard`.

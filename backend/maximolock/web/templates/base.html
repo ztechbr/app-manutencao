@@ -20,7 +20,8 @@
         <a class="px-sm py-xs rounded hover:bg-primary" href="/web/registro">Novo registro</a>
         {% endif %}
         <a class="px-sm py-xs rounded hover:bg-primary" href="/web/cartoes">Cartões</a>
-        {% if actor.role.value == "ADMIN" %}<a class="px-sm py-xs rounded hover:bg-primary" href="/web/admin">Administração</a>{% endif %}
+        {% if actor.role.value == "ADMIN" %}<a class="px-sm py-xs rounded hover:bg-primary" href="/web/admin">Administração</a>
+        <a class="px-sm py-xs rounded hover:bg-primary" href="/web/admin/usuarios">Usuários</a>{% endif %}
         <span class="px-sm py-xs">{{ actor.display_name }} · {{ actor.role.value }}</span>
         <form method="post" action="/web/logout"><input type="hidden" name="csrf" value="{{ actor.csrf_token }}">
           <button class="px-sm py-xs rounded border border-white/60 hover:bg-primary">Sair</button></form>

@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, primary, secondary %}
+{% block title %}Usuários e senhas{% endblock %}
+{% block content %}
+{% set field = "mt-xs block min-h-touch-min rounded border border-border bg-surface px-sm" %}
+<p class="mb-sm"><a href="/web/admin" class="underline text-primary-dark">← Administração</a></p>
+<h1 class="text-headline-lg mb-md">Usuários e senhas</h1>
+<p class="text-body-md mb-md">Senha com 10 a 128 caracteres, letras e números, sem conter o login. A senha nunca é exibida.
+  Redefinir a senha desbloqueia a conta e encerra as sessões do usuário. Não há exclusão: desative o usuário para retirar o acesso (ADR-028).</p>
+
+<section class="bg-surface rounded-lg border border-border p-md mb-md" aria-labelledby="h-novo">
+  <h2 id="h-novo" class="text-headline-md mb-sm">Novo usuário</h2>
+  <form method="post" action="/web/admin/usuarios" class="flex flex-wrap gap-sm items-end" autocomplete="off">
+    {{ csrf(actor) }}
+    <label><span class="text-label-sm">Login *</span><input name="login" required minlength="3" maxlength="60" pattern="[a-z0-9][a-z0-9._\-]{2,59}" value="{{ (draft or {}).get('login', '') }}" class="{{ field }}" autocomplete="off"></label>
+    <label><span class="text-label-sm">Nome *</span><input name="displayName" required minlength="2" maxlength="120" value="{{ (draft or {}).get('displayName', '') }}" class="{{ field }}"></label>
+    <label><span class="text-label-sm">Perfil *</span><select name="role" class="{{ field }}">{% for r in roles %}<option value="{{ r }}"{% if r == "OPERADOR" %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+    <fieldset class="flex flex-wrap gap-sm items-center min-h-touch-min"><legend class="text-label-sm">Unidades *</legend>
+      {% for s in sites %}<label class="flex gap-xs items-center"><input type="checkbox" name="sites" value="{{ s.id }}" class="size-5"> {{ s.code }}</label>{% endfor %}</fieldset>
+    <label><span class="text-label-sm">Senha *</span><input type="password" name="password" required minlength="10" maxlength="128" class="{{ field }}" autocomplete="new-password"></label>
+    <label><span class="text-label-sm">Confirmar senha *</span><input type="password" name="confirm" required minlength="10" maxlength="128" class="{{ field }}" autocomplete="new-password"></label>
+    {{ primary("Criar usuário") }}
+  </form>
+</section>
+
+<section class="bg-surface rounded-lg border border-border p-md" aria-labelledby="h-lista">
+  <h2 id="h-lista" class="text-headline-md mb-sm">Usuários ({{ users|length }})</h2>
+  {% for u in users %}
+  <div class="border-t border-border py-sm">
+    <p class="text-label-lg">{{ u.login }}{% if u.id == actor.user_id %} (você){% endif %}
+      · {{ "ativo" if u.active else "INATIVO" }}{% if u.locked %} · bloqueado por tentativas{% endif %}</p>
+    <form method="post" action="/web/admin/usuarios/editar" class="flex flex-wrap gap-sm items-end mt-xs">
+      {{ csrf(actor) }}<input type="hidden" name="id" value="{{ u.id }}">
+      <label><span class="text-label-sm">Nome</span><input name="displayName" required minlength="2" maxlength="120" value="{{ u.displayName }}" class="{{ field }}"></label>
+      <label><span class="text-label-sm">Perfil</span><select name="role" class="{{ field }}">{% for r in roles %}<option value="{{ r }}"{% if r == u.role %} selected{% endif %}>{{ r }}</option>{% endfor %}</select></label>
+      <fieldset class="flex flex-wrap gap-sm items-center min-h-touch-min"><legend class="text-label-sm">Unidades</legend>
+        {% for s in sites %}<label class="flex gap-xs items-center"><input type="checkbox" name="sites" value="{{ s.id }}" class="size-5"{% if s.id in u.sites %} checked{% endif %}> {{ s.code }}</label>{% endfor %}</fieldset>
+      <label class="flex gap-xs items-center min-h-touch-min"><input type="checkbox" name="active" class="size-5"{% if u.active %} checked{% endif %}> Ativo</label>
+      {{ secondary("Salvar") }}
+    </form>
+    <form method="post" action="/web/admin/usuarios/senha" class="flex flex-wrap gap-sm items-end mt-xs" autocomplete="off">
+      {{ csrf(actor) }}<input type="hidden" name="id" value="{{ u.id }}">
+      <label><span class="text-label-sm">Nova senha</span><input type="password" name="password" required minlength="10" maxlength="128" class="{{ field }}" autocomplete="new-password"></label>
+      <label><span class="text-label-sm">Confirmar</span><input type="password" name="confirm" required minlength="10" maxlength="128" class="{{ field }}" autocomplete="new-password"></label>
+      {{ secondary("Redefinir senha") }}
+    </form>
+  </div>
+  {% else %}<p>Nenhum usuário no seu escopo.</p>{% endfor %}
+</section>
+{% endblock %}

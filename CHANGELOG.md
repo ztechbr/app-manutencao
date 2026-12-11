@@ -1,5 +1,10 @@
 # Alterações
 
+## 0.7.0-mvp · 10/12/2026
+- **ADR-028: usuários e senhas na administração web.** Nova tela `/web/admin/usuarios` (menu "Usuários", somente ADMIN): criar usuário, editar nome, perfil, unidades e ativo, redefinir senha (desbloqueia a conta). Senha de 10 a 128 caracteres com letras e números, sem conter o login, só em hash Argon2id. Mudança de acesso ou senha encerra sessões e concessões offline. O administrador não desativa nem rebaixa a si mesmo; sempre resta um ADMIN ativo. Sem exclusão. Auditoria sem senha.
+- **Spec e kit:** RF27, T049, AT113–AT115; plano, esclarecimentos, segurança, rastreabilidade, operação, Spec Kit, `create.md`, README e slides (PPTX com o slide "Atualização 0.7.0") atualizados.
+- Validado: 90 testes Python (3 novos), ruff, mypy strict.
+
 ## 0.6.0-mvp · 10/12/2026
 - **ADR-027: exportação e importação de cadastros.** Em `/web/admin`, exportar pessoas, TAGs e departamentos em XLSX (coluna `id`, células de texto, sites do ADMIN, auditado); API `GET /api/v1/admin/exports/{kind}`. A importação passa a atualizar quando a chave já existe (`id`, senão chave natural), com nova versão, novo `seq` e auditoria do antes e depois; `status` OFICIAL/INATIVO opcional. Novas validações: chave repetida no arquivo, colunas ausentes, ciclo de TAG e matrícula ambígua. Pai de TAG pode vir numa linha anterior do mesmo arquivo.
 - **Emenda do ADR-020: PoC de OCR com ficha modelo.** Campos fixos em português (NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA, HORA, NR LACRE; desbloqueio: SOLICITANTE, ELETRICISTA, DATA, HORA). Layout versionado e alterável com os mesmos campos: `contracts/ficha-layout.json`, ficha `ML-ELE-L1` em `docs/poc-ficha/` e gerador `tools/render_ficha.py`.

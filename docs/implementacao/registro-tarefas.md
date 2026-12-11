@@ -53,6 +53,7 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | T046 Consolidação documental | Implementado | `docs/adr/`, `docs/decisoes.md`, `docs/esclarecimentos.md`, `specs/001-mvp/` | Série única ADR-001–ADR-026, registro DI/P único, RF24/RNF18/AT107–109 na spec (09/12/2026) |
 | T047 / ADR-027 Exportação e importação de cadastros | Implementado/validado | `services/imports.py`, `web/routes_admin_web.py`, `api/routes_admin.py`, `templates/admin.html` | 3 testes em `test_security_admin.py` (exportar → editar → reimportar sem duplicar; *upsert* por chave natural; download web) — 10/12/2026 |
 | T048 / ADR-020 PoC da ficha modelo | Parcial | `contracts/ficha-layout.json`, `tools/render_ficha.py`, `docs/poc-ficha/` | Contrato de 13 campos, ficha `ML-ELE-L1` e 3 testes (`test_ficha_layout.py`, AT111). Marcadores, recortes, reconhecimento e corpus pendentes (P17, P24) |
+| T049 / ADR-028 Usuários e senhas | Implementado/validado | `services/users.py`, `web/routes_admin_web.py`, `templates/usuarios.html`, `tests/test_users_admin.py` | Criar, editar, desativar e redefinir senha; política de senha, encerramento de sessões, proteção contra autobloqueio e auditoria; 3 testes (AT113–AT115) |
 | T023, T031–T037, T041, T042 | Pendente | — | Dependem de threat model, MDM, pentest, aprovações P14–P21 e piloto |
 | T024, T025, T037 | Futuro (não executar) | — | Maximo real, AD e TV fora do MVP |
 
@@ -61,8 +62,8 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | Gate | Comando | Resultado |
 |---|---|---|
 | Lint Python | `.venv/Scripts/python -m ruff check .` | OK |
-| Tipos | `.venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash` | OK, 56 arquivos |
-| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 87 passed (10/12/2026) |
+| Tipos | `.venv/Scripts/python -m mypy -p maximolock -p maximolock_ocr -p maximolock_dash` | OK, 57 arquivos |
+| Testes Python (SQLite) | `.venv/Scripts/python -m pytest` | 90 passed (10/12/2026) |
 | Domínio Kotlin | `mobile/gradlew :domain:test` | 12 testes (5 contrato + 3 `ServerUrlTest` + 4 `AdminPasswordTest`), 0 falhas (08/12/2026) |
 | Build Android | `mobile/gradlew :app:assembleDebug` | APK debug gerado |
 | Imagem Docker | `docker build -f DockerFile_controle .` e `-f DockerFile_dashboard .` | Imagem única anterior OK em 03/12/2026 (`api` e `dashboard` healthy); `controle` construído pelo Easypanel em 09/12/2026 |

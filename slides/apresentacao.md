@@ -110,6 +110,7 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 | Tailwind local, sem CDN e sem Node.js | Intranet sem internet | ADR-021 |
 | Servidor configurável no app, com senha da TI | Trocar o ambiente sem recompilar | ADR-024, ADR-026 |
 | Cadastros pelo Excel com atualização pela chave | Ajustar sem duplicar nem apagar | ADR-027 |
+| Usuários e senhas na administração web | Manter acessos sem mexer no banco | ADR-028 |
 | Ficha modelo para OCR, campos fixos e layout versionado | Ler manuscrito com mais precisão | ADR-020 (emenda) |
 
 ---
@@ -184,11 +185,11 @@ Problema + fotos da ficha
 # Fase 2 — Especificação
 
 - **Constituição**: 11 princípios.
-- **Especificação**: requisitos numerados (RF01–RF26, RNF01–RNF18, regras de negócio).
-- **Plano** e **tarefas** (T001–T048).
-- **Testes de aceitação escritos antes do código** (AT01–AT112).
+- **Especificação**: requisitos numerados (RF01–RF27, RNF01–RNF18, regras de negócio).
+- **Plano** e **tarefas** (T001–T049).
+- **Testes de aceitação escritos antes do código** (AT01–AT115).
 - **Matriz de rastreabilidade**: requisito → tarefa → teste.
-- **ADRs**: o *porquê* de cada decisão, numa série única (ADR-001 a ADR-027).
+- **ADRs**: o *porquê* de cada decisão, numa série única (ADR-001 a ADR-028).
 
 ---
 
@@ -252,7 +253,7 @@ Problema + fotos da ficha
 
 # Como a IA provou o que fez
 
-- **87 testes Python** e **12 testes Kotlin** de domínio, com os **mesmos vetores** dos dois lados.
+- **90 testes Python** e **12 testes Kotlin** de domínio, com os **mesmos vetores** dos dois lados.
 - **Gates**: lint (`ruff`), tipos (`mypy --strict`), limite de linhas por arquivo, build do APK, imagem Docker.
 - **Ponta a ponta no emulador**: abertura, foto, modo avião, sincronização, desbloqueio.
 - **Registro por tarefa** com estado honesto: implementado, parcial ou bloqueado.
@@ -261,6 +262,8 @@ Problema + fotos da ficha
 ---
 
 <!-- _class: dense -->
+
+<style scoped>section { font-size: 17px; } table { font-size: 15px; }</style>
 
 # Fase 6 — Atualizações por pedidos curtos
 
@@ -274,6 +277,7 @@ Problema + fotos da ficha
 | "Unificar a documentação" | Série única de ADRs, registro único de decisões e pendências |
 | "Exportar as tabelas e reimportar pelo Excel sem duplicar" | Exportação XLSX e *upsert* pela chave — ADR-027 |
 | "PoC de OCR com ficha modelo de campos fixos" | Ficha `ML-ELE-L1`, contrato de campos e layout versionado — emenda do ADR-020 |
+| "Criar e editar usuários e senhas na administração" | Tela Usuários e senhas, com política de senha e sessões encerradas — ADR-028 |
 
 Cada pedido = **código + testes + documentação no mesmo commit**.
 
@@ -325,14 +329,31 @@ Exportar (XLSX) → ajustar no Excel → importar em prévia → aplicar
 
 <!-- _class: dense -->
 
+# Atualização 0.7.0 — usuários e senhas
+
+![bg right:42% contain](img/usuarios.png)
+
+- Menu **Usuários** (`/web/admin/usuarios`), somente perfil ADMIN.
+- **Criar**: login, nome, perfil, unidades e senha (duas vezes).
+- **Editar**: nome, perfil, unidades e ativo.
+- **Redefinir senha**: também desbloqueia a conta.
+- Senha: 10 a 128 caracteres, letras e números, sem o login; só o hash Argon2id é gravado.
+- Mudar acesso ou senha **encerra as sessões** do usuário.
+- Ninguém se rebaixa sozinho; sempre resta um ADMIN ativo.
+- **Sem exclusão**: desativar preserva a auditoria.
+
+---
+
+<!-- _class: dense -->
+
 # Documentação viva e unificada
 
-- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-027.
+- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-028.
   - ADR-001 a 014: fase de especificação (rc1–rc8).
-  - ADR-015 a 027: arquitetura e implementação.
+  - ADR-015 a 028: arquitetura e implementação.
 - Nenhum ADR é apagado: o novo indica qual substitui (ex.: React Native → Kotlin).
 - **Registro único** de decisões menores (DI-01–DI-09) e pendências (P01–P24).
-- **Spec atualizada** com o que surgiu na implementação (RF24–RF26, RNF18, AT107–AT112).
+- **Spec atualizada** com o que surgiu na implementação (RF24–RF27, RNF18, AT107–AT115).
 
 ---
 
