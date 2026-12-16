@@ -12,6 +12,7 @@ Ajustes feitos por Ricardo Fujihara num Samsung Galaxy A32, contra o servidor pu
 - **Logo e ícone do app** (cadeado com furo de chave): `assets/logo/` e ícone adaptativo do Android. Não é decisão de arquitetura, por isso não tem ADR.
 - **Spec e kit:** RF28–RF30, RNF19, AT116–AT122; emendas e notas nos ADR-005, 008, 009, 013 e 024; P17, P24 e P23 atualizadas; plano, tarefas, rastreabilidade e registro de tarefas. A PoC da ficha (ADR-020) fica para implementação futura. Cópias dos arquivos antigos em `docsbkp/`.
 - **Scripts do banco** (`ScriptsBD/`): criação dos objetos em SQLite (em uso, idêntico às migrations), PostgreSQL e SQL Server (para migração futura, não executados em servidor).
+- **`executar.sh`:** equivalente ao `executar.bat` para macOS e Linux (segundo plano, logs em `var/logs/`, `./executar.sh parar`).
 - **Apresentação curta** (`slides/apresentacao-10min.*`, 13 slides, com print do app e anexo MER).
 - **Para o Zaroni:** corrigir `hasMore` em `backend/maximolock/services/catalog.py` (consultar `limit + 1` por tipo) e, se quiser, trocar "executor" por "Eletricista" no site e no painel. Em `mobile/gradlew`, falta a permissão de execução no Git (`git update-index --chmod=+x mobile/gradlew`).
 - Validado: `:app:assembleDebug` e `:domain:test` sem erros. Não foram criados testes automatizados novos nem executados os testes do backend. Registro completo em `docs/testes-ricardo/ALTERACOES.md`.

@@ -24,6 +24,8 @@ MAXIMOLOCK_SEED_PASSWORD='Senha-Demo-123' .venv/Scripts/python -m maximolock.cli
 
 Depois abre API/web, worker OCR e painel em janelas próprias, e o navegador. `executar.bat api` sobe só a API/web e o worker. Para encerrar, feche as janelas "Maximo Lock".
 
+**Atalho no macOS e no Linux:** `./executar.sh`, na raiz (precisa de Python 3.14). Faz os mesmos passos, mas sobe os serviços em segundo plano, com logs em `var/logs/`. `./executar.sh api` sobe só a API/web e o worker, e `./executar.sh parar` encerra o que o script iniciou. Conferido em 15/12/2026 no macOS: criou o `.venv`, aplicou as migrations, subiu a API e encerrou com `parar`; o painel Streamlit não foi exercitado nesse teste.
+
 - Web operacional: `http://127.0.0.1:8000/web` (usuários sintéticos `op.demo`, `consulta.demo`, `admin.demo`).
 - Worker OCR (processo separado, sem rede externa): `.venv/Scripts/python -m maximolock_ocr --model-dir <dir aprovado>`.
   Sem manifesto `APROVADO`, cada job termina com `MODELO_NAO_PROVISIONADO` e o formulário manual segue.
