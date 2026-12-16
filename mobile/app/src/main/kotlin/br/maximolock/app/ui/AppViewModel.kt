@@ -40,6 +40,8 @@ sealed interface Route {
     data class Detail(val cardId: String) : Route
     data class UnlockDone(val cardId: String) : Route
     data object Pending : Route
+    data class FinalCamera(val cardId: String) : Route
+    data class FinalReview(val cardId: String) : Route
     data class Conflict(val cardId: String) : Route
     data object ServerUnlock : Route
     data object Server : Route
@@ -91,6 +93,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun go(route: Route) {
         stack.addLast(_route.value)
+        _route.value = route
+    }
+
+    /** Troca a tela atual sem empilhar: telas transitórias não entram no caminho do "Voltar". */
+    fun replace(route: Route) {
         _route.value = route
     }
 
@@ -194,6 +201,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (check && !container.api.health(url)) return "Não foi possível conectar a $url. Confira o endereço e a rede."
         container.server.save(url)
         container.db.clearAllTables() // projeções do servidor anterior não valem no novo
+        container.catalog.clearCache()
         container.vault.clearAll()
         return null
     }

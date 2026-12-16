@@ -1,5 +1,7 @@
 package br.maximolock.app.ui.screens
 
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Checkbox
@@ -87,6 +89,7 @@ fun ReviewScreen(
     onPick: (String) -> Unit,
     onSave: () -> Unit,
     onBack: () -> Unit,
+    onCancelar: () -> Unit,
 ) {
     val d = state.draft
     val opening = state.mode == Mode.OPENING
@@ -102,6 +105,7 @@ fun ReviewScreen(
             FieldRow("Departamento", d.departamento, false) { onPick("departamento") }
             FieldRow("Solicitante", d.solicitante, true) { onPick("solicitante") }
             FieldRow("Operador", d.operador, false) { onPick("operador") }
+            FieldRow("Eletricista", d.executor, false) { onPick("executor") }
             OutlinedTextField(d.lacre, onLacre, label = { Text("Lacre") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(d.osNumero, onOs, label = { Text("Nº OS (referência não verificada)") }, singleLine = true,
                 modifier = Modifier.fillMaxWidth())
@@ -109,7 +113,7 @@ fun ReviewScreen(
         } else {
             StateCard(Tone.LOCK) { Text("Cartão"); Code("${state.unlockCard?.serial} · ${state.unlockCard?.tagCode}") }
             FieldRow("Solicitante do DESBLOQUEIO", d.solicitante, false) { onPick("solicitante") }
-            FieldRow("Executor", d.executor, false) { onPick("executor") }
+            FieldRow("Eletricista", d.executor, false) { onPick("executor") }
             if (d.evidenceId == null) Notice("Sem foto final: a baixa só é confirmada após foto final validada pelo servidor.", Tone.FORCE)
         }
         StateCard(if (d.dateConfirmed) Tone.NEUTRAL else Tone.FORCE) {
@@ -121,8 +125,18 @@ fun ReviewScreen(
             }
         }
         state.issues.forEach { Notice(it.message, Tone.LOCK) }
-        PrimaryButton(if (state.saving) "Salvando…" else if (opening) "Salvar abertura" else "Salvar DESBLOQUEIO",
-            enabled = !state.saving, onClick = onSave)
+        var confirmarSemFoto by rememberSaveable { mutableStateOf(false) }
+        val semFoto = !opening && d.evidenceId == null
+        PrimaryButton(if (state.saving) "Salvando…" else if (opening) "Salvar abertura"
+            else if (semFoto) "Finalizar sem foto" else "Salvar DESBLOQUEIO",
+            enabled = !state.saving, onClick = { if (semFoto) confirmarSemFoto = true else onSave() })
+        SecondaryButton(if (opening) "Cancelar abertura" else "Cancelar desbloqueio", onClick = onCancelar)
+        if (confirmarSemFoto) AlertDialog(
+            onDismissRequest = { confirmarSemFoto = false },
+            title = { Text("Desbloquear sem foto?") },
+            text = { Text("Não há foto final e a baixa ficará pendente. Confirma o desbloqueio sem foto?") },
+            confirmButton = { TextButton({ confirmarSemFoto = false; onSave() }) { Text("Sim, finalizar sem foto") } },
+            dismissButton = { TextButton({ confirmarSemFoto = false }) { Text("Voltar") } })
     }
 }
 
@@ -193,5 +207,5 @@ private fun label(field: String) = when (field) {
     "departamento" -> "departamento"
     "solicitante" -> "solicitante"
     "operador" -> "operador"
-    else -> "executor"
+    else -> "eletricista"
 }

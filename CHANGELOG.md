@@ -1,5 +1,19 @@
 # Alterações
 
+## Teste em campo · 15/12/2026 (proposta, aguarda revisão e pull request)
+Ajustes feitos por Ricardo Fujihara num Samsung Galaxy A32, contra o servidor publicado, a partir da 0.7.0 (commit acf1106). Só o app Android e a documentação mudaram; o servidor não foi alterado. Todos os itens foram testados na tela, inclusive em modo avião.
+- **ADR-029: lista de cartões aguardando desbloqueio.** Em "Localizar cartão", sem digitar nada, o app lista os cartões com abertura registrada, do mais recente ao mais antigo.
+- **ADR-030: campo "Eletricista" (executor).** Disponível na abertura e no desbloqueio. O nome do campo no contrato continua `executor`; o site e o painel ainda mostram "executor".
+- **ADR-031: desbloqueio sem foto.** O botão passa a "Finalizar sem foto" e pede nova confirmação; a baixa continua pendente (ADR-005).
+- **ADR-032: Voltar e Cancelar.** "Voltar" na conferência não cai mais na tela transitória "Lendo ficha"; novos botões "Cancelar abertura" e "Cancelar desbloqueio".
+- **ADR-033: busca de TAG com catálogo grande (cerca de 8.700 TAGs).** Cancela a busca anterior e espera 250 ms; ordena só as correspondências diretas quando já bastam; mantém as TAGs em memória; pula comparações de tamanhos incompatíveis.
+- **ADR-034: foto final depois do desbloqueio.** Botão "Tirar foto final" em "Detalhe do cartão"; o servidor confirma a baixa quando a foto chega.
+- **ADR-035: sincronização completa dos cadastros.** O app continua pedindo páginas enquanto o cursor avança. Achado no servidor: `catalog.delta` responde `hasMore = false` quando só um tipo de cadastro tem mais de 500 registros pendentes.
+- **Logo e ícone do app** (cadeado com furo de chave): `assets/logo/` e ícone adaptativo do Android. Não é decisão de arquitetura, por isso não tem ADR.
+- **Spec e kit:** RF28–RF30, RNF19, AT116–AT122; emendas e notas nos ADR-005, 008, 009, 013 e 024; P17, P24 e P23 atualizadas; plano, tarefas, rastreabilidade e registro de tarefas. A PoC da ficha (ADR-020) fica para implementação futura. Cópias dos arquivos antigos em `docsbkp/`.
+- **Para o Zaroni:** corrigir `hasMore` em `backend/maximolock/services/catalog.py` (consultar `limit + 1` por tipo) e, se quiser, trocar "executor" por "Eletricista" no site e no painel. Em `mobile/gradlew`, falta a permissão de execução no Git (`git update-index --chmod=+x mobile/gradlew`).
+- Validado: `:app:assembleDebug` e `:domain:test` sem erros. Não foram criados testes automatizados novos nem executados os testes do backend. Registro completo em `docs/testes-ricardo/ALTERACOES.md`.
+
 ## 0.7.0-mvp · 10/12/2026
 - **ADR-028: usuários e senhas na administração web.** Nova tela `/web/admin/usuarios` (menu "Usuários", somente ADMIN): criar usuário, editar nome, perfil, unidades e ativo, redefinir senha (desbloqueia a conta). Senha de 10 a 128 caracteres com letras e números, sem conter o login, só em hash Argon2id. Mudança de acesso ou senha encerra sessões e concessões offline. O administrador não desativa nem rebaixa a si mesmo; sempre resta um ADMIN ativo. Sem exclusão. Auditoria sem senha.
 - **Spec e kit:** RF27, T049, AT113–AT115; plano, esclarecimentos, segurança, rastreabilidade, operação, Spec Kit, `create.md`, README e slides (PPTX com o slide "Atualização 0.7.0") atualizados.

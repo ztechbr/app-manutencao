@@ -62,6 +62,8 @@ object Ranking {
     fun similarity(q: String, c: String, useConfusion: Boolean): Int {
         val m = maxOf(q.length, c.length)
         if (m == 0) return 0
+        // Tamanhos muito diferentes: a pontuação seria zero de qualquer forma; evita a conta.
+        if (10 * kotlin.math.abs(q.length - c.length) > 4 * m) return 0
         val d2 = weightedOsa(q, c, useConfusion)
         return if (10 * (2 * m - d2) >= 12 * m) (700 * (2 * m - d2)) / (2 * m) else 0
     }
@@ -111,8 +113,17 @@ object Ranking {
             .sortedWith(compareBy<Triple<Int, String, String>>({ -it.first }, { it.second }, { it.third }))
             .take(limit).map { Scored(it.third, it.first) }
 
-    fun rankTags(query: String, catalog: List<Candidate>, limit: Int = LIMIT): List<Scored> =
-        rank(catalog.map { Triple(scoreTag(query, it.label), normTag(it.label), it.id) }, limit)
+    fun rankTags(query: String, catalog: List<Candidate>, limit: Int = LIMIT): List<Scored> {
+        val q = normTag(query)
+        val fixed = fixTag(q)
+        val direct = catalog.filter {
+            val c = normTag(it.label)
+            c == q || c == fixed || (q.length >= 2 && c.startsWith(q))
+        }
+        // Igual, corrigido ou prefixo pontua acima de qualquer semelhança: com a lista já cheia, não compare o resto.
+        val pool = if (limit > 0 && direct.size >= limit) direct else catalog
+        return rank(pool.map { Triple(scoreTag(query, it.label), normTag(it.label), it.id) }, limit)
+    }
 
     fun rankPeople(query: String, catalog: List<Candidate>, limit: Int = LIMIT): List<Scored> =
         rank(catalog.map { Triple(scorePerson(query, it.label, it.matricula), normText(it.label), it.id) }, limit)

@@ -69,3 +69,17 @@ compileSdk 37, AVD `test_api34` (x86_64, Android 14). Nenhum aparelho físico, M
 | Imagem Docker | `docker build -f DockerFile_controle .` e `-f DockerFile_dashboard .` | Imagem única anterior OK em 03/12/2026 (`api` e `dashboard` healthy); `controle` construído pelo Easypanel em 09/12/2026 |
 | CSS | `python tools/build_css.py --offline` | `web.css` 13,7 kB; `dashboard.css` 4,4 kB |
 | Linhas | `python tools/check_source_lines.py` | OK, nenhum arquivo acima de 3000 linhas nem alerta (limite ajustado — ADR-014) |
+
+## Teste em campo (15/12/2026, propostos)
+
+| Tarefa | Situação | Evidência | Observação |
+|---|---|---|---|
+| T050 / ADR-029 | Testado na tela | `Daos.kt`, `CardRepository.kt`, `MainActivity.kt`, `CardScreens.kt` | Lista de cartões abertos (RF28, AT116) |
+| T051 / ADR-030 | Testado na tela | `RecordScreens.kt` | Campo Eletricista (RNF19, AT121) |
+| T052 / ADR-031 | Testado na tela | `RecordScreens.kt` | Finalizar sem foto com confirmação (RF29, AT117) |
+| T053 / ADR-032 | Testado na tela | `AppViewModel.kt`, `MainActivity.kt`, `RecordScreens.kt` | Voltar e Cancelar (RNF19, AT121) |
+| T054 / ADR-033 | Testado na tela | `RecordViewModel.kt`, `CatalogRepository.kt`, `Ranking.kt` | Busca rápida, inclusive em modo avião (RF30, AT120); sem cronômetro |
+| T055 / ADR-034 | Testado na tela | `CardScreens.kt`, `CameraScreen.kt`, `CardRepository.kt`, `MainActivity.kt` | Foto final depois do desbloqueio (RF29, AT118) |
+| T056 / ADR-035 | Parcial | `CatalogRepository.kt` | Contorno no app testado; `hasMore` no servidor pendente (AT122) |
+
+Gates em 15/12/2026: `:app:assembleDebug` e `:domain:test` sem erros. Não foram criados testes automatizados novos nem executados os testes do backend.

@@ -46,6 +46,7 @@ class CardRepository(private val db: AppDatabase, private val vault: EvidenceVau
     fun observePendingPhotos() = outbox.observePendingPhotos()
     suspend fun card(id: String) = cards.card(id)
     suspend fun search(q: String) = cards.search(q.trim(), q.trim().uppercase())
+    suspend fun openCards() = cards.openCards()
     suspend fun evidences(cardId: String) = cards.evidences(cardId)
     fun photo(id: String): ByteArray = vault.get(id)
 
@@ -55,6 +56,11 @@ class CardRepository(private val db: AppDatabase, private val vault: EvidenceVau
         val stored = vault.put(id, bytes)
         cards.upsertEvidence(EvidenceEntity(id, null, phase, stored.sha256, stored.size, EvidenceState.LOCAL, now()))
         return id
+    }
+
+    /** Foto final enviada depois do desbloqueio: sobe sozinha e o servidor confirma a baixa (ADR-034). */
+    suspend fun addFinalPhoto(cardId: String, bytes: ByteArray) {
+        linkEvidence(captureEvidence(bytes, "FINAL"), cardId, "FINAL")
     }
 
     private fun now() = System.currentTimeMillis()

@@ -51,6 +51,9 @@ interface CardDao {
     @Query("SELECT * FROM cards WHERE serial = :q OR tagCode LIKE :prefix || '%' ORDER BY openedAt DESC LIMIT 50")
     suspend fun search(q: String, prefix: String): List<CardEntity>
 
+    @Query("SELECT * FROM cards WHERE docState = 'ABERTURA_REGISTRADA' ORDER BY openedAt DESC")
+    suspend fun openCards(): List<CardEntity>
+
     @Query("SELECT * FROM evidences WHERE id = :id")
     suspend fun evidence(id: String): EvidenceEntity?
 

@@ -38,7 +38,7 @@ import br.maximolock.app.ui.components.Tone
 
 /** M05 — Captura com CameraX; a imagem fica só em memória até ser gravada cifrada no cofre (M06). */
 @Composable
-fun CameraScreen(onCaptured: (ByteArray) -> Unit, onManual: () -> Unit, onBack: () -> Unit) {
+fun CameraScreen(onCaptured: (ByteArray) -> Unit, onManual: (() -> Unit)?, onBack: () -> Unit) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
     var granted by remember {
@@ -51,7 +51,8 @@ fun CameraScreen(onCaptured: (ByteArray) -> Unit, onManual: () -> Unit, onBack: 
 
     Page("Fotografar ficha", onBack = onBack) {
         if (!granted) {
-            Notice("Permissão de câmera negada. Você pode preencher manualmente.", Tone.FORCE)
+            Notice(if (onManual != null) "Permissão de câmera negada. Você pode preencher manualmente."
+                else "Permissão de câmera negada.", Tone.FORCE)
             SecondaryButton("Permitir câmera") { launcher.launch(Manifest.permission.CAMERA) }
         } else {
             Text("Enquadre a ficha inteira, sem reflexo.", style = MaterialTheme.typography.bodyLarge)
@@ -79,12 +80,13 @@ fun CameraScreen(onCaptured: (ByteArray) -> Unit, onManual: () -> Unit, onBack: 
                     }
 
                     override fun onError(exception: ImageCaptureException) {
-                        error = "Falha na captura. Tente novamente ou preencha manualmente."
+                        error = if (onManual != null) "Falha na captura. Tente novamente ou preencha manualmente."
+                            else "Falha na captura. Tente novamente."
                     }
                 })
             }
         }
-        SecondaryButton("Preencher manualmente", onClick = onManual)
+        onManual?.let { SecondaryButton("Preencher manualmente", onClick = it) }
     }
 }
 

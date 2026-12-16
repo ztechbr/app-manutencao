@@ -16,6 +16,7 @@ import br.maximolock.domain.FieldRef
 import br.maximolock.domain.ValidationIssue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,6 +47,7 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow(RecordState())
     val state: StateFlow<RecordState> = _state.asStateFlow()
     private var readJob: Job? = null
+    private var suggestJob: Job? = null
     private val edited = mutableSetOf<String>()
 
     fun startOpening(type: CardType) {
@@ -100,15 +102,20 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
     fun setDate(value: OffsetDateTime) { edited += "data"; _state.update { it.copy(draft = it.draft.copy(occurredAt = value, dateConfirmed = false)) } }
     fun confirmDate(confirmed: Boolean) = _state.update { it.copy(draft = it.draft.copy(dateConfirmed = confirmed)) }
 
-    fun suggest(field: String, query: String, session: OfflineSession) = viewModelScope.launch {
-        val list = withContext(Dispatchers.Default) {
-            when (field) {
-                "tag" -> c.catalog.tagSuggestions(session.siteId, query, if (query.isBlank()) 0 else 8)
-                "departamento" -> c.catalog.departmentSuggestions(session.siteId, query)
-                else -> c.catalog.peopleSuggestions(session.siteId, query, 8)
+    fun suggest(field: String, query: String, session: OfflineSession) {
+        // Só a última digitação é buscada: o catálogo real tem milhares de TAGs.
+        suggestJob?.cancel()
+        suggestJob = viewModelScope.launch {
+            if (query.isNotEmpty()) delay(250)
+            val list = withContext(Dispatchers.Default) {
+                when (field) {
+                    "tag" -> c.catalog.tagSuggestions(session.siteId, query, if (query.isBlank()) 0 else 8)
+                    "departamento" -> c.catalog.departmentSuggestions(session.siteId, query)
+                    else -> c.catalog.peopleSuggestions(session.siteId, query, 8)
+                }
             }
+            _state.update { it.copy(suggestions = it.suggestions + (field to list)) }
         }
-        _state.update { it.copy(suggestions = it.suggestions + (field to list)) }
     }
 
     /** Escolha explícita do usuário (um toque); homônimos exibem matrícula e departamento. */

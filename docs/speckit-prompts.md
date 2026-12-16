@@ -16,7 +16,7 @@ Os prompts seguintes são para o chat do agente de programação, não para o sh
 
 ## 1. Constituição
 ```text
-/speckit-constitution Preserve os onze princípios, os ADRs (docs/adr, série única ADR-001–ADR-028), a governança e os limites industriais. Marque as decisões ADR-001–ADR-028 e as pendências P01–P24 (docs/decisoes.md) segundo seu status real.
+/speckit-constitution Preserve os onze princípios, os ADRs (docs/adr, série única ADR-001–ADR-035), a governança e os limites industriais. Marque as decisões ADR-001–ADR-035 e as pendências P01–P24 (docs/decisoes.md) segundo seu status real.
 ```
 
 ## 2. Especificação
@@ -102,6 +102,7 @@ Depois aplicar clarify/plan/checklist/tasks/analyze; implementação somente em 
 ## Complemento obrigatório 0.7.0 (10/12/2026) — incluir nos prompts acima
 - Constitution/specify: RF27 ([ADR-028](adr/ADR-028.md)) — tela de usuários e senhas na administração web (somente ADMIN, canal WEB, dentro das próprias unidades): criar, editar nome/perfil/unidades/ativo e redefinir senha; política de senha (10–128, letras e números, sem o login), hash Argon2id, sem exclusão.
 - Plan/tasks: T049 e AT113–AT115; verificar encerramento de sessões e concessões offline ao mudar acesso ou senha, proteção contra autorrebaixamento e último ADMIN, CSRF e auditoria sem senha.
+- Constitution/specify/tasks: RF28–RF30, RNF19, T050–T056 e AT116–AT122 ([ADR-029](adr/ADR-029.md) a [ADR-035](adr/ADR-035.md)) — ajustes do teste em campo no app Android. Não inventar medições: os testes foram manuais, sem cronômetro. RF05 segue pendente (P17) e a PoC do ADR-020 fica para implementação futura.
 
 ## Complemento obrigatório 0.6.0 (10/12/2026) — incluir nos prompts acima
 - Constitution/specify: RF25 ([ADR-027](adr/ADR-027.md)) — exportar cadastros em XLSX no layout da importação e, na importação, atualizar quando a chave já existir (`id`, senão chave natural), sem exclusão pela planilha. RF26 ([ADR-020](adr/ADR-020.md), emenda) — ficha modelo de OCR com 13 campos fixos em português (BLOQUEIO: NÚMERO DO BLOQUEIO, DEPTO, NOME DA PESSOA, TAG, OPERADOR, ELETRICISTA, DATA DD/MM/AA, HORA HH:MM, NR LACRE; SOLICITANDO O DESBLOQUEIO: SOLICITANTE, ELETRICISTA, DATA, HORA). O layout pode mudar depois, com os mesmos campos.
