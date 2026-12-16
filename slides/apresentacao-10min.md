@@ -41,7 +41,7 @@ style: |
 ---
 
 <!--
-Versão de 10 minutos, 10 slides. Foco da avaliação: (1) uso de IA, (2) dor real e solução, (3) NR-10, (4) gestão visual.
+Versão de 10 minutos, 12 slides. Foco da avaliação: (1) uso de IA, (2) dor real e solução, (3) NR-10, (4) gestão visual.
 Exportar: npx @marp-team/marp-cli slides/apresentacao-10min.md --pptx --allow-local-files --html --no-stdin
 Tempo sugerido (total cerca de 10 min) em cada nota.
 -->
@@ -54,12 +54,79 @@ Tempo sugerido (total cerca de 10 min) em cada nota.
 
 <span class="chip mcp">Google Stitch via MCP</span> <span class="chip" style="background:#fff;color:#164C37">Claude Code</span> <span class="chip" style="background:#fff;color:#164C37">GitHub Spec Kit</span> <span class="chip" style="background:#fff;color:#164C37">SDD</span>
 
-Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi usado para construí-lo.
+Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 5). Depois, **a dor do negócio e a solução** (a partir do slide 6).
 
-<!-- (0:30) -->
+<!-- (0:30) Avisar: a solução de negócio será explicada mais adiante. -->
 
 ---
 
+# IA em todas as etapas<small>Do levantamento ao teste no celular, com a pessoa decidindo</small>
+
+<div class="grid c5" style="font-size:19px">
+<div class="card"><h3>1 · Levantar</h3><span class="chip tool">Claude Code · plugin no VS Code</span><br>Levantou os <b>requisitos iniciais</b> a partir das <b>fotos da ficha de bloqueio</b> e das especificações da solução.</div>
+<div class="card"><h3>2 · Especificar</h3><span class="chip tool">Spec Kit + Claude Code</span><br><b>30 requisitos</b>, <b>122 testes de aceitação</b>, 13 versões (rc1 a rc13).</div>
+<div class="card amber"><h3>3 · Desenhar</h3><span class="chip mcp">Stitch via MCP</span><br><b>28 protótipos</b> e o sistema visual (cores, estados).</div>
+<div class="card"><h3>4 · Construir</h3><span class="chip tool">Claude Code</span><br>API, web, painel, OCR, app Android, testes e ADRs.</div>
+<div class="card"><h3>5 · Evoluir</h3><span class="chip tool">Claude Code</span><br><b>7 ajustes</b> do teste em campo, build, instalação e documentação.</div>
+</div>
+
+<div class="banner" style="margin-top:18px"><b>Pessoas:</b> aprovam cada etapa, testam no celular real e decidem o rumo. A IA acelera; <b>a pessoa decide</b>.</div>
+<p class="note" style="margin-top:10px">A solução de negócio (a dor e a aplicação final) é explicada <b>mais adiante</b>, a partir do slide 6.</p>
+
+<!-- (1:00) A IA entrou do primeiro ao último passo. O levantamento inicial foi feito com o Claude Code no VS Code. -->
+
+---
+
+# Spec Kit, Claude Code e Stitch<small>Como as ferramentas se encaixam</small>
+
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px">
+<div class="step" style="font-size:17px">Constituição</div><div class="step" style="font-size:17px">Especificar</div><div class="step" style="font-size:17px">Esclarecer</div><div class="step" style="font-size:17px">Planejar</div><div class="step" style="font-size:17px">Tarefas</div><div class="step last" style="font-size:17px">Implementar</div>
+</div>
+
+<div class="grid c3" style="font-size:20px">
+<div class="card"><h3>GitHub Spec Kit</h3>Kit aberto do GitHub para o <b>SDD</b> (desenvolvimento dirigido por especificação). Dá o <b>roteiro</b> acima e comandos <code>/speckit-…</code>. A especificação vira a <b>fonte da verdade</b>; o código é consequência.</div>
+<div class="card green"><h3>Ligação com o Claude Code</h3>Os comandos do kit são entregues ao agente: aqui, o <b>Claude Code no VS Code</b>. Ele lê <code>.specify/</code> e <code>specs/</code>, escreve spec, plano, tarefas e código, e cada passo termina com <b>revisão humana</b> do diff.</div>
+<div class="card amber"><h3>Stitch via MCP</h3><b>MCP</b> liga a IA a ferramentas externas. O <b>Stitch</b> entrou nesse conjunto: gerou o sistema visual e <b>28 telas</b> (19 app, 8 web, 1 dashboard). O Claude Code usou as mesmas cores e estados no app e na web.</div>
+</div>
+
+<p class="note" style="margin-top:14px">Regra da constituição: <b>"prevalece sobre plano, tarefas e sugestões de agentes"</b>. Cada decisão vira um <b>ADR</b> versionado junto do código.</p>
+
+<!-- (1:10) Explicar o que é o Spec Kit, como se liga ao Claude Code e onde o Stitch (MCP) entra. -->
+
+---
+
+# Construção e evolução<small>De uma especificação a um app testado em celular real</small>
+
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+<div class="card"><span class="chip green">até 02/12</span><h3>Especificar</h3>13 versões (rc1 a rc13): constituição, requisitos e testes antes do código. Protótipos no Stitch.</div>
+<div class="card"><span class="chip green">03/12</span><h3>MVP 0.1.0</h3>API, web, painel e app Android, com dados sintéticos e testes automatizados.</div>
+<div class="card"><span class="chip green">03 a 10/12</span><h3>Versões 0.2 a 0.7</h3>Publicação no Easypanel, SQLite, senha da TI no app, importação e exportação, ficha para OCR e usuários.</div>
+<div class="card amber"><span class="chip amber">14 e 15/12</span><h3>Teste em campo</h3>Celular real: <b>7 ajustes</b> (ADR-029 a 035) e <b>SDD realinhado</b> (requisitos RF28 a RF30).</div>
+</div>
+
+<div class="banner" style="margin-top:16px"><b>Cada ciclo:</b> a pessoa pede, a IA implementa, <b>a pessoa testa e aprova</b>, e a decisão é registrada em ADR. Segredos ficam fora do Git, e <b>não há IA em nuvem</b> no produto.</div>
+
+<!-- (1:00) Mostrar a evolução. Datas conforme CHANGELOG. -->
+---
+# O quanto de IA foi usado<small>Números contados no repositório</small>
+
+<div class="grid c4">
+<div class="kpi"><div class="n">17/17</div><div class="t">commits com coautoria do Claude Code</div></div>
+<div class="kpi"><div class="n">9,4 mil</div><div class="t">linhas de código e testes (Python e Kotlin)</div></div>
+<div class="kpi"><div class="n">70+</div><div class="t">documentos de especificação e apoio</div></div>
+<div class="kpi"><div class="n">35</div><div class="t">decisões de arquitetura (ADRs)</div></div>
+<div class="kpi"><div class="n">30</div><div class="t">requisitos funcionais</div></div>
+<div class="kpi"><div class="n">122</div><div class="t">testes de aceitação documentados (a maioria antes do código)</div></div>
+<div class="kpi"><div class="n">102</div><div class="t">testes automatizados (90 Python e 12 Kotlin)</div></div>
+<div class="kpi"><div class="n">28</div><div class="t">protótipos de tela gerados no Stitch</div></div>
+</div>
+
+<p class="note" style="margin-top:14px">Código e documentos escritos com IA <b>e revisados por pessoas</b>. O que a IA não validou ficou escrito (modelo de OCR, MDM, ambiente real).</p>
+<div class="banner" style="margin-top:12px"><b>A seguir:</b> a dor do negócio e como ficou a aplicação final.</div>
+
+<!-- (0:50) Contagem: 6.400 linhas Python + 2.900 Kotlin; 17 commits de 03 a 15/12/2026, todos com Co-Authored-By Claude. -->
+
+---
 # A dor real<small>Ninguém enxerga, num só lugar, o que está bloqueado agora</small>
 
 <div style="display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;margin-bottom:6px;font-weight:700;font-size:20px"><div style="color:#B42318">Hoje, no papel</div><div></div><div style="color:#164C37">Com o Maximo Lock</div></div>
@@ -72,8 +139,7 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <!-- (1:00) Contar a dor primeiro. Bloqueios elétricos, mecânicos e cartões FORCE. O sistema documenta; não substitui o procedimento físico. -->
 
 ---
-
-# A solução<small>Do cartão de papel ao painel, em cinco passos</small>
+# A aplicação final, construída por IA<small>Do cartão de papel ao painel, em cinco passos</small>
 
 <div class="flow"><div class="step">Foto da ficha</div><div class="step">Conferência humana</div><div class="step">Salva no aparelho, mesmo offline</div><div class="step">Sincroniza com o servidor</div><div class="step last">Dashboard da fábrica</div></div>
 
@@ -88,7 +154,6 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <!-- (0:50) -->
 
 ---
-
 # Gestão visual<small>Tudo que está bloqueado, num olhar</small>
 
 <div style="display:grid;grid-template-columns:42% 58%;gap:20px;align-items:center">
@@ -107,7 +172,6 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <!-- (1:00) Exibição em TV: a definir (P08). -->
 
 ---
-
 # NR-10<small>O que o sistema apoia, e o que não faz</small>
 
 <table>
@@ -124,56 +188,6 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <!-- (1:00) Fonte: docs/nr10-compliance.md. Dizer "apoia a NR-10", não "certifica". -->
 
 ---
-
-# IA em todas as etapas<small>Do levantamento ao teste no celular, com a pessoa decidindo</small>
-
-<div class="grid c5" style="font-size:19px">
-<div class="card"><h3>1 · Levantar</h3><span class="chip tool">Assistente de IA (chat)</span><br>Problema e fotos da ficha viraram <b>23 perguntas</b>.</div>
-<div class="card"><h3>2 · Especificar</h3><span class="chip tool">Spec Kit</span><br><b>27 requisitos</b>, <b>115 testes de aceitação</b>, 13 versões (rc1 a rc13).</div>
-<div class="card amber"><h3>3 · Desenhar</h3><span class="chip mcp">Stitch via MCP</span><br><b>28 protótipos</b> e o sistema visual (cores, estados).</div>
-<div class="card"><h3>4 · Construir</h3><span class="chip tool">Claude Code</span><br>API, web, painel, OCR, app Android, testes e ADRs.</div>
-<div class="card"><h3>5 · Evoluir</h3><span class="chip tool">Claude Code</span><br><b>7 ajustes</b> do teste em campo, build, instalação e documentação.</div>
-</div>
-
-<div class="banner" style="margin-top:18px"><b>Pessoas:</b> aprovam cada etapa, testam no celular real e decidem o rumo. A IA acelera; <b>a pessoa decide</b>.</div>
-
-<!-- (1:00) A IA entrou do primeiro ao último passo. MCP liga a IA a ferramentas externas; o Stitch foi usado por MCP junto ao agente. -->
-
----
-
-# O quanto de IA foi usado<small>Números contados no repositório</small>
-
-<div class="grid c4">
-<div class="kpi"><div class="n">16/16</div><div class="t">commits com coautoria do Claude Code</div></div>
-<div class="kpi"><div class="n">9,4 mil</div><div class="t">linhas de código e testes (Python e Kotlin)</div></div>
-<div class="kpi"><div class="n">70+</div><div class="t">documentos de especificação e apoio</div></div>
-<div class="kpi"><div class="n">35</div><div class="t">decisões de arquitetura (ADRs)</div></div>
-<div class="kpi"><div class="n">27</div><div class="t">requisitos funcionais</div></div>
-<div class="kpi"><div class="n">115</div><div class="t">testes de aceitação escritos antes do código</div></div>
-<div class="kpi"><div class="n">102</div><div class="t">testes automatizados (90 Python e 12 Kotlin)</div></div>
-<div class="kpi"><div class="n">28</div><div class="t">protótipos de tela gerados no Stitch</div></div>
-</div>
-
-<p class="note" style="margin-top:14px">Código e documentos escritos com IA <b>e revisados por pessoas</b>. O que a IA não validou ficou escrito (modelo de OCR, MDM, ambiente real).</p>
-
-<!-- (0:50) Contagem: 6.400 linhas Python + 2.900 Kotlin; 16 commits de 03 a 11/12/2026, todos com Co-Authored-By Claude. -->
-
----
-
-# Como a IA foi conduzida<small>Especificar antes, usar MCP e manter a pessoa no comando</small>
-
-<div class="grid c3">
-<div class="card"><h3>SDD: especificar antes</h3><ul><li>A especificação é a <b>fonte da verdade</b>.</li><li><b>Constituição</b> com 11 princípios.</li><li>Cada decisão vira <b>ADR</b>, junto do código.</li></ul></div>
-<div class="card amber"><h3>Design por MCP (Stitch)</h3><ul><li><b>MCP</b> liga a IA a ferramentas externas.</li><li>O Stitch gerou o sistema visual e <b>28 telas</b>: 19 do app, 8 da web e 1 do dashboard.</li><li>O agente usou os mesmos <b>tokens</b> (cores e estados) no app.</li></ul></div>
-<div class="card dark"><h3>Pessoa no comando</h3><ul><li>Revisão humana do diff.</li><li>Ação irreversível pede confirmação.</li><li>Segredos fora do Git; <b>sem IA em nuvem</b> no produto.</li><li>Dados sintéticos; no teste, nomes abreviados.</li></ul></div>
-</div>
-
-<p class="note" style="margin-top:14px">Regra da constituição: <b>"prevalece sobre plano, tarefas e sugestões de agentes"</b>. Os protótipos são referência: fontes e ícones ficam locais, sem CDN.</p>
-
-<!-- (0:50) -->
-
----
-
 # Teste em campo<small>O celular real achou o que os testes automáticos não acharam</small>
 
 <table>
@@ -192,7 +206,6 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <!-- (1:00) Cada achado virou ajuste e ADR. Inclui uma falha de contagem do servidor, que o Zaroni vai corrigir. -->
 
 ---
-
 <!-- _class: fim -->
 
 # Resultado e próximos passos
@@ -203,8 +216,23 @@ Dois eixos: o **problema real** que o sistema resolve e o **quanto de IA** foi u
 <div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Futuro</h3>IBM Maximo (OS prévia), Active Directory e exibição em TV.</div>
 </div>
 
-<p style="margin-top:22px;font-size:26px"><b>A IA acelera; a pessoa decide.</b> Especifique primeiro, registre cada decisão e exija evidência.</p>
+<p style="margin-top:26px;font-size:26px"><b>A IA acelera; a pessoa decide.</b> Especifique primeiro, registre cada decisão e exija evidência.</p>
 
-<div style="display:flex;align-items:center;gap:28px;margin-top:10px"><img src="img/maximo-lock-horizontal.png" style="width:300px;background:#fff;border-radius:14px;padding:8px 16px"><div>Repositório: <b>ztechbr/app-manutencao</b><br>Perguntas?</div></div>
 
-<!-- (0:40) -->
+
+<!-- (0:30) -->
+
+---
+
+<!-- _class: fim -->
+
+<img src="img/maximo-lock-horizontal.png" style="width:380px; background:#fff; border-radius:16px; padding:8px 18px;">
+
+# Obrigado<small style="color:#DCEEE3">Perguntas?</small>
+
+<div class="grid c2" style="margin-top:20px;font-size:23px">
+<div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Ricardo Fujihara</h3>https://github.com/ricardo-fujihara/app-manutencao</div>
+<div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Rodrigo Zaroni</h3>https://github.com/ztechbr/app-manutencao</div>
+</div>
+
+<!-- (0:20) -->
