@@ -13,6 +13,7 @@ style: |
   section.capa h1, section.fim h1 { color: #fff; border-left-color: #F2B84B; }
   section.capa b, section.fim b, section.capa strong, section.fim strong { color: #fff; }
   section.capa::after, section.fim::after { color: #DCEEE3; }
+  section.anexo { background: #fff; padding-top: 30px; } section.anexo h1 { font-size: 30px; margin-bottom: 10px; }
   .grid { display: grid; gap: 14px; }
   .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: 1fr 1fr 1fr; } .c4 { grid-template-columns: repeat(4, 1fr); } .c5 { grid-template-columns: repeat(5, 1fr); }
   .card { background: #fff; border: 1px solid #CBD8D0; border-radius: 14px; padding: 12px 16px; line-height: 1.3; }
@@ -41,7 +42,7 @@ style: |
 ---
 
 <!--
-Versão de 10 minutos, 12 slides. Foco da avaliação: (1) uso de IA, (2) dor real e solução, (3) NR-10, (4) gestão visual.
+Versão de 10 minutos, 13 slides. Foco da avaliação: (1) uso de IA, (2) dor real e solução, (3) NR-10, (4) gestão visual.
 Exportar: npx @marp-team/marp-cli slides/apresentacao-10min.md --pptx --allow-local-files --html --no-stdin
 Tempo sugerido (total cerca de 10 min) em cada nota.
 -->
@@ -54,47 +55,44 @@ Tempo sugerido (total cerca de 10 min) em cada nota.
 
 <span class="chip mcp">Google Stitch via MCP</span> <span class="chip" style="background:#fff;color:#164C37">Claude Code</span> <span class="chip" style="background:#fff;color:#164C37">GitHub Spec Kit</span> <span class="chip" style="background:#fff;color:#164C37">SDD</span>
 
-Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 5). Depois, **a dor do negócio e a solução** (a partir do slide 6).
+Primeiro, **como a IA foi usada** (slides 2 a 4). Depois, **o objetivo, a solução e o aplicativo rodando** (slides 5 a 8) e, no fim, **o quanto de IA foi usado** (slide 11).
 
 <!-- (0:30) Avisar: a solução de negócio será explicada mais adiante. -->
 
 ---
-
 # IA em todas as etapas<small>Do levantamento ao teste no celular, com a pessoa decidindo</small>
 
 <div class="grid c5" style="font-size:19px">
 <div class="card"><h3>1 · Levantar</h3><span class="chip tool">Claude Code · plugin no VS Code</span><br>Levantou os <b>requisitos iniciais</b> a partir das <b>fotos da ficha de bloqueio</b> e das especificações da solução.</div>
-<div class="card"><h3>2 · Especificar</h3><span class="chip tool">Spec Kit + Claude Code</span><br><b>30 requisitos</b>, <b>122 testes de aceitação</b>, 13 versões (rc1 a rc13).</div>
+<div class="card"><h3>2 · Especificar</h3><span class="chip tool">Spec Kit + Claude Code</span><br><b>30 requisitos</b>, <b>121 testes de aceitação</b>, 13 versões (rc1 a rc13).</div>
 <div class="card amber"><h3>3 · Desenhar</h3><span class="chip mcp">Stitch via MCP</span><br><b>28 protótipos</b> e o sistema visual (cores, estados).</div>
 <div class="card"><h3>4 · Construir</h3><span class="chip tool">Claude Code</span><br>API, web, painel, OCR, app Android, testes e ADRs.</div>
 <div class="card"><h3>5 · Evoluir</h3><span class="chip tool">Claude Code</span><br><b>7 ajustes</b> do teste em campo, build, instalação e documentação.</div>
 </div>
 
 <div class="banner" style="margin-top:18px"><b>Pessoas:</b> aprovam cada etapa, testam no celular real e decidem o rumo. A IA acelera; <b>a pessoa decide</b>.</div>
-<p class="note" style="margin-top:10px">A solução de negócio (a dor e a aplicação final) é explicada <b>mais adiante</b>, a partir do slide 6.</p>
+<p class="note" style="margin-top:10px">A solução de negócio (a dor e a aplicação final) é explicada <b>mais adiante</b>, a partir do slide 5.</p>
 
 <!-- (1:00) A IA entrou do primeiro ao último passo. O levantamento inicial foi feito com o Claude Code no VS Code. -->
 
 ---
-
 # Spec Kit, Claude Code e Stitch<small>Como as ferramentas se encaixam</small>
 
 <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px">
 <div class="step" style="font-size:17px">Constituição</div><div class="step" style="font-size:17px">Especificar</div><div class="step" style="font-size:17px">Esclarecer</div><div class="step" style="font-size:17px">Planejar</div><div class="step" style="font-size:17px">Tarefas</div><div class="step last" style="font-size:17px">Implementar</div>
 </div>
 
-<div class="grid c3" style="font-size:20px">
+<div class="grid c3" style="font-size:19px">
 <div class="card"><h3>GitHub Spec Kit</h3>Kit aberto do GitHub para o <b>SDD</b> (desenvolvimento dirigido por especificação). Dá o <b>roteiro</b> acima e comandos <code>/speckit-…</code>. A especificação vira a <b>fonte da verdade</b>; o código é consequência.</div>
 <div class="card green"><h3>Ligação com o Claude Code</h3>Os comandos do kit são entregues ao agente: aqui, o <b>Claude Code no VS Code</b>. Ele lê <code>.specify/</code> e <code>specs/</code>, escreve spec, plano, tarefas e código, e cada passo termina com <b>revisão humana</b> do diff.</div>
 <div class="card amber"><h3>Stitch via MCP</h3><b>MCP</b> liga a IA a ferramentas externas. O <b>Stitch</b> entrou nesse conjunto: gerou o sistema visual e <b>28 telas</b> (19 app, 8 web, 1 dashboard). O Claude Code usou as mesmas cores e estados no app e na web.</div>
 </div>
 
-<p class="note" style="margin-top:14px">Regra da constituição: <b>"prevalece sobre plano, tarefas e sugestões de agentes"</b>. Cada decisão vira um <b>ADR</b> versionado junto do código.</p>
+<div class="card dark" style="margin-top:12px;font-size:20px"><h3>O que é um ADR?</h3><b>Architecture Decision Record</b>: um registro curto e datado de <b>cada decisão importante</b> (contexto, decisão, alternativas e consequências), guardado junto do código. Assim, qualquer pessoa ou IA entende <b>por que</b> o sistema é como é. O projeto tem <b>35 ADRs</b>.</div>
 
 <!-- (1:10) Explicar o que é o Spec Kit, como se liga ao Claude Code e onde o Stitch (MCP) entra. -->
 
 ---
-
 # Construção e evolução<small>De uma especificação a um app testado em celular real</small>
 
 <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
@@ -107,27 +105,9 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 <div class="banner" style="margin-top:16px"><b>Cada ciclo:</b> a pessoa pede, a IA implementa, <b>a pessoa testa e aprova</b>, e a decisão é registrada em ADR. Segredos ficam fora do Git, e <b>não há IA em nuvem</b> no produto.</div>
 
 <!-- (1:00) Mostrar a evolução. Datas conforme CHANGELOG. -->
----
-# O quanto de IA foi usado<small>Números contados no repositório</small>
-
-<div class="grid c4">
-<div class="kpi"><div class="n">17/17</div><div class="t">commits com coautoria do Claude Code</div></div>
-<div class="kpi"><div class="n">9,4 mil</div><div class="t">linhas de código e testes (Python e Kotlin)</div></div>
-<div class="kpi"><div class="n">70+</div><div class="t">documentos de especificação e apoio</div></div>
-<div class="kpi"><div class="n">35</div><div class="t">decisões de arquitetura (ADRs)</div></div>
-<div class="kpi"><div class="n">30</div><div class="t">requisitos funcionais</div></div>
-<div class="kpi"><div class="n">122</div><div class="t">testes de aceitação documentados (a maioria antes do código)</div></div>
-<div class="kpi"><div class="n">102</div><div class="t">testes automatizados (90 Python e 12 Kotlin)</div></div>
-<div class="kpi"><div class="n">28</div><div class="t">protótipos de tela gerados no Stitch</div></div>
-</div>
-
-<p class="note" style="margin-top:14px">Código e documentos escritos com IA <b>e revisados por pessoas</b>. O que a IA não validou ficou escrito (modelo de OCR, MDM, ambiente real).</p>
-<div class="banner" style="margin-top:12px"><b>A seguir:</b> a dor do negócio e como ficou a aplicação final.</div>
-
-<!-- (0:50) Contagem: 6.400 linhas Python + 2.900 Kotlin; 17 commits de 03 a 15/12/2026, todos com Co-Authored-By Claude. -->
 
 ---
-# A dor real<small>Ninguém enxerga, num só lugar, o que está bloqueado agora</small>
+# Objetivo do projeto<small style="font-size:21px;color:#164C37;font-weight:600">Criar um sistema para controle de Bloqueios Elétricos em área Industrial, em conformidade com a NR-10</small>
 
 <div style="display:grid;grid-template-columns:1fr 36px 1fr;gap:8px;margin-bottom:6px;font-weight:700;font-size:20px"><div style="color:#B42318">Hoje, no papel</div><div></div><div style="color:#164C37">Com o Maximo Lock</div></div>
 <div class="row"><div class="card red">Fichas preenchidas <b style="color:#B42318">à mão</b></div><div class="arrow">→</div><div class="card green">Registro no celular, com foto e <b>conferência humana</b></div></div>
@@ -135,6 +115,7 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 <div class="row"><div class="card red">Áreas da fábrica <b style="color:#B42318">sem rede</b></div><div class="arrow">→</div><div class="card green">Funciona <b>offline</b> e sincroniza depois</div></div>
 <div class="row"><div class="card red">Quem abriu, quem desbloqueou e quando: <b style="color:#B42318">espalhado</b></div><div class="arrow">→</div><div class="card green">Responsáveis, data e hora, <b>fotos inicial e final</b></div></div>
 <div class="row"><div class="card red">Baixa <b style="color:#B42318">sem comprovação</b></div><div class="arrow">→</div><div class="card green">Baixa só confirmada com <b>foto final validada</b></div></div>
+<div class="banner" style="margin-top:6px;font-size:18px;padding:8px 16px"><b>NR-10:</b> o sistema <b>apoia</b> (rastreabilidade, baixa com foto, auditoria). Não substitui análise de risco, bloqueio físico nem autorização de trabalho.</div>
 
 <!-- (1:00) Contar a dor primeiro. Bloqueios elétricos, mecânicos e cartões FORCE. O sistema documenta; não substitui o procedimento físico. -->
 
@@ -172,20 +153,19 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 <!-- (1:00) Exibição em TV: a definir (P08). -->
 
 ---
-# NR-10<small>O que o sistema apoia, e o que não faz</small>
+# O aplicativo Android rodando<small>Galaxy A32, no celular real: tela inicial do operador</small>
 
-<table>
-<tr><th style="width:30%">Necessidade (apoio à NR-10)</th><th>O que o Maximo Lock faz</th></tr>
-<tr><td><b>Rastreabilidade</b></td><td>Abertura e desbloqueio com data, hora, responsáveis e <b>fotos inicial e final</b>; histórico sem exclusão; auditoria</td></tr>
-<tr><td><b>Baixa confiável</b></td><td>Só é confirmada com <b>foto final validada</b> pelo servidor</td></tr>
-<tr><td><b>Correção de registros</b></td><td><b>Só administrador</b>, com justificativa, auditada</td></tr>
-<tr><td><b>Ordem de Serviço</b> (item 10.11.2)</td><td>Campo de referência hoje; <b>integração com IBM Maximo prevista</b></td></tr>
-<tr><td><b>Contingência sem rede</b></td><td>Registra no aparelho e avisa que <b>não há OS confirmada</b></td></tr>
-</table>
+<div style="display:grid;grid-template-columns:400px 1fr;gap:34px;align-items:center">
+<div style="text-align:center"><img src="img/app-inicio.png" style="height:470px;border-radius:16px;border:3px solid #164C37;box-shadow:0 6px 18px rgba(0,0,0,.2)"><div class="note" style="margin-top:6px">Tela inicial · dados fictícios de demonstração</div></div>
+<div class="grid" style="gap:12px">
+<div class="card green"><h3>Registrar abertura</h3>Foto da ficha, conferência e salvar no aparelho.</div>
+<div class="card green"><h3>Registrar DESBLOQUEIO</h3>Lista os cartões aguardando e aceita a <b>foto final</b>.</div>
+<div class="card"><h3>Meus cartões e Pendências</h3>Situação de cada cartão e o que ainda não foi enviado.</div>
+<div class="card"><h3>Funciona offline</h3>Mostra até quando a autorização offline vale; <b>Sincronizar</b> envia ao servidor.</div>
+</div>
+</div>
 
-<div class="banner"><b>Limite declarado:</b> não substitui análise de risco, bloqueio físico nem autorização de trabalho. É apoio, não certificação.</div>
-
-<!-- (1:00) Fonte: docs/nr10-compliance.md. Dizer "apoia a NR-10", não "certifica". -->
+<!-- (0:50) Captura real do app no celular. -->
 
 ---
 # Teste em campo<small>O celular real achou o que os testes automáticos não acharam</small>
@@ -213,7 +193,7 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 <div class="grid c3" style="margin-top:8px">
 <div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Pronto</h3>API, web, painel, worker OCR e app Android, <b>testado em celular real</b> e offline.</div>
 <div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Falta para o piloto</h3>Modelo de OCR (P17), ficha em campo (P24), frota e MDM (P14), fichas mecânica e FORCE.</div>
-<div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Futuro</h3>IBM Maximo (OS prévia), Active Directory e exibição em TV.</div>
+<div class="card dark" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)"><h3>Futuro</h3>IBM Maximo (OS prévia), Active Directory, exibição em TV e <b>migração do SQLite para PostgreSQL ou SQL Server</b>.</div>
 </div>
 
 <p style="margin-top:26px;font-size:26px"><b>A IA acelera; a pessoa decide.</b> Especifique primeiro, registre cada decisão e exija evidência.</p>
@@ -223,7 +203,24 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 <!-- (0:30) -->
 
 ---
+# O quanto de IA foi usado<small>Números contados no repositório</small>
 
+<div class="grid c4">
+<div class="kpi"><div class="n">17/17</div><div class="t">commits com coautoria do Claude Code</div></div>
+<div class="kpi"><div class="n">9,4 mil</div><div class="t">linhas de código e testes (Python e Kotlin)</div></div>
+<div class="kpi"><div class="n">13</div><div class="t">versões da especificação (rc1 a rc13)</div></div>
+<div class="kpi"><div class="n">35</div><div class="t">decisões de arquitetura (ADRs)</div></div>
+<div class="kpi"><div class="n">30</div><div class="t">requisitos funcionais</div></div>
+<div class="kpi"><div class="n">121</div><div class="t">testes de aceitação documentados (a maioria antes do código)</div></div>
+<div class="kpi"><div class="n">102</div><div class="t">testes automatizados (90 Python e 12 Kotlin)</div></div>
+<div class="kpi"><div class="n">28</div><div class="t">protótipos de tela gerados no Stitch</div></div>
+</div>
+
+<p class="note" style="margin-top:14px">Código e documentos escritos com IA <b>e revisados por pessoas</b>. O que a IA não validou ficou escrito (modelo de OCR, MDM, ambiente real).</p>
+
+<!-- (0:50) Contagem: 6.400 linhas Python + 2.900 Kotlin; 17 commits de 03 a 15/12/2026, todos com Co-Authored-By Claude. -->
+
+---
 <!-- _class: fim -->
 
 <img src="img/maximo-lock-horizontal.png" style="width:380px; background:#fff; border-radius:16px; padding:8px 18px;">
@@ -236,3 +233,12 @@ Primeiro, **como e quanto a IA foi usada** para construir o sistema (slides 2 a 
 </div>
 
 <!-- (0:20) -->
+
+---
+<!-- _class: anexo -->
+
+# Anexo · Modelo entidade-relacionamento (MER)<small>Banco central do servidor, conforme os modelos do código</small>
+
+<svg viewBox="0 0 1160 420" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif"><g><rect x="0" y="0" width="210" height="81" rx="8" fill="#fff" stroke="#995600" stroke-width="2"/><path d="M0 8 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#995600"/><text x="105.0" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">devices</text><text x="8" y="38" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="34" y="38" font-size="13" fill="#172D24">id</text><text x="8" y="55" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="34" y="55" font-size="13" fill="#172D24">user_id</text><text x="34" y="72" font-size="13" fill="#172D24">plataforma, revogado</text></g><g><rect x="237" y="0" width="210" height="81" rx="8" fill="#fff" stroke="#995600" stroke-width="2"/><path d="M237 8 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#995600"/><text x="342.0" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">users</text><text x="245" y="38" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="271" y="38" font-size="13" fill="#172D24">id</text><text x="271" y="55" font-size="13" fill="#172D24">login, nome, perfil</text><text x="271" y="72" font-size="13" fill="#172D24">ativo</text></g><g><rect x="474" y="0" width="210" height="64" rx="8" fill="#fff" stroke="#237A50" stroke-width="2"/><path d="M474 8 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#237A50"/><text x="579.0" y="17" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">sites</text><text x="482" y="38" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="508" y="38" font-size="13" fill="#172D24">id</text><text x="508" y="55" font-size="13" fill="#172D24">code, nome</text></g><g><rect x="0" y="105" width="210" height="81" rx="8" fill="#fff" stroke="#237A50" stroke-width="2"/><path d="M0 113 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#237A50"/><text x="105.0" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">cost_centers</text><text x="8" y="143" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="34" y="143" font-size="13" fill="#172D24">id</text><text x="8" y="160" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="34" y="160" font-size="13" fill="#172D24">site_id</text><text x="34" y="177" font-size="13" fill="#172D24">code, descrição</text></g><g><rect x="237" y="105" width="210" height="98" rx="8" fill="#fff" stroke="#237A50" stroke-width="2"/><path d="M237 113 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#237A50"/><text x="342.0" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">departments</text><text x="245" y="143" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="271" y="143" font-size="13" fill="#172D24">id</text><text x="245" y="160" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="271" y="160" font-size="13" fill="#172D24">site_id</text><text x="245" y="177" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="271" y="177" font-size="13" fill="#172D24">cost_center_id</text><text x="271" y="194" font-size="13" fill="#172D24">code, nome</text></g><g><rect x="474" y="105" width="210" height="98" rx="8" fill="#fff" stroke="#237A50" stroke-width="2"/><path d="M474 113 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#237A50"/><text x="579.0" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">people</text><text x="482" y="143" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="508" y="143" font-size="13" fill="#172D24">id</text><text x="482" y="160" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="508" y="160" font-size="13" fill="#172D24">site_id</text><text x="482" y="177" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="508" y="177" font-size="13" fill="#172D24">department_id</text><text x="508" y="194" font-size="13" fill="#172D24">nome, matrícula</text></g><g><rect x="711" y="105" width="210" height="98" rx="8" fill="#fff" stroke="#237A50" stroke-width="2"/><path d="M711 113 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#237A50"/><text x="816.0" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">tag_targets</text><text x="719" y="143" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="745" y="143" font-size="13" fill="#172D24">id</text><text x="719" y="160" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="745" y="160" font-size="13" fill="#172D24">site_id</text><text x="719" y="177" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="745" y="177" font-size="13" fill="#172D24">parent_id (hierarquia)</text><text x="745" y="194" font-size="13" fill="#172D24">tag, nível</text></g><g><rect x="948" y="105" width="210" height="132" rx="8" fill="#fff" stroke="#164C37" stroke-width="2"/><path d="M948 113 a8 8 0 0 1 8 -8 h194 a8 8 0 0 1 8 8 v16 h-210 z" fill="#164C37"/><text x="1053.0" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">cards</text><text x="956" y="143" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="982" y="143" font-size="13" fill="#172D24">id</text><text x="956" y="160" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="982" y="160" font-size="13" fill="#172D24">site_id</text><text x="956" y="177" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="982" y="177" font-size="13" fill="#172D24">created_by → users</text><text x="982" y="194" font-size="13" fill="#172D24">tipo, serial, TAG (texto)</text><text x="982" y="211" font-size="13" fill="#172D24">estado_doc, versão</text><text x="982" y="228" font-size="13" fill="#172D24">baixa_confirmada_em</text></g><g><rect x="596" y="300" width="130" height="81" rx="8" fill="#fff" stroke="#164C37" stroke-width="2"/><path d="M596 308 a8 8 0 0 1 8 -8 h114 a8 8 0 0 1 8 8 v16 h-130 z" fill="#164C37"/><text x="661.0" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">unlocks</text><text x="604" y="338" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="630" y="338" font-size="13" fill="#172D24">card_id (FK)</text><text x="630" y="355" font-size="13" fill="#172D24">occurred_at</text><text x="630" y="372" font-size="13" fill="#172D24">recorded_by</text></g><g><rect x="738" y="300" width="130" height="98" rx="8" fill="#fff" stroke="#164C37" stroke-width="2"/><path d="M738 308 a8 8 0 0 1 8 -8 h114 a8 8 0 0 1 8 8 v16 h-130 z" fill="#164C37"/><text x="803.0" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">evidences</text><text x="746" y="338" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="772" y="338" font-size="13" fill="#172D24">id</text><text x="746" y="355" font-size="11" font-weight="700" fill="#237A50">FK</text><text x="772" y="355" font-size="13" fill="#172D24">card_id</text><text x="772" y="372" font-size="13" fill="#172D24">fase, sha256</text><text x="772" y="389" font-size="13" fill="#172D24">estado</text></g><g><rect x="880" y="300" width="130" height="64" rx="8" fill="#fff" stroke="#164C37" stroke-width="2"/><path d="M880 308 a8 8 0 0 1 8 -8 h114 a8 8 0 0 1 8 8 v16 h-130 z" fill="#164C37"/><text x="945.0" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">os_references</text><text x="888" y="338" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="914" y="338" font-size="13" fill="#172D24">card_id (FK)</text><text x="914" y="355" font-size="13" fill="#172D24">numero, modo</text></g><g><rect x="1022" y="300" width="130" height="81" rx="8" fill="#fff" stroke="#164C37" stroke-width="2"/><path d="M1022 308 a8 8 0 0 1 8 -8 h114 a8 8 0 0 1 8 8 v16 h-130 z" fill="#164C37"/><text x="1087.0" y="317" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">card_events</text><text x="1030" y="338" font-size="11" font-weight="700" fill="#B8860B">PK</text><text x="1056" y="338" font-size="13" fill="#172D24">id</text><text x="1056" y="355" font-size="13" fill="#172D24">card_id, tipo</text><text x="1056" y="372" font-size="13" fill="#172D24">versão, payload</text></g><path d="M579 62 V92 M105 92 H1053 M105 92 V105 M342 92 V105 M579 92 V105 M816 92 V105 M1053 92 V105" stroke="#52665B" stroke-width="1.6" fill="none"/><text x="590" y="78" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">1</text><text x="113" y="103" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="350" y="103" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="587" y="103" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="824" y="103" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="1061" y="103" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="1012" y="90" text-anchor="end" font-size="12" font-weight="700" fill="#237A50">site_id</text><path d="M447 30 H474" stroke="#52665B" stroke-width="1.6" fill="none"/><text x="460" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#237A50">N:N</text><path d="M210 30 H237" stroke="#52665B" stroke-width="1.6" fill="none"/><text x="223" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#237A50">1:N</text><path d="M210 140 H237 M447 140 H474" stroke="#52665B" stroke-width="1.6" fill="none"/><text x="223" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#237A50">1:N</text><text x="460" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="#237A50">1:N</text><path d="M1053 255 V282 M661 282 H1087 M661 282 V300 M803 282 V300 M945 282 V300" stroke="#52665B" stroke-width="1.6" fill="none"/><path d="M1087 282 V300" stroke="#52665B" stroke-width="1.6" fill="none" stroke-dasharray="5 4"/><text x="1063" y="272" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">1</text><text x="669.0" y="296" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">1</text><text x="811.0" y="296" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><text x="953.0" y="296" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">1</text><text x="1095.0" y="296" text-anchor="start" font-size="12" font-weight="700" fill="#237A50">N</text><rect x="0" y="262" width="565" height="150" rx="10" fill="#FFF1D6" stroke="#EBCB8B"/><text x="14" y="286" font-size="14" font-weight="700" fill="#995600">Como ler</text><text x="14" y="308" font-size="13" fill="#172D24">Linha cheia: chave estrangeira (FK); tracejada: ligação lógica sem FK.</text><text x="14" y="328" font-size="13" fill="#172D24">1 = um, N = muitos. Cartão guarda pessoa, departamento e TAG como</text><text x="14" y="348" font-size="13" fill="#172D24">texto e cópia do momento (snapshot), sem FK: histórico não muda.</text><text x="14" y="368" font-size="13" fill="#172D24">users ↔ sites pela tabela user_sites. Também: audit_events, proposals,</text><text x="14" y="388" font-size="13" fill="#172D24">inbox, conflicts, quarantine, recognition_jobs, auth_sessions, offline_grants.</text><text x="14" y="406" font-size="11" fill="#52665B">PK = chave primária · FK = chave estrangeira · fonte: backend/maximolock/infra/models_*.py</text></svg>
+
+<!-- Anexo, fora do tempo da apresentação. -->
