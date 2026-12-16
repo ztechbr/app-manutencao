@@ -15,7 +15,7 @@ Ratificação operacional e evidências de piloto continuam pendentes. Um ADR no
 | rc1 | [ADR-005](ADR-005.md) | Evidências fotográficas e revisão humana obrigatórias | Proposta |
 | rc1 | [ADR-006](ADR-006.md) | Identidade offline provisionada e acesso por perfil | Proposta |
 | rc1 | [ADR-007](ADR-007.md) | Servidor central original: Windows Server, FastAPI, SQL Server Express, Streamlit | Banco substituído pelo ADR-025; restante detalhado pelos ADR-018/019 |
-| rc3 | [ADR-008](ADR-008.md) | Reconhecimento exclusivamente embarcado no mobile e metas de adoção | Vigente |
+| rc3 | [ADR-008](ADR-008.md) | Reconhecimento exclusivamente embarcado no mobile e metas de adoção | Vigente; leitura ainda não entregue (emenda de 15/12/2026) |
 | rc4 | [ADR-009](ADR-009.md) | Reconhecimento assistido por catálogos locais e matrícula | Vigente |
 | rc5 | [ADR-010](ADR-010.md) | Hierarquia de TAGs informativa | Vigente |
 | rc6 | [ADR-011](ADR-011.md) | Web operacional no PC com OCR no servidor interno | Vigente; emendada pelo ADR-022 |
@@ -36,6 +36,13 @@ Ratificação operacional e evidências de piloto continuam pendentes. Um ADR no
 | 0.4.0 · 08/12/2026 | [ADR-026](ADR-026.md) | Configuração do servidor no app protegida por senha da TI | Vigente |
 | 0.6.0 · 10/12/2026 | [ADR-027](ADR-027.md) | Exportação e importação de cadastros com atualização pela chave | Vigente |
 | 0.7.0 · 10/12/2026 | [ADR-028](ADR-028.md) | Gestão de usuários e senhas na administração web | Vigente |
+| Teste em campo · 15/12/2026 | [ADR-029](ADR-029.md) | Lista de cartões aguardando desbloqueio | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-030](ADR-030.md) | Campo Eletricista (executor) no app | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-031](ADR-031.md) | Desbloqueio sem foto com segunda confirmação | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-032](ADR-032.md) | Voltar e Cancelar na conferência | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-033](ADR-033.md) | Busca de TAG com catálogo grande | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-034](ADR-034.md) | Foto final depois do desbloqueio | Proposta |
+| Teste em campo · 15/12/2026 | [ADR-035](ADR-035.md) | Sincronização completa dos cadastros | Proposta |
 
 Sem ADR, por não serem decisões de arquitetura:
 - rc9: terminologia **DESBLOQUEIO** (constituição);
@@ -53,7 +60,7 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-005](ADR-005.md) | [security](../security.md), [data-model](../data-model.md) |
 | [ADR-006](ADR-006.md) | [security](../security.md), [sync](../sync.md) |
 | [ADR-007](ADR-007.md) | [architecture](../architecture.md), [technology-stack](../technology-stack.md) |
-| [ADR-008](ADR-008.md) | [mobile-ux-ai](../mobile-ux-ai.md), [ai-embedded-limits](../ai-embedded-limits.md) |
+| [ADR-008](ADR-008.md) | [mobile-ux-ai](../mobile-ux-ai.md), [ai-embedded-limits](../ai-embedded-limits.md), [spec](../../specs/001-mvp/spec.md) (RF05) |
 | [ADR-009](ADR-009.md) | [mobile-ux-ai](../mobile-ux-ai.md), [ranking](../../contracts/ranking.md) |
 | [ADR-010](ADR-010.md) | [tag-hierarchy](../tag-hierarchy.md) |
 | [ADR-011](ADR-011.md) | [web-app](../web-app.md) |
@@ -74,6 +81,13 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-026](ADR-026.md) | [mobile-ux-ai](../mobile-ux-ai.md), [cybersecurity-baseline](../cybersecurity-baseline.md), [operacao](../implementacao/operacao.md) |
 | [ADR-027](ADR-027.md) | [api-contracts](../api-contracts.md), [data-model](../data-model.md), [operacao](../implementacao/operacao.md) |
 | [ADR-028](ADR-028.md) | [security](../security.md), [operacao](../implementacao/operacao.md) |
+| [ADR-029](ADR-029.md) | [mobile-ux-ai](../mobile-ux-ai.md), [testes-ricardo](../testes-ricardo/ALTERACOES.md), [spec](../../specs/001-mvp/spec.md) (RF28) |
+| [ADR-030](ADR-030.md) | [data-model](../data-model.md), [mobile-ux-ai](../mobile-ux-ai.md), [spec](../../specs/001-mvp/spec.md) (RNF19) |
+| [ADR-031](ADR-031.md) | [security](../security.md), [mobile-ux-ai](../mobile-ux-ai.md), [spec](../../specs/001-mvp/spec.md) (RF29) |
+| [ADR-032](ADR-032.md) | [mobile-ux-ai](../mobile-ux-ai.md), [spec](../../specs/001-mvp/spec.md) (RNF19) |
+| [ADR-033](ADR-033.md) | [ranking](../../contracts/ranking.md), [mobile-ux-ai](../mobile-ux-ai.md), [spec](../../specs/001-mvp/spec.md) (RF30) |
+| [ADR-034](ADR-034.md) | [sync](../sync.md), [mobile-ux-ai](../mobile-ux-ai.md), [spec](../../specs/001-mvp/spec.md) (RF29) |
+| [ADR-035](ADR-035.md) | [sync](../sync.md), [api-contracts](../api-contracts.md), [spec](../../specs/001-mvp/spec.md) (RF30) |
 
 ## Implementação sintética
 
@@ -95,6 +109,13 @@ Sem ADR, por não serem decisões de arquitetura:
 | [ADR-026](ADR-026.md) | `AdminPassword.kt`, `ServerConfig.kt`, `AppViewModel.kt`, `SessionScreens.kt` | Senha da TI (SHA-256 no build, padrão `TICONFIG$`) antes da tela Servidor; 4 testes unitários; emulador pendente |
 | [ADR-027](ADR-027.md) | `services/imports.py`, `web/routes_admin_web.py`, `api/routes_admin.py`, `templates/admin.html` | Exportação XLSX e importação com *upsert* pela chave; 3 testes automatizados |
 | [ADR-028](ADR-028.md) | `services/users.py`, `web/routes_admin_web.py`, `templates/usuarios.html` | Criar, editar, desativar e redefinir senha; sessões encerradas ao mudar o acesso; 3 testes automatizados |
+| [ADR-029](ADR-029.md) | `Daos.kt`, `CardRepository.kt`, `MainActivity.kt`, `CardScreens.kt` | Lista de cartões abertos; testado na tela |
+| [ADR-030](ADR-030.md) | `RecordScreens.kt` | Campo Eletricista na abertura e no desbloqueio; testado na tela |
+| [ADR-031](ADR-031.md) | `RecordScreens.kt` | "Finalizar sem foto" com confirmação; testado na tela |
+| [ADR-032](ADR-032.md) | `AppViewModel.kt`, `MainActivity.kt`, `RecordScreens.kt` | Voltar e Cancelar; testado na tela |
+| [ADR-033](ADR-033.md) | `RecordViewModel.kt`, `CatalogRepository.kt`, `Ranking.kt` | Busca cancelável, TAGs em memória e poda de comparações; testado na tela, inclusive em modo avião |
+| [ADR-034](ADR-034.md) | `CardScreens.kt`, `CameraScreen.kt`, `CardRepository.kt`, `MainActivity.kt` | "Tirar foto final"; testado na tela |
+| [ADR-035](ADR-035.md) | `CatalogRepository.kt` | Cursor em vez de `hasMore`; falha do servidor ainda por corrigir; testado na tela |
 
 ## Renumeração de 09/12/2026
 

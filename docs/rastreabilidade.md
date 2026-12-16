@@ -125,3 +125,13 @@ executado com sucesso; "Emulador" = [evidência manual via adb](implementacao/ev
 | RF25 | T047 | AT110 | ADR-027 | Exportação XLSX e importação com *upsert* automatizadas (3 testes); exercício na instância publicada pendente |
 | RF26 | T048 | AT111, AT112 | ADR-020 (emenda) | Contrato de campos, ficha `ML-ELE-L1` e gerador com teste (AT111); PoC em aparelho (AT112) planejada, depende de P17 e P24 |
 | RF27 | T049 | AT113, AT114, AT115 | ADR-028 | Criação, edição, desativação e redefinição de senha automatizadas (3 testes); exercício na instância publicada pendente |
+
+## Teste em campo (15/12/2026, propostos)
+
+| Requisito | Tarefas | Testes | Decisão | Situação |
+|---|---|---|---|---|
+| RF05 | T005 T048 | AT36–40, AT112 | ADR-008 (emenda), ADR-020 | **Pendente**: sem modelo (P17); em campo vale a entrada manual assistida. PoC da ficha para implementação futura |
+| RF28 | T050 | AT116 | ADR-029 | Testado na tela (14/12/2026); sem teste automatizado |
+| RF29 | T052 T055 | AT117, AT118 | ADR-031, ADR-034, ADR-005 | Testado na tela (15/12/2026); sem teste automatizado |
+| RF30 | T054 T056 | AT119, AT120, AT122 | ADR-033, ADR-035 | Testado na tela, inclusive em modo avião; correção de `hasMore` no servidor e teste AT122 pendentes |
+| RNF19 | T051 T053 | AT121 | ADR-030, ADR-032 | Testado na tela (14 e 15/12/2026) |

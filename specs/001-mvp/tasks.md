@@ -127,4 +127,20 @@ Implementadas com dados fictícios; evidências em [registro-tarefas](../../docs
 | T048 | 1 | PoC de OCR com ficha modelo: contrato de campos e layout, ficha imprimível, localização por marcadores, recorte por campo, reconhecimento com alfabeto restrito, uso de todos os campos na conferência (mobile e worker), corpus e métricas por campo ([ADR-020](../../docs/adr/ADR-020.md), [poc-ficha](../../docs/poc-ficha/README.md)) | T003 T005 T026 | RF05 RF06 RF23 RF26 |
 | T049 | 2 | Gestão de usuários e senhas na administração web: criar, editar, desativar e redefinir senha, com política de senha, encerramento de sessões e auditoria ([ADR-028](../../docs/adr/ADR-028.md)) | T003 T019 | RF01 RF27 |
 
+## Tarefas do teste em campo (15/12/2026, propostas)
+
+Ajustes do app Android feitos a partir do teste num celular real; todos testados na tela. Requisitos RF28–RF30 e RNF19 acrescentados à spec. Detalhes em [ALTERACOES](../../docs/testes-ricardo/ALTERACOES.md).
+
+| ID | Fase | Tarefa | Dependências | Requisitos |
+|---|---|---|---|---|
+| T050 | 4 | Lista de cartões aguardando desbloqueio em "Localizar cartão" ([ADR-029](../../docs/adr/ADR-029.md)) | T016 | RF28 |
+| T051 | 4 | Campo Eletricista (`executor`) na abertura e no desbloqueio ([ADR-030](../../docs/adr/ADR-030.md)) | T004 | RF07 RNF19 |
+| T052 | 4 | Desbloqueio sem foto com segunda confirmação; baixa pendente ([ADR-031](../../docs/adr/ADR-031.md)) | T004 | RF29 |
+| T053 | 4 | Voltar sem tela transitória e botões Cancelar na conferência ([ADR-032](../../docs/adr/ADR-032.md)) | T004 | RNF19 |
+| T054 | 4 | Busca de TAG rápida com catálogo grande ([ADR-033](../../docs/adr/ADR-033.md)) | T005 | RF20 RF30 |
+| T055 | 4 | Foto final depois do desbloqueio ([ADR-034](../../docs/adr/ADR-034.md)) | T052 | RF29 |
+| T056 | 4 | Sincronização completa dos cadastros; correção de `hasMore` no servidor pendente ([ADR-035](../../docs/adr/ADR-035.md)) | T016 | RF30 |
+
 T048 começa pelo que não depende do modelo (contrato, ficha, marcadores e recortes). O reconhecimento e as métricas dependem de P17, e o uso da ficha em campo depende de P24. T005 e T020 passam a usar o contrato da ficha; T048 não substitui os gates do ADR-008.
+
+**Situação do T048 em 15/12/2026:** o contrato de campos, a ficha `ML-ELE-L1` e o gerador existem. Localização por marcadores, recorte, reconhecimento e corpus ficam para implementação futura, e o ADR-020 não foi alterado. Testes dos T050–T056: AT116–AT122.

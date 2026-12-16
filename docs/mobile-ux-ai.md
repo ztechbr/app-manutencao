@@ -54,3 +54,7 @@ Estas metas e proibições de inferência remota referem-se ao mobile. Para o PC
 Aplicar limites e protocolo de [IA embarcada](ai-embedded-limits.md). Não baixar modelo em execução; modelo assinado/verificado, versão e hash rastreáveis. PoC em build release representativo, comparar CPU e aceleração apenas quando suportada; sem dependência de rede. Meta adicional proposta top-3 TAG ≥95% em amostras legíveis com cadastro presente, reportando cobertura e erros por nível. ADR-008 original permanece, nenhuma métrica foi demonstrada. Segurança e UX são gates conjuntos.
 
 Aplicar o [layout por canal e os protótipos Stitch](layout.md).
+
+## Situação no teste em campo (15/12/2026)
+
+O fluxo validado num Samsung Galaxy A32 é Foto → Conferir → Salvar com preenchimento manual assistido pelos catálogos locais; a leitura automática ainda não existe (P17). Mudanças de tela: lista de cartões abertos em "Localizar cartão" (ADR-029), campo "Eletricista" (ADR-030), "Finalizar sem foto" com confirmação (ADR-031), "Voltar" e "Cancelar" na conferência (ADR-032), busca de TAG rápida (ADR-033) e "Tirar foto final" no detalhe do cartão (ADR-034). As metas de tempo acima continuam propostas: nenhuma foi cronometrada.

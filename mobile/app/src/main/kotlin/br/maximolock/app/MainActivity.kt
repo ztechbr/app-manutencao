@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import br.maximolock.app.data.db.CardEntity
+import br.maximolock.app.data.db.EvidenceState
 import br.maximolock.app.ui.AppViewModel
 import br.maximolock.app.ui.RecordViewModel
 import br.maximolock.app.ui.Route
@@ -65,6 +66,7 @@ private fun AppNav(app: AppViewModel, record: RecordViewModel) {
     var found by remember { mutableStateOf<List<CardEntity>>(emptyList()) }
     var photoCount by remember { mutableIntStateOf(0) }
     var captured by remember { mutableStateOf<ByteArray?>(null) }
+    var finalPhotoSaved by remember { mutableStateOf(false) }
     val repo = app.container.cards
     BackHandler(enabled = route != Route.Home && route != Route.Login) { app.back() }
 
@@ -90,8 +92,8 @@ private fun AppNav(app: AppViewModel, record: RecordViewModel) {
         Route.ImageReview -> ImageReviewScreen(captured,
             onUse = { captured?.let { bytes -> record.usePhoto(bytes) { app.go(Route.Reading) } } },
             onRetake = app::back, onBack = app::back)
-        Route.Reading -> ReadingScreen(rs, onStart = { record.read { app.go(Route.Review) } },
-            onCancel = { record.cancelRead(); app.go(Route.Review) })
+        Route.Reading -> ReadingScreen(rs, onStart = { record.read { app.replace(Route.Review) } },
+            onCancel = { record.cancelRead(); app.replace(Route.Review) })
         Route.Review -> ReviewScreen(rs, record::setSerial, record::setLacre, record::setOs, record::confirmDate,
             onPick = { app.go(Route.Picker(it)) },
             onSave = {
@@ -100,7 +102,7 @@ private fun AppNav(app: AppViewModel, record: RecordViewModel) {
                     app.home()
                     app.go(if (rs.mode == br.maximolock.app.ui.Mode.OPENING) Route.OpeningDone(id) else Route.UnlockDone(id))
                 }
-            }, onBack = app::back)
+            }, onBack = app::back, onCancelar = app::home)
         is Route.Picker -> PickerScreen(r.field, rs.suggestions[r.field].orEmpty(),
             onQuery = { q -> session?.let { record.suggest(r.field, q, it) } },
             onChoose = { record.choose(r.field, it); app.back() },
@@ -111,15 +113,36 @@ private fun AppNav(app: AppViewModel, record: RecordViewModel) {
         is Route.OpeningDone -> SavedScreen(false, app::home) { app.go(Route.Detail(r.cardId)) }
         is Route.UnlockDone -> SavedScreen(true, app::home) { app.go(Route.Detail(r.cardId)) }
         Route.Cards -> CardsScreen(cards, { app.go(Route.Detail(it)) }, app::back)
-        Route.Locate -> LocateScreen(found, onSearch = { q -> scope.launch { found = if (q.isBlank()) emptyList() else repo.search(q) } },
+        Route.Locate -> LocateScreen(found, onSearch = { q -> scope.launch { found = if (q.isBlank()) repo.openCards() else repo.search(q) } },
             onChoose = { record.startUnlock(it); app.go(Route.Camera) }, onBack = app::back)
         is Route.Detail -> {
             val card = cards.firstOrNull { it.id == r.cardId }
-            LaunchedEffect(r.cardId) { photoCount = repo.evidences(r.cardId).size }
-            DetailScreen(card, photoCount, canRecord = session?.canRecord == true,
+            LaunchedEffect(r.cardId, card?.baixaConfirmada) {
+                val photos = repo.evidences(r.cardId)
+                photoCount = photos.size
+                finalPhotoSaved = photos.any { it.phase == "FINAL" && it.state != EvidenceState.ERRO }
+            }
+            DetailScreen(card, photoCount, finalPhotoSaved, canRecord = session?.canRecord == true,
+                onFinalPhoto = { if (app.guardSession()) app.go(Route.FinalCamera(r.cardId)) },
                 onUnlock = { if (card != null && app.guardSession()) { record.startUnlock(card); app.go(Route.Camera) } },
                 onConflict = { app.go(Route.Conflict(r.cardId)) }, onBack = app::back)
         }
+        is Route.FinalCamera -> CameraScreen(
+            onCaptured = { captured = it; app.go(Route.FinalReview(r.cardId)) },
+            onManual = null, onBack = app::back)
+        is Route.FinalReview -> ImageReviewScreen(captured,
+            onUse = {
+                val bytes = captured
+                if (bytes != null && app.guardSession()) {
+                    captured = null // um toque só: não duplica a foto
+                    scope.launch {
+                        repo.addFinalPhoto(r.cardId, bytes)
+                        app.syncNow()
+                        app.back(); app.back()
+                    }
+                }
+            },
+            onRetake = app::back, onBack = app::back)
         Route.Pending -> PendingScreen(outbox, app::syncNow, { app.go(Route.Detail(it)) }, app::back)
         is Route.Conflict -> ConflictScreen(cards.firstOrNull { it.id == r.cardId }, app::back)
     }

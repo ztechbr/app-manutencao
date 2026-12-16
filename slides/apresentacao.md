@@ -18,11 +18,11 @@ Como usar este arquivo
 - O arquivo slides/apresentacao.pptx já foi gerado assim; refaça o comando após editar este Markdown.
 -->
 
-# Maximo Lock
+![w:520](img/maximo-lock-horizontal.png)
 
 ## Do problema da fábrica ao sistema funcionando, com IA em todas as etapas
 
-Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google Stitch · Claude Code
+Desenvolvimento Dirigido por Especificação (SDD) · GitHub Spec Kit · Google Stitch (MCP) · Claude Code
 
 <!-- Nota: apresentar o objetivo duplo — o produto e o método de usar IA para construí-lo. -->
 
@@ -135,7 +135,7 @@ Nenhuma IA externa no produto: o reconhecimento roda **no aparelho** ou **no ser
 |---|---|
 | **GitHub Spec Kit** | Fluxo do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência |
 | **Assistente de IA (chat)** | Redigir e revisar os documentos, de rc1 a rc13 |
-| **Google Stitch** | Sistema visual e 28 protótipos de telas |
+| **Google Stitch (via MCP)** | Sistema visual e 28 protótipos de telas, usado junto ao agente por MCP |
 | **Claude Code** | Ler a especificação, implementar, testar, documentar e evoluir |
 | **Git + GitHub** | Histórico, revisão por diff e rastreio do que a IA fez |
 
@@ -178,7 +178,7 @@ Problema + fotos da ficha
 - Entrada: o problema da fábrica, o briefing do solicitante e **4 fotos da ficha física**.
 - A IA transformou as necessidades em **perguntas objetivas**; o solicitante respondeu **23**.
 - Regra para a IA: **não inventar**. O que ficou sem resposta virou **pendência** (P01–P24).
-- Privacidade desde o início: fotos reais e nomes **não** foram entregues a agentes; o projeto usa só **dados sintéticos**.
+- Privacidade desde o início: fotos reais e nomes **não** foram entregues a agentes; o desenvolvimento usa **dados sintéticos**; o teste em campo usou **nomes abreviados**.
 
 ---
 
@@ -346,11 +346,47 @@ Exportar (XLSX) → ajustar no Excel → importar em prévia → aplicar
 
 <!-- _class: dense -->
 
+# Teste em campo — o que mudou (15/12/2026)
+
+Testado num Galaxy A32, contra o servidor publicado. Só o app e a documentação mudaram.
+
+| Problema visto no celular | Ajuste | ADR |
+|---|---|---|
+| Sem lista de cartões pendentes de desbloqueio | Lista em "Localizar cartão" | 029 |
+| Faltava o campo do eletricista | Campo **Eletricista** (`executor`) | 030 |
+| Não dava para finalizar sem foto | "Finalizar sem foto" com 2ª confirmação | 031 |
+| "Voltar" caía numa tela transitória | Voltar corrigido e botões Cancelar | 032 |
+| Busca de TAG lenta (8.700 TAGs) | Busca cancelável, TAGs em memória | 033 |
+| Baixa pendente sem como fotografar depois | Botão **Tirar foto final** | 034 |
+| Cadastros chegavam só 500 por vez | Sincronização completa | 035 |
+
+<!-- Nota: cada linha nasceu de um teste real; todos foram testados na tela, inclusive em modo avião. -->
+
+---
+
+<!-- _class: dense -->
+
+# Teste em campo — o que aprendemos
+
+- **Ciclo completo funcionou no celular real**: abertura, foto, sincronização, desbloqueio, baixa e modo avião.
+- **A regra da baixa se manteve**: sem foto final validada pelo servidor, a baixa fica pendente. O app só ganhou o caminho para enviar a foto depois.
+- **O teste achou o que os testes automáticos não acharam**:
+  - falha de contagem no servidor (`hasMore`) que truncava a carga de cadastros;
+  - lentidão da busca só com o catálogo real completo;
+  - cadastros carregados no site errado (SITE-B × SITE-DEMO).
+- **A IA registrou o que não validou**: backend não alterado nem testado; sem testes automatizados novos.
+- **Entrega**: 7 ADRs propostos, registro por ajuste e pull request pelo Zaroni.
+
+---
+
+<!-- _class: dense -->
+
 # Documentação viva e unificada
 
-- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-028.
+- **ADRs** em ordem cronológica: ADR-001 (constituição) até ADR-035.
   - ADR-001 a 014: fase de especificação (rc1–rc8).
   - ADR-015 a 028: arquitetura e implementação.
+  - ADR-029 a 035: ajustes do teste em campo (propostas, aguardam o pull request).
 - Nenhum ADR é apagado: o novo indica qual substitui (ex.: React Native → Kotlin).
 - **Registro único** de decisões menores (DI-01–DI-09) e pendências (P01–P24).
 - **Spec atualizada** com o que surgiu na implementação (RF24–RF27, RNF18, AT107–AT115).
@@ -361,7 +397,7 @@ Exportar (XLSX) → ajustar no Excel → importar em prévia → aplicar
 
 # Guardrails: os limites dados à IA
 
-- **Dados**: só sintéticos. Fotos reais, nomes, TAGs e endereços internos nunca vão para agentes.
+- **Dados**: sintéticos no desenvolvimento; no teste em campo, nomes abreviados e TAGs no padrão usado pelas cimenteiras. Fotos reais e nomes completos nunca vão para agentes.
 - **Autoridade**: constituição > requisitos > ADRs > sugestões do agente.
 - **Revisão humana**: cada etapa termina com revisão do diff; ações irreversíveis pedem confirmação.
 - **Honestidade**: o agente registra o que não validou e não declara homologação industrial.

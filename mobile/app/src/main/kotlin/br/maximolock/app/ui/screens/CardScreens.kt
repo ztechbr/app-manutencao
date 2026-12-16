@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -73,16 +74,20 @@ fun LocateScreen(results: List<CardEntity>, onSearch: (String) -> Unit, onChoose
     Page("Localizar cartão", onBack = onBack) {
         OutlinedTextField(q, { q = it; onSearch(it) }, label = { Text("Número do cartão ou TAG") }, singleLine = true,
             modifier = Modifier.fillMaxWidth())
+        LaunchedEffect(Unit) { onSearch(q) }
         val open = results.filter { it.docState == "ABERTURA_REGISTRADA" }
-        if (q.isNotBlank() && open.isEmpty()) Notice("Nenhum cartão aberto encontrado neste aparelho.", Tone.NEUTRAL)
-        if (open.size > 1) Text("Mais de um cartão para a mesma TAG: confira o número.")
+        if (open.isEmpty()) Notice(if (q.isBlank()) "Nenhum cartão aguardando desbloqueio neste aparelho."
+            else "Nenhum cartão aberto encontrado neste aparelho.", Tone.NEUTRAL)
+        if (q.isBlank() && open.isNotEmpty()) Text("Cartões aguardando desbloqueio:")
+        if (q.isNotBlank() && open.size > 1) Text("Mais de um cartão para a mesma TAG: confira o número.")
         open.forEach { c -> CardItem(c, "Registrar DESBLOQUEIO deste cartão") { onChoose(c) } }
     }
 }
 
 /** M15 — Detalhe com estados documental, de entrega e baixa separados. */
 @Composable
-fun DetailScreen(card: CardEntity?, photos: Int, onUnlock: () -> Unit, onConflict: () -> Unit, canRecord: Boolean, onBack: () -> Unit) {
+fun DetailScreen(card: CardEntity?, photos: Int, finalPhotoSaved: Boolean, onUnlock: () -> Unit, onFinalPhoto: () -> Unit,
+                 onConflict: () -> Unit, canRecord: Boolean, onBack: () -> Unit) {
     Page("Detalhe do cartão", onBack = onBack) {
         if (card == null) { Text("Cartão não encontrado."); return@Page }
         val (status, tone) = statusOf(card)
@@ -97,6 +102,10 @@ fun DetailScreen(card: CardEntity?, photos: Int, onUnlock: () -> Unit, onConflic
         StateCard(syncTone) { Text("Entrega", style = MaterialTheme.typography.labelMedium); Text(sync) }
         if (card.syncState == SyncState.CONFLITO) SecondaryButton("Ver conflito", onClick = onConflict)
         if (card.docState == "ABERTURA_REGISTRADA" && canRecord) PrimaryButton("Registrar DESBLOQUEIO", onClick = onUnlock)
+        if (card.docState == "DESBLOQUEIO_REGISTRADO" && !card.baixaConfirmada) {
+            if (finalPhotoSaved) Notice("Foto final salva, aguardando envio.", Tone.FORCE)
+            else if (canRecord) PrimaryButton("Tirar foto final", onClick = onFinalPhoto)
+        }
         Text("OS: Integração futura", style = MaterialTheme.typography.bodyMedium)
     }
 }

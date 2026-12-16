@@ -1,5 +1,7 @@
 # Maximo Lock | SDD 1.0-rc13
 
+![Maximo Lock](assets/logo/maximo-lock-horizontal.png)
+
 **Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações. Versão em slides: [slides/apresentacao.md](slides/apresentacao.md).
 
 **Implementação:** começar por [create.md](create.md). Consultar o [registro de ADRs e referências](docs/adr/README.md). O web operacional e o dashboard usam Tailwind CSS compilado localmente com CLI standalone.
@@ -38,6 +40,21 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada, guard de linhas e gerador da ficha modelo (`render_ficha.py`) |
 | `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
+
+### Novidades do teste em campo (15/12/2026, proposta)
+
+Ajustes feitos no app Android depois de testá-lo num celular real contra o servidor publicado. Cada um tem um ADR em estado "Proposta", que aguarda revisão e pull request.
+
+- **Lista de cartões aguardando desbloqueio** ([ADR-029](docs/adr/ADR-029.md)).
+- **Campo "Eletricista"** (`executor`) na abertura e no desbloqueio ([ADR-030](docs/adr/ADR-030.md)).
+- **Desbloqueio sem foto**, com segunda confirmação; a baixa fica pendente ([ADR-031](docs/adr/ADR-031.md)).
+- **Voltar e Cancelar** na conferência ([ADR-032](docs/adr/ADR-032.md)).
+- **Busca de TAG rápida** com cerca de 8.700 TAGs ([ADR-033](docs/adr/ADR-033.md)).
+- **Foto final depois do desbloqueio**, que confirma a baixa ([ADR-034](docs/adr/ADR-034.md)).
+- **Sincronização completa dos cadastros**, que contorna uma falha de contagem do servidor ([ADR-035](docs/adr/ADR-035.md)).
+- **Logo e ícone** do app em `assets/logo/`.
+
+Registro detalhado, com como testar cada item: [docs/testes-ricardo/ALTERACOES.md](docs/testes-ricardo/ALTERACOES.md).
 
 ### Novidades 0.7.0 (10/12/2026)
 
@@ -201,7 +218,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 |---|---|---|
 | GitHub Spec Kit | Fluxo e estrutura do SDD: constituição → especificação → esclarecimentos → plano → checklist → tarefas → análise → implementação → convergência | [speckit-prompts.md](docs/speckit-prompts.md), `.specify/`, `specs/001-mvp/` |
 | Assistente de IA (chat) | Redação e revisão iterativa dos documentos do SDD, de rc1 a rc13 | [CHANGELOG.md](CHANGELOG.md) |
-| Google Stitch (design com IA) | Sistema visual e 28 protótipos de telas (19 mobile, 8 web, 1 dashboard) | [docs/stitch/](docs/stitch/), [layout.md](docs/layout.md) |
+| Google Stitch (design com IA, usado por MCP) | Sistema visual e 28 protótipos de telas (19 mobile, 8 web, 1 dashboard) | [docs/stitch/](docs/stitch/), [layout.md](docs/layout.md) |
 | Claude Code (agente de programação) | Leitura do SDD, implementação, testes, ADRs novos e atualizações | [create.md](create.md), histórico do Git |
 | Git + GitHub | Versionamento, revisão por diff, rastreio do que a IA fez | todos os commits têm `Co-Authored-By: Claude` |
 
@@ -210,7 +227,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 - Ponto de partida: o problema da fábrica (registro de bloqueios elétricos, mecânicos e cartões FORCE) e fotos da ficha física.
 - A IA organizou as necessidades em perguntas objetivas. O solicitante respondeu **23 perguntas** ([esclarecimentos](docs/esclarecimentos.md)).
 - Regra dada à IA: **não inventar**. O que não foi respondido vira pendência (P01…P24), não suposição.
-- Privacidade desde o início: as fotos reais e os nomes **não** foram entregues a agentes; o projeto usa só dados sintéticos.
+- Privacidade desde o início: as fotos reais e os nomes **não** foram entregues a agentes; o desenvolvimento usa dados sintéticos; o teste em campo usou nomes abreviados (primeiro nome e iniciais).
 
 ### 4. Fase 2 — Especificação: constituição, requisitos e testes
 
@@ -218,7 +235,7 @@ Esta seção conta como o Maximo Lock foi feito com IA, da primeira especificaç
 - **Especificação** ([spec.md](specs/001-mvp/spec.md)) com requisitos numerados (RF, RNF, RN), **plano** ([plan.md](specs/001-mvp/plan.md)) e **tarefas** ([tasks.md](specs/001-mvp/tasks.md)).
 - **Testes de aceitação** escritos antes do código (AT01–AT105; a implementação acrescentou AT106–AT115, [acceptance-tests.md](docs/acceptance-tests.md)).
 - **Matriz de rastreabilidade** ([rastreabilidade.md](docs/rastreabilidade.md)): cada requisito liga a uma tarefa e a um teste.
-- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-028 da arquitetura e da implementação ([índice](docs/adr/README.md)).
+- **ADRs** (registros de decisão de arquitetura) explicam *por que* cada decisão foi tomada, numa série única e cronológica: ADR-001 (constituição) a ADR-014 vêm da fase de especificação, e ADR-015 a ADR-035 da arquitetura e da implementação (os ADR-029 a ADR-035 são propostas do teste em campo) ([índice](docs/adr/README.md)).
 
 ### 5. Fase 3 — Iterar a especificação com a IA (rc1 → rc13)
 
@@ -273,6 +290,9 @@ Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou
 | "Proteger a configuração do servidor com senha da TI" | [ADR-026](docs/adr/ADR-026.md): o agente confirmou o que já existia e acrescentou só o que faltava |
 | "Exportar as tabelas e reimportar pelo Excel sem duplicar" | [ADR-027](docs/adr/ADR-027.md): exportação XLSX e importação com atualização pela chave |
 | "No menu de administração, criar e editar usuários e senhas" | [ADR-028](docs/adr/ADR-028.md): tela Usuários e senhas, sem exclusão, com encerramento de sessões |
+| "Mostrar os cartões pendentes de desbloqueio, incluir o Eletricista e permitir finalizar sem foto" | [ADR-029](docs/adr/ADR-029.md), [ADR-030](docs/adr/ADR-030.md) e [ADR-031](docs/adr/ADR-031.md): lista, campo e confirmação extra; a baixa continua exigindo foto final |
+| "Depois de finalizar sem foto, não consigo fotografar o cartão" | [ADR-034](docs/adr/ADR-034.md): botão "Tirar foto final" no detalhe; a baixa é confirmada ao chegar ao servidor |
+| "A busca está lenta e as pessoas não aparecem" | [ADR-033](docs/adr/ADR-033.md) e [ADR-035](docs/adr/ADR-035.md): busca mais rápida; o agente achou a falha de contagem do servidor e a contornou no app |
 | "Criar uma PoC de OCR com uma ficha modelo de campos fixos" | Emenda do [ADR-020](docs/adr/ADR-020.md): ficha `ML-ELE-L1`, contrato de campos e layout versionado |
 
 - Decisões menores (DI-01…DI-09) e pendências (P01…P24) ficam no [registro de decisões](docs/decisoes.md).
@@ -280,7 +300,7 @@ Depois do MVP, o projeto evoluiu por pedidos curtos ao agente. Cada pedido gerou
 
 ### 10. Guardrails: os limites dados à IA
 
-- **Dados**: só sintéticos. Fotos reais, nomes, TAGs e endereços internos nunca vão para agentes externos.
+- **Dados**: sintéticos no desenvolvimento; no teste em campo, nomes abreviados e TAGs no padrão usado pelas cimenteiras. Fotos reais e nomes completos nunca vão para agentes externos.
 - **Autoridade**: constituição > requisitos > ADRs > sugestões do agente. O agente não "flexibiliza princípio para passar em teste".
 - **Revisão humana**: cada passo do Spec Kit termina com revisão do diff; o agente pede confirmação antes de ações irreversíveis (push, reiniciar serviços).
 - **Honestidade**: o agente registra o que não conseguiu validar e não declara homologação industrial.

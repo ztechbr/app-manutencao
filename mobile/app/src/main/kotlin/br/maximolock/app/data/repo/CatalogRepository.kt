@@ -20,12 +20,31 @@ data class Suggestion(val id: String, val title: String, val detail: String, val
 class CatalogRepository(private val db: AppDatabase, private val session: SessionStore) {
     private val dao = db.catalog()
 
+    // Cópia em memória das TAGs (ADR-033): o banco cifrado continua sendo a fonte e funciona sem rede.
+    @Volatile private var tagCache: Pair<String, Map<String, TagEntity>>? = null
+    @Volatile private var tagGeneration = 0
+
+    fun clearCache() {
+        tagGeneration++
+        tagCache = null
+    }
+
+    private suspend fun tagsOf(siteId: String): Map<String, TagEntity> {
+        tagCache?.takeIf { it.first == siteId }?.let { return it.second }
+        val generation = tagGeneration
+        val tags = dao.tags(siteId).associateBy { it.id }
+        // Se chegaram TAGs novas durante a leitura, não guarda a cópia antiga.
+        if (generation == tagGeneration) tagCache = siteId to tags
+        return tags
+    }
+
     private fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
     private fun JSONObject.str(key: String): String? = if (isNull(key)) null else optString(key)
 
     /** Aplica a página de delta e o cursor numa única transação; em falha mantém o catálogo anterior. */
     suspend fun applyDelta(page: JSONObject): Boolean {
         val items = page.getJSONObject("items")
+        val anterior = session.cursor("catalog")
         db.withTransaction {
             dao.upsertPeople(items.getJSONArray("people").objects().map {
                 PersonEntity(it.getString("id"), it.getString("siteId"), it.getString("name"), it.str("matricula"),
@@ -45,11 +64,13 @@ class CatalogRepository(private val db: AppDatabase, private val session: Sessio
             })
             session.setCursor("catalog", page.getLong("nextCursor"))
         }
-        return page.optBoolean("hasMore")
+        // Não confiar em "hasMore": o servidor responde false quando só um tipo de cadastro tem mais de 500 (ADR-035).
+        if (items.getJSONArray("tags").length() > 0) clearCache()
+        return page.getLong("nextCursor") > anterior
     }
 
     suspend fun tagSuggestions(siteId: String, query: String, limit: Int = Ranking.LIMIT): List<Suggestion> {
-        val tags = dao.tags(siteId).associateBy { it.id }
+        val tags = tagsOf(siteId)
         return Ranking.rankTags(query, tags.values.map { Candidate(it.id, it.tag) }, limit).map {
             val t = tags.getValue(it.id)
             Suggestion(t.id, t.tag, "${t.description} · ${levelLabel(t.level)}", t.level)

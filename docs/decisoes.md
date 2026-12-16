@@ -5,7 +5,7 @@ Fonte única de decisões e pendências do Maximo Lock, da baseline da especific
 | O quê | Onde |
 |---|---|
 | Princípios que prevalecem sobre tudo | [constituição](../.specify/memory/constitution.md) ([ADR-001](adr/ADR-001.md)) |
-| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-028 |
+| Decisões de arquitetura (série única e cronológica) | [docs/adr](adr/README.md): ADR-001 a ADR-035 |
 | Decisões menores de implementação | Tabela **DI** abaixo |
 | Pendências que bloqueiam piloto ou produção | Tabela **P** abaixo (série única P01–P24) |
 | Respostas do solicitante (entrada, não decisão técnica) | [esclarecimentos](esclarecimentos.md) |
@@ -41,7 +41,7 @@ As demais decisões da implementação viraram ADR:
 
 ## Pendências (P01–P24)
 
-Bloqueiam piloto ou produção, não o protótipo com dados fictícios. A situação reflete a implementação 0.5.0-mvp.
+Bloqueiam piloto ou produção, não o protótipo com dados fictícios. A situação reflete a implementação 0.7.0 e o teste em campo de 15/12/2026.
 
 | ID | Pendente | Quem decide | Bloqueia | Situação atual |
 |---|---|---|---|---|
@@ -61,14 +61,14 @@ Bloqueiam piloto ou produção, não o protótipo com dados fictícios. A situa�
 | P14 | Inventário Android, OS mínimos, MDM, distribuição, certificados, sessão offline (proposta 12 h); provisionamento do dispositivo, assinatura de release e endereço do servidor pelo MDM | TI, Manutenção | Piloto mobile | APK só debug; ID do dispositivo digitado (DI-09); endereço configurável com senha da TI ([ADR-026](adr/ADR-026.md)) |
 | P15 | Zonas, firewall, PKI, identidade, MFA, SIEM, EDR, backups, hardening; sessão e MFA de administradores; integração AD | TI, OT | Homologação | Senha local Argon2id com bloqueio por tentativas; AD é futuro (T025) |
 | P16 | Contrato Maximo em nuvem, tenant, região, autenticação, conectividade, dados permitidos | TI, DPO, Maximo | Integração futura | Aberta |
-| P17 | Versões homologadas de Kotlin/Compose, ONNX Runtime, Python e dependências; modelo PP-OCRv5/HTR em ONNX com licença, hash e métricas | Engenharia, TI, Manutenção | Piloto | Python 3.14 em uso, ainda não homologado; mobile e worker respondem "modelo não provisionado" e o caminho validado é a entrada manual |
+| P17 | Versões homologadas de Kotlin/Compose, ONNX Runtime, Python e dependências; modelo PP-OCRv5/HTR em ONNX com licença, hash e métricas | Engenharia, TI, Manutenção | Piloto | Python 3.14 em uso, ainda não homologado; mobile e worker respondem "modelo não provisionado". Em campo (15/12/2026) o caminho validado é a entrada manual assistida pelos catálogos locais; sem modelo, sem métricas e sem corpus. A escolha do motor segue aberta ([ADR-008](adr/ADR-008.md), emenda de 15/12/2026, e [ADR-013](adr/ADR-013.md)). A PoC do [ADR-020](adr/ADR-020.md) fica para implementação futura |
 | P18 | Classificação dos dados, base legal, retenção de fichas, caches e backups, descarte e resposta a incidentes | DPO, Jurídico, Segurança | Piloto | Aberta |
 | P19 | Política interna de segurança, critérios de pentest/ASVS/MASVS, tratamento de riscos, migração do Windows Server | TI, OT | Produção | Aberta |
 | P20 | Estrutura do código, exclusões de arquivos gerados, guard de CI, formatter/lint e metas de cobertura | Engenharia, TI | Piloto | Limite de linhas resolvido pelo [ADR-014](adr/ADR-014.md); ruff, mypy strict e guard ativos; metas de cobertura abertas |
 | P21 | Cadência de vulnerabilidades, matriz de versões, compatibilidade offline, migração, recuperação e critérios de release | TI, Engenharia, Manutenção | Piloto e produção | Aberta |
 | P22 | Licença e empacotamento local da fonte Inter e dos ícones aprovados | TI, Jurídico | Visual final | Fonte do sistema como alternativa (DI-02) |
-| P23 | Onde o Easypanel roda e se API, web e painel podem ficar acessíveis fora da rede corporativa ([ADR-012](adr/ADR-012.md) proíbe publicação externa) | TI (Segurança) | Uso de dados reais fora da intranet | Publicado no Easypanel só com dados fictícios ([ADR-024](adr/ADR-024.md)) |
-| P24 | Aprovação da ficha modelo de OCR (layout `ML-ELE-L1` ou sucessor com os mesmos campos): impressão, formato, material, campos obrigatórios e convivência com as fichas atuais | Manutenção, Segurança | Uso da ficha modelo em campo | Layout proposto e ficha imprimível para a PoC ([ADR-020](adr/ADR-020.md), emenda de 10/12/2026) |
+| P23 | Onde o Easypanel roda e se API, web e painel podem ficar acessíveis fora da rede corporativa ([ADR-012](adr/ADR-012.md) proíbe publicação externa) | TI (Segurança) | Uso de dados reais fora da intranet | Publicado no Easypanel com dados fictícios e, no teste em campo de 15/12/2026, nomes abreviados e TAGs no padrão das cimenteiras ([ADR-024](adr/ADR-024.md), nota de 15/12/2026) |
+| P24 | Aprovação da ficha modelo de OCR (layout `ML-ELE-L1` ou sucessor com os mesmos campos): impressão, formato, material, campos obrigatórios e convivência com as fichas atuais | Manutenção, Segurança | Uso da ficha modelo em campo | Layout proposto e ficha imprimível, sem registro de impressão, uso em campo nem aprovação. A ficha atual (vermelha, "PERIGO") continua valendo; a PoC fica para implementação futura ([ADR-020](adr/ADR-020.md), emenda de 10/12/2026) |
 
 ## Correspondência de identificadores antigos
 

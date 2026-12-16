@@ -181,3 +181,17 @@ AT106 (planejado), RF11/RF22/RNF15–16. Em runner sem instalação de Node.js, 
 | AT113 | RF01 RF27 | ADMIN cria usuário em `/web/admin/usuarios` e o novo usuário faz login; repetir com login já usado, login com espaço, senha curta, confirmação diferente e sem unidade | Usuário criado com hash Argon2id e auditado (`USUARIO_CRIADO`); casos inválidos recusados com mensagem; a senha não aparece na resposta |
 | AT114 | RF01 RF27 | Com o usuário logado em outro canal, ADMIN o desativa trocando perfil e unidades; reativa e redefine a senha | Sessão aberta encerrada ao desativar; senha antiga recusada e nova aceita após a redefinição; senha que contém o login recusada; alterações auditadas |
 | AT115 | RF27 RNF11 | ADMIN tenta rebaixar a si mesmo, envia formulário sem CSRF válido e troca a própria senha; OPERADOR abre a tela | Autorrebaixamento recusado; CSRF inválido 403; a própria sessão continua válida; OPERADOR recebe 403 |
+
+## Aceitação do teste em campo (15/12/2026, propostos)
+
+Executados manualmente num Samsung Galaxy A32 contra o servidor publicado, sem automação nova. Onde não houve exercício, a situação diz "planejado".
+
+| ID | Requisito | Cenário | Aceite |
+|---|---|---|---|
+| AT116 | RF28 | Com cartões abertos e um já desbloqueado, tocar em "Registrar DESBLOQUEIO" sem digitar; repetir sem cartões abertos | Lista só os cartões `ABERTURA_REGISTRADA`, do mais recente ao mais antigo; sem eles, "Nenhum cartão aguardando desbloqueio neste aparelho." Testado na tela em 14/12/2026; modo avião não exercitado |
+| AT117 | RF29 | Desbloquear sem foto; tocar "Finalizar sem foto"; "Voltar"; repetir e confirmar | "Voltar" não salva; confirmar salva e o site mostra baixa pendente; com foto o botão continua "Salvar DESBLOQUEIO". Testado na tela em 15/12/2026 |
+| AT118 | RF29 | Em "Detalhe do cartão" com baixa pendente, "Tirar foto final" e usar a foto | Foto enviada pela sincronização; situação passa a "Desbloqueio confirmado"; se o servidor recusar, o botão volta. Testado na tela em 15/12/2026 (recusa não exercitada) |
+| AT119 | RF30 | Importar mais de 500 TAGs de um só tipo, sincronizar e buscar TAGs do fim da planilha | Catálogo chega inteiro numa sincronização; TAGs e pessoas aparecem nas buscas. Testado na tela em 15/12/2026 |
+| AT120 | RF30 | Digitar `a0j01` em "Escolher TAG", repetir; em modo avião; religar o Wi-Fi | Sugestões aparecem mais rápido que antes, funcionam sem rede e o catálogo se atualiza com a rede. Testado em 15/12/2026, sem cronômetro (meta de tempo não medida) |
+| AT121 | RNF19 | Após a foto, tocar "Voltar" e "Cancelar abertura"; abrir bloqueio escolhendo o Eletricista | "Voltar" mostra a foto; "Cancelar" vai ao início sem enviar; o painel não mostra `executor` pendente (cartão 75009). Testado na tela em 14 e 15/12/2026 |
+| AT122 | RF30 | Servidor com mais de 500 registros pendentes de um só tipo | `hasMore` verdadeiro enquanto houver registros. Planejado: correção no servidor pendente (Zaroni), com teste automatizado |
