@@ -2,9 +2,9 @@
 
 ![Maximo Lock](assets/logo/maximo-lock-horizontal.png)
 
-**Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações. Versão em slides: [slides/apresentacao.md](slides/apresentacao.md).
+**Como a IA foi usada neste projeto:** ver [Como a IA apoiou a construção deste projeto](#como-a-ia-apoiou-a-construção-deste-projeto), do levantamento às atualizações. Versão em slides: [apresentação completa](slides/apresentacao.md) (`.pptx` ao lado) e [apresentação curta de 10 minutos](slides/apresentacao-10min.md) (13 slides, com o anexo do modelo entidade-relacionamento; `.pptx` ao lado).
 
-**Implementação:** começar por [create.md](create.md). Consultar o [registro de ADRs e referências](docs/adr/README.md). O web operacional e o dashboard usam Tailwind CSS compilado localmente com CLI standalone.
+**Implementação:** começar por [create.md](create.md). Consultar o [índice dos ADRs](docs/adr/README.md) (ADR-001 a ADR-035) e as referências. O web operacional e o dashboard usam Tailwind CSS compilado localmente com CLI standalone.
 
 Especificação para implementação. Comece pelas [decisões de arquitetura](docs/adr/README.md), pelo [plano](specs/001-mvp/plan.md) e pelos [testes de aceitação](docs/acceptance-tests.md). O piloto móvel assume frota Android. A TI deve confirmar essa premissa em P14. O PC mantém operações em Jinja2 e ganha painel Streamlit de leitura sobre FastAPI.
 
@@ -37,6 +37,8 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `dashboard/` | Painel Streamlit somente leitura |
 | `mobile/` | App Android Kotlin/Compose (`domain` puro + `app`) |
 | `contracts/` | Vetores e regras compartilhados (TAG, matrícula, janela civil, ranking, hash canônico) e layout da ficha de OCR (`ficha-layout.json`) |
+| `ScriptsBD/` | Scripts de criação dos objetos do banco: SQLite (em uso), PostgreSQL e SQL Server (versões para migração futura, ainda não executadas em servidor) |
+| `slides/` | Apresentação completa e apresentação curta de 10 minutos (`.md` e `.pptx`) |
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada, guard de linhas e gerador da ficha modelo (`render_ficha.py`) |
 | `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
 | `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
@@ -53,6 +55,8 @@ Ajustes feitos no app Android depois de testá-lo num celular real contra o serv
 - **Foto final depois do desbloqueio**, que confirma a baixa ([ADR-034](docs/adr/ADR-034.md)).
 - **Sincronização completa dos cadastros**, que contorna uma falha de contagem do servidor ([ADR-035](docs/adr/ADR-035.md)).
 - **Logo e ícone** do app em `assets/logo/`.
+- **SDD alinhado ao que foi testado:** requisitos RF28–RF30 e RNF19 e testes AT116–AT122 na [especificação](specs/001-mvp/spec.md) e nos [testes de aceitação](docs/acceptance-tests.md); emenda no [ADR-008](docs/adr/ADR-008.md) e notas nos ADR-005, 009, 013 e 024; pendências P17, P23 e P24 atualizadas em [decisões](docs/decisoes.md). A PoC da ficha (ADR-020) fica para implementação futura.
+- **Scripts do banco** em [ScriptsBD/](ScriptsBD/LEIA-ME.md).
 
 Registro detalhado, com como testar cada item: [docs/testes-ricardo/ALTERACOES.md](docs/testes-ricardo/ALTERACOES.md).
 
