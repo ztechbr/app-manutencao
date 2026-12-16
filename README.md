@@ -41,7 +41,7 @@ Versão documental 1.0-rc13 — 02/12/2026. Implementação sintética 0.1.0-mvp
 | `slides/` | Apresentação completa e apresentação curta de 10 minutos (`.md` e `.pptx`) |
 | `assets/`, `tools/` | Entradas Tailwind, bootstrap da CLI fixada, guard de linhas e gerador da ficha modelo (`render_ficha.py`) |
 | `DockerFile_controle`, `DockerFile_dashboard`, `docker/` | Uma imagem por serviço para o Easypanel: controle (API/web/OCR) e dashboard (painel) ([ADR-024](docs/adr/ADR-024.md)). |
-| `executar.bat` | Execução local no Windows (API/web, worker OCR e painel) para demonstração |
+| `executar.bat`, `executar.sh` | Execução local para demonstração (API/web, worker OCR e painel): `.bat` no Windows, `.sh` no macOS e no Linux |
 
 ### Novidades do teste em campo (15/12/2026, proposta)
 
@@ -73,7 +73,7 @@ Registro detalhado, com como testar cada item: [docs/testes-ricardo/ALTERACOES.m
 
   O layout poderá ser alterado depois, **mantendo os mesmos campos**: basta uma nova entrada em [`contracts/ficha-layout.json`](contracts/ficha-layout.json) e `python tools/render_ficha.py`. O reconhecimento em si continua dependendo do modelo aprovado (P17), e o uso da ficha em campo, da aprovação P24.
 
-Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-026](docs/adr/ADR-026.md)).
+Início rápido e gates: [docs/implementacao/operacao.md](docs/implementacao/operacao.md). No Windows, dê duplo clique em `executar.bat`; no macOS ou Linux, rode `./executar.sh`; no Easypanel, siga a seção abaixo. O app Android permite configurar o servidor na tela de login ("Configurar servidor"), protegido pela senha da TI `TICONFIG$` ([ADR-026](docs/adr/ADR-026.md)).
 
 ## Publicar no Easypanel
 
